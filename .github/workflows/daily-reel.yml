@@ -63,6 +63,7 @@ jobs:
           KOKORO_VOICE: ${{ vars.KOKORO_VOICE }}
           KOKORO_VOICE_HI: ${{ vars.KOKORO_VOICE_HI }}
           REEL_LANG: ${{ (github.event_name == 'workflow_dispatch' && inputs.lang) || vars.REEL_LANG || 'en' }}
+          SERIES_MODE: ${{ vars.SERIES_MODE || 'series' }}
           HI_STRICT: ${{ (github.event_name == 'workflow_dispatch' && inputs.lang == 'hi') && '1' || '' }}
           PUBLISH_MODE: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && 'dry' || vars.PUBLISH_MODE || 'auto' }}
         run: python -m reelbot.main

@@ -147,6 +147,17 @@ def slide_definition(script, theme, i, total, label, v):
     return img
 
 
+def slide_repo(script, theme, i, total, label, v):
+    img, d = frame(theme, i, total, label)
+    d.text((PAD, 250), "// repo of the day", font=fonts.get("mono", 32), fill=theme.accent)
+    owner, _, name = v["name"].partition("/")
+    d.text((PAD, 330), owner + "/", font=fonts.get("mono", 44), fill=theme.text)
+    d.text((PAD, 400), name or owner, font=fonts.get("serif", 120), fill=theme.accent)
+    y = text_block(d, v.get("what", ""), PAD, 600, fonts.get("bold", 58), theme.text, W - 2 * PAD)
+    d.text((PAD, y + 60), "  ".join(v.get("tags") or []), font=fonts.get("mono", 38), fill=theme.accent)
+    return img
+
+
 def slide_final(script, theme, i, total, label):
     img, d = frame(theme, i, total, label)
     d.text((PAD, 300), "// your turn", font=fonts.get("mono", 32), fill=theme.accent)
@@ -181,6 +192,8 @@ def render_slides(script: dict, out_dir: str) -> list[str]:
             imgs.append(slide_compare(script, th, i, total, label, v))
         elif t in ("flow", "layers", "checklist") and (v.get("nodes") or v.get("labels")):
             imgs.append(slide_list(script, th, i, total, label, v, t))
+        elif t == "repo" and v.get("name"):
+            imgs.append(slide_repo(script, th, i, total, label, v))
         elif t == "definition" and v.get("term"):
             imgs.append(slide_definition(script, th, i, total, label, v))
         else:

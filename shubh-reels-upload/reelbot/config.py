@@ -28,6 +28,7 @@ class Config:
     voice_hi: str = field(default_factory=lambda: _env("KOKORO_VOICE_HI", "hm_omega"))
     speed_hi: float = field(default_factory=lambda: float(_env("KOKORO_SPEED_HI", "1.0")))
     hi_strict: bool = field(default_factory=lambda: bool(_env("HI_STRICT", "")))   # test runs: fail loudly instead of falling back to English
+    series_mode: str = field(default_factory=lambda: _env("SERIES_MODE", "series"))   # series | off: scheduled content series
     keyword_dm: str = field(default_factory=lambda: _env("KEYWORD_DM", "on"))   # on | off: comment-keyword rewards
     repo: str = field(default_factory=lambda: _env("GITHUB_REPOSITORY"))
     gh_token: str = field(default_factory=lambda: _env("GITHUB_TOKEN"))

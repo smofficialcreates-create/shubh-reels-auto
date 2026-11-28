@@ -39,7 +39,7 @@ def make_voice(cfg: Config, script: dict, fake: bool = False):
 def save_script(script: dict, media_id: str, folder: str = "data/scripts") -> None:
     """Keep what the weekly carousel and the growth report need (small, no research logs)."""
     keep = ("topic", "category", "series", "episode", "format", "hook", "hook_focus", "hook_mechanism", "sentences", "scenes",
-            "cta", "takeaway", "caption", "first_comment", "cover_text", "emphasis", "cta_style", "keyword", "reward_text", "teaser", "lang", "speech")
+            "cta", "takeaway", "caption", "first_comment", "cover_text", "emphasis", "cta_style", "keyword", "reward_text", "teaser", "lang", "speech", "series_id", "repo")
     os.makedirs(folder, exist_ok=True)
     rec = {k: script.get(k) for k in keep}
     rec["media_id"] = media_id
@@ -124,6 +124,7 @@ def main(argv=None) -> int:
                     "source_url": (script.get("source") or {}).get("url"),
                     "mode": script.get("mode"), "quality": (script.get("quality") or {}).get("total"),
                     "series": script.get("series"), "episode": script.get("episode"),
+                    "series_id": script.get("series_id"), "source_key": script.get("source_key"),
                     "posted_at": dt.datetime.now(publish.IST).isoformat(timespec="minutes"),
                     "media_id": result["id"]})
     save_script(script, result["id"])

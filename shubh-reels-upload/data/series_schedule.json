@@ -1,0 +1,12 @@
+{
+ "note": "weekday (0=Monday) -> series id. Empty string = the normal reel. Edit freely.",
+ "days": {
+  "0": "repo",
+  "1": "prompt",
+  "2": "paper",
+  "3": "repo",
+  "4": "myth",
+  "5": "career",
+  "6": ""
+ }
+}

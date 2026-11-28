@@ -59,10 +59,10 @@ class Section:
 
 VISUAL_KIND = {"compare": "problem", "bars": "problem", "flow": "steps", "layers": "steps", "numeral": "steps",
                "checklist": "steps", "definition": "steps", "chat": "payoff", "counter": "payoff", "keyword": "payoff",
-               "stat": "payoff"}
+               "stat": "payoff", "repo": "steps"}
 DEFAULT_LABEL = {"compare": "side by side", "bars": "the problem", "flow": "how it flows", "layers": "the layers",
                  "numeral": "the step", "checklist": "the plan", "definition": "in plain words", "chat": "try it",
-                 "counter": "the numbers", "keyword": "remember this", "stat": "the numbers"}
+                 "counter": "the numbers", "keyword": "remember this", "stat": "the numbers", "repo": "the repo"}
 THEME_CYCLE = ["navy", "ivory", "navy", "navy", "forest", "navy", "ivory", "navy", "navy", "ivory", "navy", "forest"]
 TRANSITIONS = ["circle", "slide_up", "push", "circle", "iris", "slide_up"]
 

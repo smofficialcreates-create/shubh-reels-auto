@@ -1,0 +1,362 @@
+[
+ {
+  "series": "prompt",
+  "title": "Ask the AI to interview you first",
+  "category": "practical_ai_tutorials",
+  "analogy": "a tailor taking measurements before cutting",
+  "stages": [
+   "Say what you want to produce",
+   "Tell the AI to ask you three questions first",
+   "Answer them, then let it write"
+  ],
+  "catch": "Answer honestly, or the draft will sound generic."
+ },
+ {
+  "series": "prompt",
+  "title": "Give the AI a role and an audience",
+  "category": "practical_ai_tutorials",
+  "analogy": "briefing an actor before a scene",
+  "stages": [
+   "Name the role the AI plays",
+   "Name who will read the result",
+   "Ask for the result in that voice"
+  ],
+  "catch": "A role changes tone, not facts, so still check the facts."
+ },
+ {
+  "series": "prompt",
+  "title": "Show one example of what good looks like",
+  "category": "practical_ai_tutorials",
+  "analogy": "handing a tailor a sample garment",
+  "stages": [
+   "Paste one example you like",
+   "Say what to copy from it",
+   "Ask for a new one on your topic"
+  ],
+  "catch": "The AI may copy the example too closely, so change the topic completely."
+ },
+ {
+  "series": "prompt",
+  "title": "Ask for three options, then pick one",
+  "category": "practical_ai_tutorials",
+  "analogy": "choosing a paint colour from swatches",
+  "stages": [
+   "Ask for three different versions",
+   "Say which one fits and why",
+   "Ask it to improve only that one"
+  ],
+  "catch": "Options help only if you say how they should differ."
+ },
+ {
+  "series": "prompt",
+  "title": "Make the AI critique before it rewrites",
+  "category": "step_by_step_workflows",
+  "analogy": "an editor marking up a draft before rewriting it",
+  "stages": [
+   "Paste your draft",
+   "Ask for the three biggest weaknesses",
+   "Ask for a rewrite that fixes only those"
+  ],
+  "catch": "Keep the final say, since the critique can be wrong."
+ },
+ {
+  "series": "prompt",
+  "title": "Turn messy notes into a clean plan",
+  "category": "step_by_step_workflows",
+  "analogy": "sorting a pile of laundry into drawers",
+  "stages": [
+   "Paste your raw notes",
+   "Ask it to group them by theme",
+   "Ask for next actions in order"
+  ],
+  "catch": "It cannot know what you left out, so skim for gaps."
+ },
+ {
+  "series": "prompt",
+  "title": "Set a limit so answers stay short",
+  "category": "practical_ai_tutorials",
+  "analogy": "giving a speaker a time card",
+  "stages": [
+   "State the format you want",
+   "State the length limit",
+   "Ask it to cut anything extra"
+  ],
+  "catch": "Too tight a limit can drop something important."
+ },
+ {
+  "series": "prompt",
+  "title": "Ask the AI what it is unsure about",
+  "category": "practical_ai_tutorials",
+  "analogy": "asking a guide which paths they have not walked",
+  "stages": [
+   "Get the answer",
+   "Ask which parts you should double check",
+   "Verify those parts elsewhere"
+  ],
+  "catch": "The AI can be confidently wrong about what it is unsure of."
+ },
+ {
+  "series": "prompt",
+  "title": "Split one big task into small prompts",
+  "category": "step_by_step_workflows",
+  "analogy": "building a house room by room",
+  "stages": [
+   "List the parts of the task",
+   "Run one prompt per part",
+   "Join the parts yourself"
+  ],
+  "catch": "Each prompt needs the key context repeated."
+ },
+ {
+  "series": "prompt",
+  "title": "Rewrite your prompt as a checklist",
+  "category": "practical_ai_tutorials",
+  "analogy": "a pilot's pre flight checklist",
+  "stages": [
+   "Write what you need as short bullets",
+   "Add what must be avoided",
+   "Ask the AI to confirm it understood"
+  ],
+  "catch": "Long checklists can make the AI skip items, so keep it short."
+ },
+ {
+  "series": "career",
+  "title": "Show your work, not your title",
+  "category": "career_skills",
+  "analogy": "a chef sharing the dish, not the job title",
+  "stages": [
+   "Pick one small thing you made",
+   "Write what problem it solved",
+   "Put it where people will see it"
+  ],
+  "catch": "Only share what your employer allows."
+ },
+ {
+  "series": "career",
+  "title": "Ask for a small project, not a job",
+  "category": "career_skills",
+  "analogy": "a test drive before buying a car",
+  "stages": [
+   "Find a real problem a team has",
+   "Offer to help with one small piece",
+   "Turn the result into a story"
+  ],
+  "catch": "Be clear about what you can finish."
+ },
+ {
+  "series": "career",
+  "title": "Write interview answers as short stories",
+  "category": "career_skills",
+  "analogy": "a trailer that sells the film",
+  "stages": [
+   "Name the situation",
+   "Say what you did",
+   "Say what changed because of it"
+  ],
+  "catch": "Practice aloud, since written answers sound stiff when spoken."
+ },
+ {
+  "series": "career",
+  "title": "Follow up within a day after meetings",
+  "category": "career_skills",
+  "analogy": "closing the loop like a good waiter",
+  "stages": [
+   "Write a three line recap",
+   "Name who does what",
+   "Send it the same day"
+  ],
+  "catch": "Keep it short, or nobody reads it."
+ },
+ {
+  "series": "career",
+  "title": "Learn in public, one note at a time",
+  "category": "career_skills",
+  "analogy": "a trail of breadcrumbs for future employers",
+  "stages": [
+   "Pick one thing you are learning",
+   "Share one lesson you learned",
+   "Repeat every week"
+  ],
+  "catch": "Consistency matters more than polish."
+ },
+ {
+  "series": "career",
+  "title": "Ask better questions in a new job",
+  "category": "career_skills",
+  "analogy": "a detective gathering clues before guessing",
+  "stages": [
+   "Try to answer it yourself first",
+   "Ask with what you already tried",
+   "Write the answer down"
+  ],
+  "catch": "Do not ask the same thing twice."
+ },
+ {
+  "series": "career",
+  "title": "Make your resume about results",
+  "category": "career_skills",
+  "analogy": "a menu that lists tastes, not ingredients",
+  "stages": [
+   "Start each line with what changed",
+   "Say how you did it in a few words",
+   "Cut tasks that show no result"
+  ],
+  "catch": "Never invent results, since interviewers will ask."
+ },
+ {
+  "series": "career",
+  "title": "Say no to a task without sounding lazy",
+  "category": "business_insights",
+  "analogy": "a traffic light showing what is full",
+  "stages": [
+   "Say what you are working on",
+   "Ask which task matters more",
+   "Offer a later date"
+  ],
+  "catch": "It works only if you have shown reliability first."
+ },
+ {
+  "series": "career",
+  "title": "Build a skills list from job posts",
+  "category": "career_skills",
+  "analogy": "reading a map before a trip",
+  "stages": [
+   "Open five job posts you like",
+   "Note skills that repeat",
+   "Learn the top one first"
+  ],
+  "catch": "Posts list wishes, so you rarely need every skill."
+ },
+ {
+  "series": "career",
+  "title": "Prepare three questions for every interview",
+  "category": "career_skills",
+  "analogy": "a guest who also interviews the host",
+  "stages": [
+   "Ask about the first ninety days",
+   "Ask what success looks like",
+   "Ask what the team finds hard"
+  ],
+  "catch": "Listen to the answers, do not just read from a list."
+ },
+ {
+  "series": "myth",
+  "title": "Myth: more hours means more output",
+  "category": "productivity_methods",
+  "analogy": "a phone that gets hot and slows down",
+  "stages": [
+   "Focus drops after long stretches",
+   "Breaks restore attention",
+   "Fewer focused hours can beat long tired ones"
+  ],
+  "catch": "Some deadline work still needs long days, but not every day."
+ },
+ {
+  "series": "myth",
+  "title": "Myth: multitasking saves time",
+  "category": "productivity_methods",
+  "analogy": "a juggler dropping balls",
+  "stages": [
+   "The brain switches, not splits",
+   "Each switch costs a little focus",
+   "One task at a time finishes sooner"
+  ],
+  "catch": "Simple background tasks like music are fine."
+ },
+ {
+  "series": "myth",
+  "title": "Myth: AI writes it, so you can skip reading it",
+  "category": "myths_vs_reality",
+  "analogy": "trusting a translator you cannot check",
+  "stages": [
+   "AI can sound sure and be wrong",
+   "Facts and names need checking",
+   "You are still the author"
+  ],
+  "catch": "Low stakes drafts need less checking than public work."
+ },
+ {
+  "series": "myth",
+  "title": "Myth: a longer prompt is a better prompt",
+  "category": "myths_vs_reality",
+  "analogy": "a rambling set of directions",
+  "stages": [
+   "Extra detail can bury the goal",
+   "Clear goal, audience and format matter most",
+   "Add detail only when it changes the result"
+  ],
+  "catch": "Hard tasks sometimes do need more context."
+ },
+ {
+  "series": "myth",
+  "title": "Myth: you must find your passion first",
+  "category": "career_skills",
+  "analogy": "a muscle that grows with use",
+  "stages": [
+   "Interest often follows skill",
+   "Try small projects",
+   "Keep what you enjoy doing"
+  ],
+  "catch": "Some people do know early, and that is fine too."
+ },
+ {
+  "series": "myth",
+  "title": "Myth: rereading is the best way to study",
+  "category": "psychology_learning",
+  "analogy": "looking at a map without walking",
+  "stages": [
+   "Rereading feels easy",
+   "Testing yourself makes memory work",
+   "Recall beats rereading"
+  ],
+  "catch": "Rereading helps once to get the outline."
+ },
+ {
+  "series": "myth",
+  "title": "Myth: you need to learn everything about AI",
+  "category": "myths_vs_reality",
+  "analogy": "learning to drive without building cars",
+  "stages": [
+   "Pick one task you do often",
+   "Learn the few tools for it",
+   "Build skill by using it"
+  ],
+  "catch": "Learn more later if your job needs depth."
+ },
+ {
+  "series": "myth",
+  "title": "Myth: notes should be beautiful",
+  "category": "productivity_methods",
+  "analogy": "a kitchen that is used, not photographed",
+  "stages": [
+   "Notes exist to be found later",
+   "Simple titles beat fancy layouts",
+   "Review matters more than design"
+  ],
+  "catch": "Pretty notes are fine if they do not replace the thinking."
+ },
+ {
+  "series": "myth",
+  "title": "Myth: busy means productive",
+  "category": "productivity_methods",
+  "analogy": "a hamster wheel that spins but goes nowhere",
+  "stages": [
+   "Busy measures effort",
+   "Productive measures results",
+   "Choose the one task that moves things forward"
+  ],
+  "catch": "Some busy days are unavoidable."
+ },
+ {
+  "series": "myth",
+  "title": "Myth: you need a perfect plan to start",
+  "category": "productivity_methods",
+  "analogy": "learning to swim in the shallow end",
+  "stages": [
+   "Plans change on contact",
+   "A small start gives real feedback",
+   "Adjust as you go"
+  ],
+  "catch": "High risk decisions do deserve more planning."
+ }
+]

@@ -19,7 +19,7 @@ import sys
 
 from vendor.ig_skill import hookscore, humanize
 
-from . import grounding, llm, research, safety, series, topic
+from . import grounding, llm, research, safety, series, seriesbank, topic
 from . import engage
 from .config import Config
 
@@ -166,7 +166,39 @@ PASS_DEPTH = 12
 MIN_WORDS = 140
 SHORT_WORDS = (70, 105)
 SHORT_DEPTH = 10
-VISUAL_TYPES = ("definition", "flow", "layers", "compare", "numeral", "counter", "checklist", "chat", "keyword")
+VISUAL_TYPES = ("definition", "flow", "layers", "compare", "numeral", "counter", "checklist", "chat", "keyword", "repo")
+
+REPO_RULES = """REPO OF THE DAY (the SOURCE starts with verified REPO FACTS, then the project's README)
+- Use ONLY facts in the SOURCE. No star counts, versions, dates, benchmarks or numbers. Never say "free" or mention price. Say "open source" only because the facts list a license.
+- Say the project's short name only. Never say owner/repo, never a link, never "link in bio".
+- Cover: what it is in plain words, who it helps (students and early-career people count), the exact way it makes one task faster, one concrete example task, and the catch (setup or skill it needs, as the README says).
+- Explain the benefit first. The audience mostly does not code, so say the setup honestly in the catch.
+- "evidence": for at least one body sentence that states something from the README, give the sentence number and a quote of 6 to 25 words copied EXACTLY from the SOURCE. Quotes are machine-checked."""
+PAPER_RULES = """PAPER IN PLAIN WORDS (the SOURCE is the title and abstract of a preprint, not yet peer reviewed)
+- Use ONLY what the abstract says. No numbers, no names of people or companies, no claims of your own.
+- Attribute everything: "researchers report", "in a new preprint". Never present a finding as settled. Say it is a preprint in the catch.
+- Cover: the problem, what they tried, what they report, why it could matter to a student or worker, and the limit.
+- "evidence": for at least one body sentence, give the sentence number and a quote of 6 to 25 words copied EXACTLY from the SOURCE. Quotes are machine-checked."""
+SERIES_SHAPE = {
+    "repo": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK. 2 body sentences 1-2: what the project is and who it helps, while the repo card shows. 3 the speed-up: how it makes one task faster. 4 one concrete example task. 5 the catch. 6 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
+    "paper": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK. 2 the problem people have. 3 what researchers tried. 4 what they report. 5 why it could matter to you. 6 the catch (preprint, limits). 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
+    "career": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK. 2 the common mistake. 3 the better move in one sentence. 4 one concrete example line the viewer could say or write. 5 why it works. 6 the catch. 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
+    "myth": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK that states the myth. 2 what people believe. 3 what is actually true. 4 why the myth feels right. 5 what to do instead. 6 the catch. 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
+    "prompt": None,                     # Prompt Lab keeps the normal results-first shape
+}
+
+
+def series_visuals(sid: str) -> str:
+    """The short-reel visual rules, with the first-scene rule swapped for the series."""
+    tail = SHORT_VISUALS.split("Types:", 1)[1]
+    head = ("SCENES: split the body sentences into 3 to 5 scenes of 1-3 consecutive sentences each, ONE on-screen visual each. "
+            "Use at least two different types, never the same type twice in a row. ")
+    if sid == "repo":
+        head += ('The FIRST scene MUST be the repo card, starting at sentence 1: {"type":"repo","name":"owner/repo","what":"at most 14 words, plain words"}. '
+                 'A "chat" scene is optional, only if it shows a real prompt and answer.\n')
+    else:
+        head += 'A "chat" scene is optional, only if it shows a real prompt and answer. Prefer "compare", "definition", "flow" or "checklist".\n'
+    return head + "Types:" + tail
 
 
 # ------------------------------------------------------------------------------ topics
@@ -373,15 +405,17 @@ def finalize_scenes(raw, body: list[str], lex) -> list[dict]:
             elif typ == "keyword":
                 w = _word_in(str(v.get("word", "")), spoken)
                 clean_v["word"] = w.lower() if w else None
+            elif typ == "repo":
+                clean_v.update(name=re.sub(r"[^\w./-]", "", str(v.get("name", "")))[:60], what=_txt(v.get("what", ""), 14, lex), tags=[])
         except (KeyError, TypeError, ValueError):
             continue
-        if re.search(r"\d", json.dumps({k: x for k, x in clean_v.items() if k not in ("value", "n", "total", "sync")})):
+        if re.search(r"\d", json.dumps({k: x for k, x in clean_v.items() if k not in ("value", "n", "total", "sync", "name", "tags")})):
             continue
         out.append({"from": a, "to": b, "label": _txt(sc.get("label", ""), 3, lex).lower() or None, "visual": clean_v})
     return out
 
 
-def scene_issues(script: dict, short: bool = False) -> list[str]:
+def scene_issues(script: dict, short: bool = False, lead: str | None = "chat") -> list[str]:
     sc = script.get("scenes") or []
     issues = []
     if len(sc) < (3 if short else 4):
@@ -389,10 +423,15 @@ def scene_issues(script: dict, short: bool = False) -> list[str]:
     types = [x["visual"]["type"] for x in sc]
     if len(set(types)) < (2 if short else 3):
         issues.append(f"scenes use too few different visual types")
-    if short and "chat" not in types:
-        issues.append("short reel needs an on-screen chat demo scene")
-    elif short and (types[0] != "chat" or int(sc[0].get("from", 1)) != 1):
-        issues.append("results first: the chat demo must be the first scene, starting at sentence 1")
+    if short and lead == "chat":
+        if "chat" not in types:
+            issues.append("short reel needs an on-screen chat demo scene")
+        elif types[0] != "chat" or int(sc[0].get("from", 1)) != 1:
+            issues.append("results first: the chat demo must be the first scene, starting at sentence 1")
+    elif short and lead == "repo" and (not types or types[0] != "repo" or int(sc[0].get("from", 1)) != 1):
+        issues.append("the repo card must be the first scene, starting at sentence 1")
+    if "repo" in types and lead != "repo":
+        issues.append("the repo card is only for Repo of the Day")
     if any(a == b for a, b in zip(types, types[1:])):
         issues.append("two neighbouring scenes use the same visual type")
     for x in sc:
@@ -441,6 +480,11 @@ def writer_prompt(plan: dict, history: list[dict], problems: list[str], today: d
     if st and (st.get("prefer_hooks") or st.get("avoid_hooks")):
         fix += (f"Our own data ({st.get('sample_size')} reels): hook patterns that did best: {st.get('prefer_hooks') or 'unknown'}; "
                 f"weakest: {st.get('avoid_hooks') or 'none'}. Use a best pattern for at least one hook option.\n")
+    sid = plan.get("series_id")
+    if short and sid:
+        S = SERIES_SHAPE.get(sid) or S
+        V = series_visuals(sid) if sid != "prompt" else V
+        fix += f"This reel belongs to the series {seriesbank.NAMES[sid]}. Stay inside that series.\n"
     if short and plan.get("lang") == "hi":
         R = R + "\n\n" + HI_BLOCK
     if short:
@@ -450,7 +494,8 @@ def writer_prompt(plan: dict, history: list[dict], problems: list[str], today: d
                     'Do not mention tomorrow.\n')
     if plan["mode"] == "source":
         c = plan["cand"]
-        system = "\n\n".join([PERSONA, S, HOOKS, SOURCE_RULES, V, R, SC])
+        rules = {"repo": REPO_RULES, "paper": PAPER_RULES}.get(sid, SOURCE_RULES)
+        system = "\n\n".join([PERSONA, S, HOOKS, rules, V, R, SC])
         user = (f"Today: {today.isoformat()}\nCategory to use: {plan['category']}\nAngle: {plan['angle']}\n"
                 f"SOURCE title: {c.title}\nSOURCE publisher: {c.publisher} (published {c.published})\n"
                 f"SOURCE text:\n\"\"\"\n{plan['excerpt']}\n\"\"\"\n{avoid}{fix}")
@@ -477,6 +522,7 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
     except Exception as e:  # noqa: BLE001
         print(f"generation error: {type(e).__name__}: {str(e)[:160]}", file=sys.stderr)
         return None, [f"generation error: {type(e).__name__}"]
+    stamp(script, plan)
     source = plan["mode"] == "source"
     issues = safety.check_script(script, grounded=source)
     past = [h.get("topic", "") for h in history][-40:]
@@ -492,7 +538,7 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
         issues += engage.check_cta(plan.get("cta_style"), script["cta"], script)
     elif words < MIN_WORDS or len(script["sentences"]) < 9:
         issues.append(f"too thin for a deep explainer: {words} words, {len(script['sentences'])} sentences (need {MIN_WORDS}+ words, 9+ sentences)")
-    issues += scene_issues(script, short)
+    issues += scene_issues(script, short, seriesbank.LEAD.get(plan.get("series_id"), "chat") if plan.get("series_id") else "chat")
     if script.get("loop_line"):
         issues += safety.check_text("loop line", script["loop_line"])
     if plan.get("lang") == "hi":
@@ -579,7 +625,19 @@ def demo_run(cfg: Config, script: dict) -> bool:
     return True
 
 
+def stamp(script: dict, plan: dict) -> None:
+    """Series identity, and the repo card's name and tags come from the verified facts, never from the model."""
+    script["series_id"] = plan.get("series_id")
+    script["source_key"] = plan.get("source_key")
+    if plan.get("repo"):
+        script["repo"] = plan["repo"]
+        for sc in script.get("scenes") or []:
+            if sc["visual"].get("type") == "repo":
+                sc["visual"]["name"], sc["visual"]["tags"] = plan["repo"]["name"], list(plan["repo"]["tags"])
+
+
 def finish(script: dict, plan: dict, log: dict, cfg: Config | None = None) -> dict:
+    stamp(script, plan)
     if cfg is not None and plan.get("fmt") == "short":
         demo_run(cfg, script)
     script["pillar"] = plan.get("pillar") or plan["category"]
@@ -662,10 +720,17 @@ def generate(cfg: Config, history: list[dict], today: dt.date | None = None, lan
     strategy = load_strategy()
     eng = engage.plan_for(cfg, history, today, fmt, pick_explainer, strategy, lang)
     log["engagement"] = {k: eng[k] for k in ("cta_style", "teaser", "promised")}
+    sp = seriesbank.plans_for(cfg, history, today, cfg.series_mode) if (fmt == "short" and lang == "en") else []
+    if sp:
+        eng["teaser"] = None                     # the schedule decides tomorrow, so no topic teaser today
+        log["series"] = sp[0]["series_id"]
     promised = eng.get("promised") and engage.entry_by_title(eng["promised"])
     if promised:                                 # yesterday's teaser: keep the promise first
         plans.insert(0, {"mode": "explainer", "entry": promised, "pillar": promised["category"], "seed": promised["title"],
                          "category": promised["category"], "fmt": fmt})
+    if sp:                                       # series first; the normal plans stay behind them as the fallback
+        at = 1 if promised else 0
+        plans[at:at] = sp
     for plan in plans:
         plan.setdefault("fmt", fmt)
         plan.update({k: v for k, v in eng.items() if k in ("cta_style", "teaser", "promised")})
@@ -716,6 +781,8 @@ def build_caption(script: dict) -> str:
             if "AI-generated video." in cap else cap + f"\nSource: {src['publisher']}"
     if script.get("format") == "short" and script.get("first_comment") and "?" not in cap:
         cap = cap.replace("AI-generated video.", f"{script['cta']}\nAI-generated video.") if "AI-generated video." in cap else cap
+    if script.get("repo") and "AI-generated video." in cap:
+        cap = cap.replace("AI-generated video.", f"Repo: {script['repo']['name']} (search it on GitHub)\nAI-generated video.")
     if script.get("teaser") and "AI-generated video." in cap:
         cap = cap.replace("AI-generated video.", f"Tomorrow: {script['teaser']}\nAI-generated video.")
     if script.get("series") and "AI-generated video." in cap:

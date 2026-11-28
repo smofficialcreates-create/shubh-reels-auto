@@ -11,7 +11,8 @@ DEFAULT = "AI DECODED"
 
 
 def assign(script: dict, history: list[dict]) -> dict:
-    name = SERIES.get(script.get("category") or "", DEFAULT)
+    from .seriesbank import NAMES
+    name = NAMES.get(script.get("series_id") or "") or SERIES.get(script.get("category") or "", DEFAULT)
     n = 1 + sum(1 for h in history if h.get("series") == name)
     script["series"], script["episode"] = name, n
     script["tag"] = name

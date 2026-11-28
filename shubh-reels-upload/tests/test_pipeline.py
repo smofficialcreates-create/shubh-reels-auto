@@ -704,3 +704,147 @@ class Hinglish(unittest.TestCase):
             r["reach"] = 400 if r["lang"] == "hi" else 100
         st = growth.analyze(rows)
         self.assertEqual(st["lang_winner"], "hi")
+
+
+# ------------------------------------------------------------------ content series
+from reelbot import safety, seriesbank, series as series_mod   # noqa: E402
+
+README = ("# Notely\n![badge](https://img.shields.io/x.svg)\nNotely turns a folder of plain text files into a searchable notebook. "
+          "You write notes in simple files and Notely links them together so related ideas appear side by side. "
+          "It runs on your own computer and keeps your notes in files you own, so nothing is locked inside an app. "
+          "Students use it to connect lecture notes with reading notes, and workers use it to keep meeting notes in one place. "
+          "To start, download the app, open a folder, and begin writing. Search finds any word across every note in a moment. "
+          "Links between notes show up as a graph so you can see how topics connect. Plugins add extra features if you want them. "
+          "The setup takes a few minutes and needs no coding, though plugins may need some reading. Notes are plain files, so any editor works too. "
+          "The project is maintained by volunteers and welcomes feedback from new users who want to learn how it works.")
+GH_REPO = {"full_name": "acme/notely", "name": "notely", "description": "Plain text notebook that links your notes together",
+           "license": {"spdx_id": "MIT"}, "language": "Python", "fork": False, "archived": False, "html_url": "https://github.com/acme/notely",
+           "stargazers_count": 5000, "pushed_at": "2026-10-20T10:00:00Z", "topics": ["notes"]}
+REPO_RAW = dict(SHORT, topic="Notely links your notes together", category="underrated_tools",
+                sentences=["Notely turns plain text files into a notebook that links your notes.",
+                           "Students use it to connect lecture notes with reading notes.",
+                           "Write notes in simple files and related ideas appear side by side.",
+                           "For example, search one word and see every note that mentions it.",
+                           "The catch is that plugins may need some reading before they work."],
+                scenes=[{"from": 1, "to": 2, "label": "the repo", "visual": {"type": "repo", "name": "wrong/name", "what": "A plain text notebook that links your notes"}},
+                        {"from": 3, "to": 4, "label": "how it helps", "visual": {"type": "flow", "nodes": ["write notes", "links form", "search all"], "sync": [3, 4]}},
+                        {"from": 5, "to": 5, "label": "the catch", "visual": {"type": "keyword", "word": "plugins"}}],
+                evidence=[{"sentence": 2, "quote": "Students use it to connect lecture notes with reading notes"}],
+                emphasis=["Notely", "Students", "simple", "search", "plugins", "notes", "x"],
+                hook_options=["Nobody mentions this free notebook.", "I just figured this out about notes.", "Your notes are stuck in the wrong place."],
+                hook_mechanisms=["nobody mentions", "just figured out", "wrong way"])
+REPO_RAW["hook_options"][0] = "Nobody mentions this notebook for students."
+
+
+def repo_plan_():
+    p = seriesbank.repo_plan(GH_REPO, README, dt.date(2026, 10, 30))
+    p["fmt"] = "short"
+    return p
+
+
+class Series(unittest.TestCase):
+    def test_repo_filters(self):
+        ok = seriesbank.repo_ok
+        self.assertTrue(ok(GH_REPO))
+        for bad in ({"fork": True}, {"archived": True}, {"license": None}, {"description": "short"}, {"name": "tool2"},
+                    {"description": "A crypto trading helper for everyone"}):
+            self.assertFalse(ok(dict(GH_REPO, **bad)), bad)
+
+    def test_readme_cleaning_and_plan(self):
+        p = repo_plan_()
+        self.assertIn("REPO FACTS", p["excerpt"])
+        self.assertNotIn("shields.io", p["excerpt"])
+        self.assertEqual(p["source_key"], "acme/notely")
+        self.assertIsNone(seriesbank.repo_plan(GH_REPO, "tiny readme", dt.date(2026, 10, 30)))
+
+    def test_repo_script_passes_and_card_facts_come_from_code(self):
+        script, issues = run_attempt(REPO_RAW, SHORT_REVIEW, repo_plan_())
+        self.assertEqual(issues, [])
+        v = script["scenes"][0]["visual"]
+        self.assertEqual((v["name"], v["tags"]), ("acme/notely", ["Python", "MIT"]))
+        self.assertEqual((script["series_id"], script["source_key"]), ("repo", "acme/notely"))
+        self.assertIn("acme/notely", script_gen.build_caption(dict(script, caption=script["caption"])))
+        self.assertEqual(series_mod.assign(script, [])["series"], "REPO OF THE DAY")
+
+    def test_repo_reel_rules(self):
+        late = dict(REPO_RAW, scenes=[REPO_RAW["scenes"][1], REPO_RAW["scenes"][0], REPO_RAW["scenes"][2]])
+        _s, issues = run_attempt(late, SHORT_REVIEW, repo_plan_())
+        self.assertTrue(any("repo card" in i for i in issues))
+        nope = dict(REPO_RAW, sentences=[REPO_RAW["sentences"][0].replace("Notely", "Notely for 5 users")] + REPO_RAW["sentences"][1:])
+        _s, issues = run_attempt(nope, SHORT_REVIEW, repo_plan_())
+        self.assertTrue(issues)
+        bad_quote = dict(REPO_RAW, evidence=[{"sentence": 2, "quote": "this quote is not in the readme at all really"}])
+        _s, issues = run_attempt(bad_quote, SHORT_REVIEW, repo_plan_())
+        self.assertTrue(any("verbatim" in i for i in issues))
+
+    def test_repo_card_only_in_repo_series(self):
+        _s, issues = run_attempt(REPO_RAW, SHORT_REVIEW, dict(repo_plan_(), series_id=None))
+        self.assertTrue(any("only for Repo" in i for i in issues))
+
+    def test_github_fetch_filters_and_dedupes(self):
+        class R:
+            def __init__(s, data=None, text=""): s.data, s.text = data, text
+            def raise_for_status(s): pass
+            def json(s): return s.data
+        calls = []
+        def get(url, **k):
+            calls.append(url)
+            return R({"items": [GH_REPO, dict(GH_REPO, full_name="acme/forked", fork=True)]}) if "search" in url else R(text=README)
+        s = mock.Mock(get=get)
+        plans = seriesbank.github_plans(Config(), [], dt.date(2026, 10, 30), session=s)
+        self.assertEqual([p["source_key"] for p in plans], ["acme/notely"])
+        plans = seriesbank.github_plans(Config(), [{"source_key": "acme/notely"}], dt.date(2026, 10, 30), session=s)
+        self.assertEqual(plans, [])
+
+    def test_github_outage_gives_no_plans(self):
+        import requests
+        s = mock.Mock(get=mock.Mock(side_effect=requests.ConnectionError("x")))
+        self.assertEqual(seriesbank.github_plans(Config(), [], dt.date(2026, 10, 30), session=s), [])
+
+    def test_arxiv_parse_and_filter(self):
+        abstract = "We study how students use an AI assistant for writing and learning tasks. " * 9
+        xml = ("<feed xmlns='http://www.w3.org/2005/Atom'><entry><id>http://arxiv.org/abs/2610.00001v1</id><published>2026-10-28T00:00:00Z</published>"
+               f"<title>Students and assistants</title><summary>{abstract}</summary></entry>"
+               "<entry><id>http://arxiv.org/abs/2610.00002v1</id><published>2026-10-28T00:00:00Z</published><title>Short</title><summary>too short</summary></entry></feed>")
+        plans = seriesbank.paper_plans([], dt.date(2026, 10, 30), xml_text=xml)
+        self.assertEqual([p["source_key"] for p in plans], ["2610.00001v1"])
+        self.assertEqual(seriesbank.paper_plans([{"source_key": "2610.00001v1"}], dt.date(2026, 10, 30), xml_text=xml), [])
+
+    def test_schedule_and_switch(self):
+        mon, sun = dt.date(2026, 11, 2), dt.date(2026, 11, 1)
+        self.assertEqual(seriesbank.series_for(mon), "repo")
+        self.assertEqual(seriesbank.series_for(sun), "")
+        self.assertEqual(seriesbank.series_for(mon, mode="off"), "")
+
+    def test_topic_bank_is_safe_and_rotates(self):
+        import json as _j
+        bank = _j.load(open("data/series_topics.json"))
+        for t in bank:
+            self.assertEqual(safety.check_text("t", " ".join([t["title"], t["analogy"], t["catch"], *t["stages"]])), [], t["title"])
+            self.assertFalse(__import__("re").search(r"\d", t["title"]))
+        a = seriesbank.topic_plans("myth", [], dt.date(2026, 11, 6))
+        self.assertTrue(a and all(p["series_id"] == "myth" for p in a))
+        used = [{"source_key": p["source_key"]} for p in a[:1]]
+        b = seriesbank.topic_plans("myth", used, dt.date(2026, 11, 6), want=3)
+        self.assertNotEqual(b[0]["source_key"], used[0]["source_key"])
+
+    def test_generate_puts_series_first_and_keeps_fallback(self):
+        cfg = Config()
+        cfg.reel_format = "short"
+        cfg.reel_lang = "en"
+        order = []
+        def fake_attempt(c, plan, h, probs, today):
+            order.append((plan.get("series_id"), plan["mode"]))
+            return None, ["nope"]
+        sp = [dict(repo_plan_(), series_id="repo")]
+        with mock.patch("reelbot.script_gen.build_plans", return_value=[dict(explainer_plan(), fmt="short")]), \
+             mock.patch("reelbot.seriesbank.plans_for", return_value=sp), mock.patch("reelbot.script_gen.attempt", fake_attempt):
+            out = script_gen.generate(cfg, [], dt.date(2026, 11, 2))
+        self.assertEqual(order[0], ("repo", "source"))
+        self.assertEqual(order[-1][0], None)                 # normal plan ran after the series failed
+        self.assertTrue(out)                                  # backup lesson still posts
+
+    def test_repo_visual_renders(self):
+        from reelbot import props
+        a = props.repo_card("acme/notely", "A plain text notebook that links your notes", ["Python", "MIT"], 2.0)
+        self.assertEqual(a.shape[2], 4)

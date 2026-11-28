@@ -487,6 +487,45 @@ def layers_card(labels: list[str], starts: list[float], t: float, th: Theme = NA
     return _finish(img)
 
 
+def repo_card(name: str, what: str, tags: list, t: float, th: Theme = NAVY_T) -> np.ndarray:
+    """A GitHub-style project card: owner/name in mono, the project name big, a one-line description and chips."""
+    w, h = 840, 470
+    img = card_base(w, h, "// repo of the day", "open source", th)
+    d = ImageDraw.Draw(img)
+    pad = 46
+    owner, _, short = name.partition("/")
+    short = short or owner
+    u = ease_out(t / 0.45)
+    box = 96
+    x0, y0 = (pad + 40) * S, (pad + 84 + 14 * (1 - u)) * S
+    d.rounded_rectangle([x0, y0, x0 + box * S, y0 + box * S], radius=22 * S, fill=(th.c_fill if th.marker else th.line) + (int(255 * u),))
+    d.text((x0 + box * S / 2, y0 + box * S / 2), short[:1].upper(), font=fonts.get("serif", 64 * S), fill=th.ink + (int(255 * u),), anchor="mm")
+    tx = x0 + (box + 26) * S
+    mono = fonts.get("mono", 26 * S)
+    d.text((tx, y0 + 4 * S), (owner + "/") if owner != short else "", font=mono, fill=th.mute + (int(255 * u),))
+    nf = _fit("serif", short, 70 * S, (w - 40 - box - 26 - 90) * S)
+    d.text((tx, y0 + 88 * S), short, font=nf, fill=(th.c_text if not th.marker else th.c_fill) + (int(255 * u),), anchor="ls")
+    lw = ease_out((t - 0.25) / 0.4)
+    d.line([((pad + 40) * S, (pad + 222) * S), ((pad + 40 + (w - 80) * lw) * S, (pad + 222) * S)], fill=th.line + (255,), width=3 * S)
+    words = what.split()
+    shown = " ".join(words[: max(0, int((t - 0.45) * 6.5))])
+    mf = fonts.get("sans", 32 * S)
+    for i, ln in enumerate(_wrap(shown, mf, (w - 90) * S)[:3]):
+        d.text(((pad + 40) * S, (pad + 246 + i * 46) * S), ln, font=mf, fill=th.ink + (255,))
+    cx = (pad + 40) * S
+    cf = fonts.get("mono", 24 * S)
+    for k, tg in enumerate(tags[:2]):
+        a = ease_out((t - 0.9 - 0.2 * k) / 0.35)
+        if a <= 0:
+            continue
+        cw = int(cf.getlength(tg)) + 44 * S
+        yy = (pad + h - 78) * S
+        d.rounded_rectangle([cx, yy, cx + cw, yy + 46 * S], radius=23 * S, outline=th.line + (int(255 * a),), width=3 * S)
+        d.text((cx + cw / 2, yy + 23 * S), tg, font=cf, fill=th.ink + (int(255 * a),), anchor="mm")
+        cx += cw + 16 * S
+    return _finish(img)
+
+
 def definition_card(term: str, meaning: str, t: float, th: Theme = NAVY_T) -> np.ndarray:
     """A term in big italic serif, a rule, and a one-line meaning that types in word by word."""
     w, h = 840, 440

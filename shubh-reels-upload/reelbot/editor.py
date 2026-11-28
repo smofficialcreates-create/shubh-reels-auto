@@ -431,6 +431,8 @@ def self_prop(sec, tl, th):
         return props.counter_prop(int(d["value"]), str(d.get("unit", "")), str(d.get("label", "")), tl, th)
     if typ == "definition":
         return props.definition_card(str(d["term"]), str(d["meaning"]), tl, th)
+    if typ == "repo":
+        return props.repo_card(str(d["name"]), str(d.get("what", "")), list(d.get("tags") or []), tl, th)
     if typ == "chat":
         return props.chat_card(d["prompt"], d["result"], max(0.0, tl - 0.3), th)
     if typ == "follow":
