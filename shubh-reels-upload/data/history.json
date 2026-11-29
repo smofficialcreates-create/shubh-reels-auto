@@ -444,5 +444,28 @@
     "source_key": null,
     "posted_at": "2026-11-29T14:33+05:30",
     "media_id": "18130823057309556"
+  },
+  {
+    "date": "2026-11-29",
+    "topic": "Writing clearly: lead with the answer",
+    "category": "career_skills",
+    "hook": "Watch ek vague email ban jaye crystal clear.",
+    "format": "short",
+    "hook_mechanism": "result first",
+    "lang": "hi",
+    "cta_type": "rate",
+    "cta_style": "rate",
+    "keyword": null,
+    "promise": null,
+    "words": 106,
+    "source_url": null,
+    "mode": "explainer",
+    "quality": 75,
+    "series": "CAREER MOVE",
+    "episode": 5,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-11-29T15:14+05:30",
+    "media_id": "18112429049301170"
   }
 ]

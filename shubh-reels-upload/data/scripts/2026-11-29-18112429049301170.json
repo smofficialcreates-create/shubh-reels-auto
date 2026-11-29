@@ -1,0 +1,83 @@
+{
+ "topic": "Writing clearly: lead with the answer",
+ "category": "career_skills",
+ "series": "CAREER MOVE",
+ "episode": 5,
+ "format": "short",
+ "hook": "Watch ek vague email ban jaye crystal clear.",
+ "hook_focus": "",
+ "hook_mechanism": "result first",
+ "sentences": [
+  "Prompt: Summarize main request ek line mein.",
+  "Result: Mujhe report chahiye Friday tak project finalize karne ke liye.",
+  "Yeh hai weak email opening, samajh lo.",
+  "Better prompt se milta hai ye clear request.",
+  "Why it works: yeh force karta hai conclusion pehle state karne ko.",
+  "Agar request already vague hai, prompt se koi fayda nahi.",
+  "Add sirf do supporting reasons headline ke baad.",
+  "Comments mein rate karo from one to five."
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 2,
+   "label": "chat demo",
+   "visual": {
+    "type": "chat",
+    "prompt": "Summarize the main request in one sentence.",
+    "result": "The user asks for a one-sentence summary of their main request."
+   }
+  },
+  {
+   "from": 5,
+   "to": 5,
+   "label": "why it works",
+   "visual": {
+    "type": "definition",
+    "term": "Conclusion first",
+    "meaning": "State the main answer before details."
+   }
+  },
+  {
+   "from": 7,
+   "to": 7,
+   "label": "tip",
+   "visual": {
+    "type": "keyword",
+    "word": null
+   }
+  }
+ ],
+ "cta": "Kya yeh tip aapke likhne ke liye useful hai? Rate from one to five.",
+ "takeaway": "Aap ab har email ko conclusion pe start kar sakte ho.",
+ "caption": "Watch ek vague email ban jaye crystal clear.\nAap ab har email ko conclusion pe start kar sakte ho.\nClear writing, email tips, productivity\nAI-generated video.",
+ "first_comment": "Apni favorite writing habit share karo below!",
+ "cover_text": "Lead with answer, every time",
+ "emphasis": [
+  null,
+  "Prompt",
+  "Result",
+  "Weak",
+  "Better",
+  "Conclusion",
+  null,
+  null,
+  "rate",
+  null
+ ],
+ "cta_style": "rate",
+ "keyword": "",
+ "reward_text": "",
+ "teaser": "",
+ "lang": "hi",
+ "speech": {
+  "hook": "",
+  "sentences": [],
+  "cta": "",
+  "loop_line": ""
+ },
+ "series_id": null,
+ "repo": null,
+ "media_id": "18112429049301170",
+ "date": "2026-11-29"
+}
