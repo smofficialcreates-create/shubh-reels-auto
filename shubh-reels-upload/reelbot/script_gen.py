@@ -152,7 +152,8 @@ SHORT_SCHEMA = SCHEMA.replace("11 to 17 body sentences following the SHAPE", "5 
     .replace(' "cover_text"', ' "loop_line": "3 to 8 word lead-in that flows into the hook when the video restarts",\n "cover_text"', 1)
 
 HI_BLOCK = """LANGUAGE: HINGLISH. Write ALL on-screen and caption text (hook_options, sentences, scene labels and rows, cta, loop_line, caption, cover_text, takeaway, first_comment) in natural, friendly Hinglish: Hindi grammar and everyday Hindi words written in the ENGLISH ALPHABET, with common English words kept as they are (AI, prompt, resume, interview, chatbot). Short and conversational, like a helpful senior talking to a college student; address the viewer as "aap". The chat demo prompt and its answer stay in simple English, because that is what people type to an assistant.
-ALSO return "speech": the SAME lines written in DEVANAGARI script for the voice, line by line and word for word parallel to the Hinglish (same meaning, same order), English words spelled phonetically in Devanagari (for example एआई, प्रॉम्प्ट, रिज़्यूमे, इंटरव्यू, चैटबॉट). Shape: {"hook_options": [one per hook option, same order], "sentences": [one per body sentence, same count], "cta": "...", "loop_line": "..."}. No digits in any script (numbers as words). Every rule above (closing style, safety, length) applies to the Hinglish lines."""
+ALSO return "speech": the SAME lines written in DEVANAGARI script for the voice, line by line and word for word parallel to the Hinglish (same meaning, same order), English words spelled phonetically in Devanagari (for example एआई, प्रॉम्प्ट, रिज़्यूमे, इंटरव्यू, चैटबॉट). Shape: {"hook_options": [one per hook option, same order], "sentences": [one per body sentence, same count], "cta": "...", "loop_line": "..."}. No digits in any script (numbers as words). Every rule above (closing style, safety, length) applies to the Hinglish lines.
+SCENES stay exactly as specified above: a list of objects {"from": 1, "to": 2, "label": "2-3 words", "visual": {"type": "chat", "prompt": "...", "result": "..."}}, the first one a chat scene starting at sentence 1."""
 HI_BLOCK_RE = [(re.compile(r"\b(muft|mufat|guarantee[d]?|pakka|kamai|kamayi|lakh|crore|paisa kamao)\b", re.I), "pricing, income or guarantee claim (Hinglish)"),
                (re.compile(r"मुफ़्त|मुफ्त|फ्री|गारंटी|कमाई|लाख|करोड़|पैसे कमा"), "pricing, income or guarantee claim (Hindi)")]
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
@@ -378,8 +379,12 @@ def finalize_scenes(raw, body: list[str], lex) -> list[dict]:
     n = len(body)
     for sc in raw:
         try:
-            a = int(sc.get("from", sc.get("start", sc.get("sentence", 0))))
-            b = int(sc.get("to", sc.get("end", a)))
+            rng = sc.get("sentences") or sc.get("range") or sc.get("sentence_range")
+            if isinstance(rng, (list, tuple)) and rng:
+                a, b = int(min(rng)), int(max(rng))
+            else:
+                a = int(sc.get("from", sc.get("start", sc.get("sentence", 0))))
+                b = int(sc.get("to", sc.get("end", a)))
             v = sc.get("visual") if isinstance(sc.get("visual"), dict) else sc
             typ = str(v["type"]).strip().lower()
             typ = TYPE_ALIASES.get(typ, typ)
@@ -563,6 +568,8 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
     if script.get("loop_line"):
         issues += safety.check_text("loop line", script["loop_line"])
     if plan.get("lang") == "hi":
+        if not speech_ok(script):
+            fill_speech(cfg, script)
         issues += speech_issues(script)
     elif script["hook_score"] < HOOK_FLOOR:
         issues.append(f"best hook only scores {script['hook_score']} (need {HOOK_FLOOR}+)")
@@ -600,6 +607,31 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
     script["quality"] = {"total": total, **parts}
     script["evidence_verified"] = verified
     return script, []
+
+
+def speech_ok(script: dict) -> bool:
+    sp = script.get("speech") or {}
+    lines = [sp.get("hook", "")] + list(sp.get("sentences", [])) + [sp.get("cta", "")]
+    return len(sp.get("sentences", [])) == len(script["sentences"]) and all(DEVANAGARI.search(x) for x in lines) \
+        and (not script.get("loop_line") or bool(DEVANAGARI.search(sp.get("loop_line", ""))))
+
+
+def fill_speech(cfg: Config, script: dict) -> None:
+    """The writer often forgets the Devanagari voice lines. A second, simple call converts the finished Hinglish
+    lines, which is far more reliable than asking for both at once."""
+    src = {"hook": script["hook"], "sentences": script["sentences"], "cta": script["cta"], "loop_line": script.get("loop_line") or ""}
+    try:
+        res = llm.chat_json(cfg, "Convert each Hinglish line (Hindi written in English letters) into natural spoken Hindi in DEVANAGARI script "
+                            "for a voice-over. Same meaning, same order, same count of sentences. Write English words phonetically in Devanagari "
+                            "(AI as एआई, prompt as प्रॉम्प्ट). No digits: write numbers as Hindi words. "
+                            'Reply with JSON only in exactly this shape: {"hook": "...", "sentences": ["..."], "cta": "...", "loop_line": "..."}',
+                            json.dumps(src, ensure_ascii=False), temperature=0.2)
+        sp = {"hook": str(res.get("hook", "")).strip(), "sentences": [str(x).strip() for x in res.get("sentences") or []],
+              "cta": str(res.get("cta", "")).strip(), "loop_line": str(res.get("loop_line", "")).strip()}
+    except Exception as e:  # noqa: BLE001
+        print(f"speech fill failed: {type(e).__name__}", file=sys.stderr)
+        return
+    script["speech"] = sp
 
 
 def speech_issues(script: dict) -> list[str]:

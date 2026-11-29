@@ -902,3 +902,22 @@ class Robustness(unittest.TestCase):
             return v
         with mock.patch("reelbot.llm._groq", fake):
             self.assertEqual(llm.chat_json(cfg, "s", "u"), {"ok": 1})
+
+
+class HinglishSpeechFill(unittest.TestCase):
+    def test_missing_devanagari_is_filled_by_a_second_call(self):
+        raw = dict(HI)
+        raw.pop("speech", None)
+        reply = {"hook": "आप एआई से गलत सवाल पूछ रहे हैं।", "sentences": ["वाक्य"] * len(raw["sentences"]), "cta": "आप क्या पूछेंगे?", "loop_line": "और इसीलिए"}
+        calls = iter([raw, SHORT_REVIEW])
+        def fake(cfg, system, user, temperature=0.8):
+            return reply if system.startswith("Convert each Hinglish") else next(calls)
+        with mock.patch("reelbot.llm.chat_json", side_effect=fake):
+            script, issues = script_gen.attempt(Config(), hi_plan(), [], [], dt.date(2026, 10, 30))
+        self.assertEqual([i for i in issues if "speech" in i or "Devanagari" in i], [])
+
+    def test_scene_range_given_as_a_list(self):
+        from vendor.ig_skill import humanize
+        got = script_gen.finalize_scenes([{"sentences": [1, 2], "visual": {"type": "definition", "term": "Plan", "meaning": "a clear next step"}}],
+                                         ["One here.", "Two here.", "Three here."], humanize.load_lexicon())
+        self.assertEqual((got[0]["from"], got[0]["to"]), (1, 2))

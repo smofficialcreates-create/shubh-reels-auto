@@ -326,6 +326,11 @@ def main(argv=None) -> int:
         insights = json.load(open("data/insights.json"))
     except (OSError, json.JSONDecodeError):
         insights = None
+    from . import publish
+    today_ist = dt.datetime.now(publish.IST).date().isoformat()
+    if os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch" and cfg.can_publish and any(d.get("date") == today_ist for d in done):
+        print("a carousel was already posted today; nothing to do")
+        return 0
     script = pick_script(scripts, [d["media_id"] for d in done], insights)
     if not script:
         print("no posted reel is waiting to become a carousel yet; nothing to do")
@@ -343,7 +348,7 @@ def main(argv=None) -> int:
     result = publish_carousel(cfg, push_files(cfg, paths), caption)
     print("published carousel:", result)
     done.append({"media_id": script["media_id"], "topic": script["topic"], "carousel_id": result["id"],
-                 "date": dt.date.today().isoformat()})
+                 "date": today_ist})
     json.dump(done[-100:], open(state_path, "w"), indent=1)
     return 0
 

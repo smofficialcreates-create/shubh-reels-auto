@@ -2,7 +2,9 @@ name: weekly-carousel
 
 on:
   schedule:
-    - cron: "0 13 * * 0"          # Sunday 13:00 UTC = 18:30 IST; waits until the post time
+    # twice a week (Wednesday and Sunday); early off-the-hour triggers because GitHub can delay scheduled runs
+    - cron: "41 12 * * 0,3"       # 18:11 IST, waits until the post time
+    - cron: "53 13 * * 0,3"       # backup; stops if a carousel already went out today
   workflow_dispatch:
     inputs:
       dry_run:
@@ -20,7 +22,7 @@ concurrency:
 jobs:
   carousel:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     defaults:
       run:
         working-directory: shubh-reels-upload
