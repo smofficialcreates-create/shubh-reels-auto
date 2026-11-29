@@ -26,14 +26,18 @@ def _parse_json(text: str) -> dict:
         return json.loads(m.group(0))
 
 
-def _post(url, headers, payload, tries=3):
+def _post(url, headers, payload, tries=4):
     last = None
     for k in range(tries):
         try:
             r = requests.post(url, headers=headers, json=payload, timeout=90)
             if r.status_code in (429, 500, 502, 503, 504):
                 last = f"HTTP {r.status_code}"
-                time.sleep(4 * (k + 1))
+                try:
+                    wait = float(r.headers.get("retry-after", 0))
+                except ValueError:
+                    wait = 0
+                time.sleep(min(30, max(wait, 5 * (k + 1))))
                 continue
             r.raise_for_status()
             return r.json()
@@ -47,7 +51,7 @@ def _groq(cfg: Config, system: str, user: str, temperature: float) -> dict:
     data = _post(
         "https://api.groq.com/openai/v1/chat/completions",
         {"Authorization": f"Bearer {cfg.groq_key}"},
-        {"model": cfg.groq_model, "temperature": temperature, "max_completion_tokens": 3000,
+        {"model": cfg.groq_model, "temperature": temperature, "max_completion_tokens": 4000,
          "reasoning_effort": "low", "response_format": {"type": "json_object"},
          "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
     return _parse_json(data["choices"][0]["message"]["content"])
@@ -68,8 +72,12 @@ def chat_json(cfg: Config, system: str, user: str, temperature: float = 0.8) -> 
     for name, key, fn in (("groq", cfg.groq_key, _groq), ("gemini", cfg.gemini_key, _gemini)):
         if not key:
             continue
-        try:
-            return fn(cfg, system, user, temperature)
-        except Exception as e:  # noqa: BLE001 - try the next provider
-            errors.append(f"{name}: {type(e).__name__}: {str(e)[:120]}")
+        for k in range(2):                       # a malformed JSON reply is worth one more try
+            try:
+                return fn(cfg, system, user, temperature)
+            except json.JSONDecodeError as e:
+                errors.append(f"{name}: JSONDecodeError {str(e)[:60]}")
+            except Exception as e:  # noqa: BLE001 - try the next provider
+                errors.append(f"{name}: {type(e).__name__}: {str(e)[:120]}")
+                break
     raise LLMError("no LLM available: " + "; ".join(errors or ["no API key set"]))

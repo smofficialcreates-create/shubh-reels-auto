@@ -61,7 +61,7 @@ def push_media(cfg: Config, video_path: str, cover_path: str | None = None, bran
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 
-def wait_until(hhmm: str, lead_min: int = 3, max_wait_min: int = 90) -> None:
+def wait_until(hhmm: str, lead_min: int = 3, max_wait_min: int = 120) -> None:
     """Sleep until hh:mm India time (minus a few minutes for upload and processing), but only when
     that moment is less than max_wait_min away. Past it, or far in the future, post at once."""
     try:

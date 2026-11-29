@@ -852,3 +852,53 @@ class Series(unittest.TestCase):
         from reelbot import props
         a = props.repo_card("acme/notely", "A plain text notebook that links your notes", ["Python", "MIT"], 2.0)
         self.assertEqual(a.shape[2], 4)
+
+
+class Robustness(unittest.TestCase):
+    def lex(self):
+        from vendor.ig_skill import humanize
+        return humanize.load_lexicon()
+
+    def test_scenes_are_parsed_leniently_and_digits_are_ok_on_screen(self):
+        body = ["Ask for three questions first.", "Then answer them.", "Then let it write."]
+        raw = [{"from": 1, "to": 9, "label": "demo", "visual": {"type": "Chat_Demo", "prompt": "Ask me 3 questions first", "result": "1. Who reads it?"}},
+               {"start": 2, "end": 3, "type": "checklist", "labels": ["answer", "refine", "send"]}]      # flat shape, out-of-range end
+        got = script_gen.finalize_scenes(raw, body, self.lex())
+        self.assertEqual([x["visual"]["type"] for x in got], ["chat", "checklist"])
+        self.assertEqual(got[0]["to"], 3)
+
+    def test_dropped_scenes_are_reported_back_to_the_writer(self):
+        script_gen._DROPS.clear()
+        script_gen.finalize_scenes([{"from": 1, "to": 1, "visual": {"type": "hologram"}}], ["One sentence here."], self.lex())
+        self.assertTrue(any("hologram" in d for d in script_gen._DROPS))
+
+    def test_repeated_hook_opening_is_penalised(self):
+        opts = ["Nobody mentions this about your inbox.", "Your inbox is quietly stealing your first hour."]
+        raw = dict(SHORT, hook_options=opts, hook_mechanisms=["nobody mentions", "hidden truth"])
+        fresh = script_gen.finalize(raw, dict(short_plan(), recent_hooks=[]))["hook"]
+        used = script_gen.finalize(raw, dict(short_plan(), recent_hooks=["Nobody mentions this about monitors."]))["hook"]
+        self.assertTrue(fresh.startswith("Nobody mentions") or fresh == opts[1])
+        self.assertEqual(used, opts[1])
+
+    def test_off_niche_stories_are_filtered(self):
+        from reelbot import topic
+        cand = research.Candidate(1, "Skimmer found on shops", "u", "X", "2026-11-01", 1)
+        good = {"audience": 9, "curiosity": 9, "practical": 9, "timeliness": 9, "originality": 9, "story": 9}
+        for sc in (dict(good, audience=3), dict(good, practical=2), good):
+            with mock.patch("reelbot.llm.chat_json", return_value={"ranked": [{"id": 1, "category": "ai_discoveries", "angle": "a", "scores": sc}]}):
+                got = topic.choose(Config(), [cand], [], dt.date(2026, 11, 2))
+            self.assertEqual(len(got), 1 if sc is good else 0)
+
+    def test_llm_retries_malformed_json_once(self):
+        from reelbot import llm
+        cfg = Config()
+        cfg.groq_key, cfg.gemini_key = "k", ""
+        seq = iter([ValueError, {"ok": 1}])
+        def fake(c, s, u, t):
+            v = next(seq)
+            if v is ValueError:
+                import json as _j
+                raise _j.JSONDecodeError("bad", "x", 0)
+            return v
+        with mock.patch("reelbot.llm._groq", fake):
+            self.assertEqual(llm.chat_json(cfg, "s", "u"), {"ok": 1})

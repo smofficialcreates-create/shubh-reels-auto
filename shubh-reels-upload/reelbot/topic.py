@@ -26,7 +26,7 @@ Brand: intelligent, modern, practical, curiosity-driven. Not generic motivation,
 
 You get a list of REAL recent stories (id, title, publisher, age in days, snippet). Choose up to 8 that could become a genuinely useful 30-second reel.
 A story qualifies only if it teaches something useful, reveals something surprising, solves a real problem, gives a practical advantage or explains an important development. Trending is not the same as valuable: skip developer-only tools and code topics (anything a student who does not code cannot use tomorrow), skip gossip, funding rounds, politics, hardware specs, and developer-only topics (code, servers, CI pipelines, command lines): a non-coder student must be able to use the idea tomorrow. Skip anything the viewer cannot use or learn from.
-Rate each chosen story 0-10 on: audience (relevance), curiosity (stopping power), practical (value to the viewer), timeliness (is there a reason to post it now), originality (fresh angle), story (storytelling potential). Be harsh; most stories deserve 4-6.
+Rate each chosen story 0-10 on: audience (relevance), curiosity (stopping power), practical (value to the viewer), timeliness (is there a reason to post it now), originality (fresh angle), story (storytelling potential). Be harsh; most stories deserve 4-6. Give audience and practical 3 or less to security incidents, privacy lawsuits, child products, platform policy fights, hardware and anything a student cannot act on tomorrow.
 Give each a category from the list given, and one sentence "angle": what the viewer will be able to do or understand after the reel.
 Reply with JSON only: {"ranked": [{"id": 1, "category": "...", "angle": "...", "scores": {"audience": 0, "curiosity": 0, "practical": 0, "timeliness": 0, "originality": 0, "story": 0}, "reject_reason": ""}]}"""
 
@@ -90,6 +90,9 @@ def choose(cfg: Config, cands: list[Candidate], history: list[dict], today: dt.d
         except (KeyError, ValueError, TypeError):
             continue
         total = round(base + category_bonus(cat, history), 1)
+        sc = r["scores"]
+        if float(sc.get("audience", 0)) < 6 or float(sc.get("practical", 0)) < 6:      # off-niche or not usable tomorrow
+            continue
         if base >= MIN_TOTAL and total >= MIN_TOTAL and not r.get("reject_reason"):
             ranked.append({"candidate": c, "category": cat, "angle": str(r.get("angle", ""))[:240],
                            "scores": r["scores"], "base": base, "total": total})

@@ -2,7 +2,11 @@ name: daily-reel
 
 on:
   schedule:
-    - cron: "0 13 * * *"          # 13:00 UTC = 18:30 IST: starts early, then waits until the post time
+    # GitHub can delay scheduled runs by hours (it did: posts landed at 2-4 am). Several early, off-the-hour
+    # triggers; the first one to run posts and the rest see "already posted today" and stop.
+    - cron: "37 11 * * *"         # 17:07 IST, waits until the post time
+    - cron: "41 12 * * *"         # 18:11 IST backup
+    - cron: "53 13 * * *"         # 19:23 IST backup
   workflow_dispatch:
     inputs:
       dry_run:
@@ -25,7 +29,7 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     defaults:
       run:
         working-directory: shubh-reels-upload

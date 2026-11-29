@@ -132,7 +132,7 @@ The viewer must be able to use it tomorrow with a free general AI assistant or o
 SHORT_RULES = """HARD RULES (short reel)
 - Spoken text only: no emojis, no hashtags, no links, no stage directions, no em dashes, NO DIGITS (numbers as words).
 - Never include: prices, plans, "free" claims, version numbers, percentages, income or money claims, guarantees, or anything about politics, religion, health, law, investing, alcohol, tobacco or drugs.
-- Every sentence at most 18 words. Hook + body + closing line: 70 to 100 words in total. Body of 5 to 8 sentences.
+- Never write email addresses, @handles, URLs or file names. Every sentence at most 18 words. Hook + body + closing line: 70 to 100 words in total. Body of 5 to 8 sentences.
 - Do NOT write a greeting, a name, "I'm Shubh" or a follow request: the brand line is added automatically at the end.
 - The closing line follows the CLOSING STYLE given in the task, tied to the content, one sentence, spoken, no digits (numbers as words).
 - "loop_line": 3 to 8 words, a lead-in clause that is spoken as the very last words and flows grammatically into the HOOK when the video restarts (for example "And that is exactly why" then the hook "Nobody mentions this."). No question mark, no digits."""
@@ -164,8 +164,11 @@ _NEAR: list = []         # scripts that passed every hard check but missed the q
 PASS_ACCURACY = 16
 PASS_DEPTH = 12
 MIN_WORDS = 140
-SHORT_WORDS = (70, 105)
+SHORT_WORDS = (70, 112)
 SHORT_DEPTH = 10
+_DROPS: list[str] = []      # why scenes were dropped in the last finalize (fed back to the writer)
+TYPE_ALIASES = {"chat_demo": "chat", "demo": "chat", "conversation": "chat", "comparison": "compare", "list": "checklist",
+                "steps": "flow", "process": "flow", "stack": "layers", "term": "definition", "stat": "counter"}
 VISUAL_TYPES = ("definition", "flow", "layers", "compare", "numeral", "counter", "checklist", "chat", "keyword", "repo")
 
 REPO_RULES = """REPO OF THE DAY (the SOURCE starts with verified REPO FACTS, then the project's README)
@@ -268,6 +271,9 @@ def finalize(raw: dict, plan: dict | None = None) -> dict:
         _res, overall, verdict, flags = hookscore.run(h)
         if re.match(r"(nobody (mentions|tells|talks)|i just (figured|found|realized|learned))", h, re.I):
             overall += 8          # the two hook styles the owner prefers
+        lead3 = " ".join(h.lower().split()[:3])
+        if lead3 and sum(1 for p in (plan or {}).get("recent_hooks", []) if " ".join(p.lower().split()[:3]) == lead3) >= 1:
+            overall -= 20         # same opening as a recent reel: the feed starts to look templated
         scored.append((overall, h, i))
     if not scored:
         raise ValueError("no hooks")
@@ -372,13 +378,22 @@ def finalize_scenes(raw, body: list[str], lex) -> list[dict]:
     n = len(body)
     for sc in raw:
         try:
-            a, b = int(sc["from"]), int(sc["to"])
-            v = sc["visual"]
-            typ = v["type"]
-        except (KeyError, TypeError, ValueError):
+            a = int(sc.get("from", sc.get("start", sc.get("sentence", 0))))
+            b = int(sc.get("to", sc.get("end", a)))
+            v = sc.get("visual") if isinstance(sc.get("visual"), dict) else sc
+            typ = str(v["type"]).strip().lower()
+            typ = TYPE_ALIASES.get(typ, typ)
+        except (KeyError, TypeError, ValueError, AttributeError):
+            _DROPS.append("a scene is missing from, to or visual.type")
             continue
-        if typ not in VISUAL_TYPES or not (1 <= a <= b <= n):
+        a, b = max(1, a), min(n, b)
+        if typ not in VISUAL_TYPES:
+            _DROPS.append(f"unknown visual type '{typ}' (use only {', '.join(VISUAL_TYPES)})")
             continue
+        if a > b:
+            _DROPS.append(f"scene range {sc.get('from')}-{sc.get('to')} is outside the {n} body sentences")
+            continue
+        v = dict(v, type=typ)
         spoken = " ".join(body[a - 1:b])
         clean_v = {"type": typ}
         try:
@@ -410,9 +425,11 @@ def finalize_scenes(raw, body: list[str], lex) -> list[dict]:
                 clean_v["word"] = w.lower() if w else None
             elif typ == "repo":
                 clean_v.update(name=re.sub(r"[^\w./-]", "", str(v.get("name", "")))[:60], what=_txt(v.get("what", ""), 14, lex), tags=[])
-        except (KeyError, TypeError, ValueError):
+        except (KeyError, TypeError, ValueError, AttributeError):
+            _DROPS.append(f"a {typ} scene was missing fields")
             continue
-        if re.search(r"\d", json.dumps({k: x for k, x in clean_v.items() if k not in ("value", "n", "total", "sync", "name", "tags")})):
+        if typ != "repo" and safety.check_text("scene", json.dumps({k: x for k, x in clean_v.items() if k not in ("value", "n", "total", "sync")})):
+            _DROPS.append("on-screen text contained a price, statistic or claim")      # plain digits are fine on screen
             continue
         out.append({"from": a, "to": b, "label": _txt(sc.get("label", ""), 3, lex).lower() or None, "visual": clean_v})
     return out
@@ -421,8 +438,8 @@ def finalize_scenes(raw, body: list[str], lex) -> list[dict]:
 def scene_issues(script: dict, short: bool = False, lead: str | None = "chat") -> list[str]:
     sc = script.get("scenes") or []
     issues = []
-    if len(sc) < (3 if short else 4):
-        issues.append(f"only {len(sc)} usable scenes (need at least {3 if short else 4})")
+    if len(sc) < (2 if short else 4):
+        issues.append(f"only {len(sc)} usable scenes (need at least {2 if short else 4})" + (f"; dropped: {sorted(set(_DROPS))[:3]}" if _DROPS else ""))
     types = [x["visual"]["type"] for x in sc]
     if len(set(types)) < (2 if short else 3):
         issues.append(f"scenes use too few different visual types")
@@ -519,6 +536,7 @@ def rubric_total(r: dict) -> tuple[int, dict]:
 
 def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], today: dt.date) -> tuple[dict | None, list[str]]:
     system, user = writer_prompt(plan, history, problems, today)
+    _DROPS.clear()
     try:
         raw = llm.chat_json(cfg, system, user, temperature=0.75)
         script = finalize(raw, plan)
@@ -734,8 +752,10 @@ def generate(cfg: Config, history: list[dict], today: dt.date | None = None, lan
     if sp:                                       # series first; the normal plans stay behind them as the fallback
         at = 1 if promised else 0
         plans[at:at] = sp
+    recent = [h.get("hook", "") for h in history][-8:]
     for plan in plans:
         plan.setdefault("fmt", fmt)
+        plan["recent_hooks"] = recent
         plan.update({k: v for k, v in eng.items() if k in ("cta_style", "teaser", "promised")})
         plan["lang"] = lang
         if plan["mode"] == "source":

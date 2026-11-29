@@ -60,8 +60,13 @@ def main(argv=None) -> int:
     os.makedirs(args.out_dir, exist_ok=True)
     history = load_history()
     t0 = time.time()
+    today_ist = dt.datetime.now(publish.IST).date()
+    if (not args.sample and cfg.can_publish and os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch"
+            and any(str(h.get("posted_at") or "")[:10] == today_ist.isoformat() for h in history)):
+        print(f"already posted today ({today_ist}, India time); nothing to do")
+        return 0
 
-    script = dict(SAMPLE) if args.sample else script_gen.generate(cfg, history)
+    script = dict(SAMPLE) if args.sample else script_gen.generate(cfg, history, today=today_ist)
     if not args.sample:
         series.assign(script, history)
     json.dump(script, open(os.path.join(args.out_dir, "script.json"), "w"), indent=2)
@@ -117,7 +122,7 @@ def main(argv=None) -> int:
     print("published:", result)
     if script.get("first_comment"):
         publish.post_comment(cfg, result["id"], script["first_comment"])
-    history.append({"date": dt.date.today().isoformat(), "topic": script["topic"], "category": script.get("category"),
+    history.append({"date": today_ist.isoformat(), "topic": script["topic"], "category": script.get("category"),
                     "hook": script["hook"], "format": script.get("format"), "hook_mechanism": script.get("hook_mechanism"),
                     "lang": script.get("lang") or "en", "cta_type": script.get("cta_type"), "cta_style": script.get("cta_style") or "question",
                     "keyword": script.get("keyword") or None, "promise": script.get("teaser") or None, "words": len(" ".join(brand.spoken(script)).split()),
