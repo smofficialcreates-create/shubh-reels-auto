@@ -241,7 +241,7 @@ def synth_edge(texts: list[str], voice: str, rate: str = "+0%", pitch: str = "+0
                 last = e
                 time.sleep(2 * (k + 1))
         else:
-            raise RuntimeError(f"edge voice failed: {type(last).__name__}")
+            raise RuntimeError(f"edge voice failed: {type(last).__name__}: {str(last)[:100]}")
     nar = assemble(chunks, SR, texts)
     peak = float(np.max(np.abs(nar.audio))) or 1.0
     nar.audio = (nar.audio / peak * 0.9).astype(np.float32)
