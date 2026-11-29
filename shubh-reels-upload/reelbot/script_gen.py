@@ -115,7 +115,7 @@ You receive the script, a mode, and when present the SOURCE article. Score hones
  visuals /10 (the scene visuals show the idea accurately and fit the sentences they sit on)
  originality /5
 Also list "unsupported_claims": any statement that is wrong, overstated, contested, or (source mode) not backed by the SOURCE. Standard textbook definitions are not unsupported.
-LANGUAGE "Hinglish": judge it as natural, correct, friendly Hinglish, and check that "speech" (Devanagari) says the same thing as the Hinglish lines, line by line, with nothing mistranslated, unsafe or changed in meaning.
+LANGUAGE "Hinglish": judge it as natural, friendly, English-heavy Hinglish (Roman letters, Hindi only as glue), correct and safe. Reject plain English or formal textbook Hindi.
 FORMAT "short" (about 35 seconds): judge depth as one clear mechanism, one concrete demo and one limit; do NOT reject it for having fewer than three stages. Reject a short reel whose closing line is only a request to save or follow, or whose demo is not useful tomorrow.
 Reject for: medical, legal or financial advice; income promises; politics, religion, alcohol, tobacco, drugs; disparaging a person or company; pricing or free claims; fewer than three stages; padding; a visual that contradicts the sentence.
 Reply with JSON only: {"hook": 0, "accuracy": 0, "depth": 0, "clarity": 0, "retention": 0, "visuals": 0, "originality": 0, "unsupported_claims": [], "problems": []}"""
@@ -151,9 +151,51 @@ SHORT_SCHEMA = SCHEMA.replace("11 to 17 body sentences following the SHAPE", "5 
     .replace(' "cover_text"', ' "keyword": "ONLY for the keyword style: one of PROMPT, STEPS, GUIDE, CHECKLIST, TEMPLATE, else empty",\n "reward_text": "ONLY for the keyword style: the message sent to commenters, else empty",\n "cover_text"', 1) \
     .replace(' "cover_text"', ' "loop_line": "3 to 8 word lead-in that flows into the hook when the video restarts",\n "cover_text"', 1)
 
-HI_BLOCK = """LANGUAGE: HINGLISH. Write ALL on-screen and caption text (hook_options, sentences, scene labels and rows, cta, loop_line, caption, cover_text, takeaway, first_comment) in natural, friendly Hinglish: Hindi grammar and everyday Hindi words written in the ENGLISH ALPHABET, with common English words kept as they are (AI, prompt, resume, interview, chatbot). Short and conversational, like a helpful senior talking to a college student; address the viewer as "aap". The chat demo prompt and its answer stay in simple English, because that is what people type to an assistant.
-ALSO return "speech": the SAME lines written in DEVANAGARI script for the voice, line by line and word for word parallel to the Hinglish (same meaning, same order), English words spelled phonetically in Devanagari (for example एआई, प्रॉम्प्ट, रिज़्यूमे, इंटरव्यू, चैटबॉट). Shape: {"hook_options": [one per hook option, same order], "sentences": [one per body sentence, same count], "cta": "...", "loop_line": "..."}. No digits in any script (numbers as words). Every rule above (closing style, safety, length) applies to the Hinglish lines.
+HI_BLOCK = """LANGUAGE: HINGLISH, ENGLISH-HEAVY. Write the way young Indians talk on Instagram: about 60 percent English words and Hindi only as glue. Nouns, tools and ideas stay English (prompt, inbox, notes, folder, resume, interview, focus, habit, review, AI). Hindi glue words: hai, hain, ho, ko, ke liye, ka, ki, se, mein, aur, ye, wo, nahi, kya, kaise, kyunki, toh, bhi, karo, dekho, pehle, phir, jab, bas, mat, aap. Roman letters only, never Devanagari. EVERY line (hook, each body sentence, closing line, loop line) must contain at least one Hindi word: never write a plain English sentence. Casual, not formal: no "sahayak", "upayog", "kripya".
+Examples: "Aapka inbox kabhi empty nahi hota, kyunki aap sab kuch ek jagah dump karte ho." / "Ye ek prompt try karo: apne notes ko three groups mein sort karo." / "Pehle capture karo, phir sort, phir weekly review."
+Write ALL on-screen and caption text (hook_options, sentences, scene labels and rows, cta, loop_line, caption, cover_text, takeaway, first_comment) this way, addressing the viewer as "aap". The chat demo prompt and its answer stay in simple English (that is what people type to an assistant). Do NOT write a "speech" field: the voice lines are made from your text automatically.
+Every rule above (closing style, safety, length) applies. Never refer to the screen ("left", "right", "above", "below").
 SCENES stay exactly as specified above: a list of objects {"from": 1, "to": 2, "label": "2-3 words", "visual": {"type": "chat", "prompt": "...", "result": "..."}}, the first one a chat scene starting at sentence 1."""
+HINDI_WORDS = set("""hai hain ho hoon tha thi hota hoti hote karo karna karte karta karti kar kiya kare ko ke ki ka se mein par pe aur ya toh bhi nahi nahin mat kya kaise kyun kyunki ye yeh wo woh jab tab phir pehle abhi bas sirf ek hi aap apna apni apne tum mera meri ab kuch sab koi lo dekho batao bolo chahiye chahte wala wale wali liye liya kal aaj isliye lekin magar agar jaise jitna itna kitna jagah sabse zyada bahut accha achha acha naya naye kabhi hamesha seedha aasaan fayda karein kijiye puchho pucho likho rakho banao sochna sochte milta milega hoga hogi""".split())
+
+
+def hinglish_issues(script: dict) -> list[str]:
+    """On-screen text must really be Hinglish (Roman letters, a Hindi word in every line) and English-heavy."""
+    lines = [script["hook"]] + list(script["sentences"]) + [script["cta"]] + ([script["loop_line"]] if script.get("loop_line") else [])
+    issues = []
+    if any(DEVANAGARI.search(x) for x in lines):
+        issues.append("on-screen Hinglish must use Roman letters, not Devanagari")
+    words = [re.sub(r"[^a-z']", "", w.lower()) for x in lines for w in x.split()]
+    words = [w for w in words if w]
+    hits = sum(1 for w in words if w in HINDI_WORDS)
+    plain = [x for x in lines if not any(re.sub(r"[^a-z']", "", w.lower()) in HINDI_WORDS for w in x.split())]
+    if plain:
+        issues.append(f"these lines are plain English, add Hindi glue words (hai, ko, ke liye, aur, nahi, karo...): {plain[:2]}")
+    if words and hits / len(words) > 0.6:
+        issues.append("too much Hindi: keep it English-heavy (about 60 percent English words)")
+    return issues
+
+
+SCREEN_REF = re.compile(r"\b(left|right)\s*:|\bon the (left|right)\b|\b(above|below)\b|\bon (the )?screen\b|\bthis (chart|card|screen|box)\b", re.I)
+
+
+def fit_labels(script: dict) -> None:
+    """A flow, layer or checklist may only show steps the voice actually says. Unspoken labels are removed; with fewer than three left the scene is dropped."""
+    body, keep = script["sentences"], []
+    for sc in script.get("scenes") or []:
+        v = sc["visual"]
+        key = {"flow": "nodes", "layers": "labels", "checklist": "labels"}.get(v.get("type"))
+        if key and v.get(key):
+            spoken = " ".join(body[sc["from"] - 1:sc["to"]]).lower()
+            items = [x for x in v[key] if any(len(w) >= 3 and w[:5] in spoken for w in re.findall(r"[a-z']+", x.lower()))]
+            if len(items) < 3:
+                continue
+            if len(items) != len(v[key]):
+                v[key], v["sync"] = items, []
+        keep.append(sc)
+    script["scenes"] = keep
+
+
 HI_BLOCK_RE = [(re.compile(r"\b(muft|mufat|guarantee[d]?|pakka|kamai|kamayi|lakh|crore|paisa kamao)\b", re.I), "pricing, income or guarantee claim (Hinglish)"),
                (re.compile(r"मुफ़्त|मुफ्त|फ्री|गारंटी|कमाई|लाख|करोड़|पैसे कमा"), "pricing, income or guarantee claim (Hindi)")]
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
@@ -564,11 +606,17 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
         issues += engage.check_cta(plan.get("cta_style"), script["cta"], script)
     elif words < MIN_WORDS or len(script["sentences"]) < 9:
         issues.append(f"too thin for a deep explainer: {words} words, {len(script['sentences'])} sentences (need {MIN_WORDS}+ words, 9+ sentences)")
+    if short:
+        fit_labels(script)
+        m = SCREEN_REF.search(" ".join([script["hook"]] + script["sentences"] + [script["cta"]]))
+        if m:
+            issues.append(f"the voice must not point at the screen ('{m.group(0)}'): say the idea itself")
     issues += scene_issues(script, short, seriesbank.LEAD.get(plan.get("series_id"), "chat") if plan.get("series_id") else "chat")
     if script.get("loop_line"):
         issues += safety.check_text("loop line", script["loop_line"])
     if plan.get("lang") == "hi":
-        if not speech_ok(script):
+        issues += hinglish_issues(script)
+        if not issues:                           # the voice lines are a transliteration of the final text
             fill_speech(cfg, script)
         issues += speech_issues(script)
     elif script["hook_score"] < HOOK_FLOOR:
@@ -582,8 +630,6 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
     review_input = {"script": {k: script[k] for k in ("hook", "sentences", "cta", "takeaway", "scenes", "opinions")},
                     "mode": plan["mode"], "format": "short" if short else "long",
                     "language": "Hinglish" if plan.get("lang") == "hi" else "English"}
-    if plan.get("lang") == "hi":
-        review_input["speech"] = script.get("speech")
     if source:
         review_input["SOURCE"] = plan["excerpt"]
         review_input["verified_evidence"] = verified
@@ -621,9 +667,10 @@ def fill_speech(cfg: Config, script: dict) -> None:
     lines, which is far more reliable than asking for both at once."""
     src = {"hook": script["hook"], "sentences": script["sentences"], "cta": script["cta"], "loop_line": script.get("loop_line") or ""}
     try:
-        res = llm.chat_json(cfg, "Convert each Hinglish line (Hindi written in English letters) into natural spoken Hindi in DEVANAGARI script "
-                            "for a voice-over. Same meaning, same order, same count of sentences. Write English words phonetically in Devanagari "
-                            "(AI as एआई, prompt as प्रॉम्प्ट). No digits: write numbers as Hindi words. "
+        res = llm.chat_json(cfg, "TRANSLITERATE, do not translate. Each line is Hinglish (Hindi and English words in Roman letters). Rewrite the SAME words "
+                            "in Devanagari script for a voice-over: Hindi words in Devanagari, English words spelled phonetically in Devanagari "
+                            "(prompt as प्रॉम्प्ट, inbox as इनबॉक्स, AI as एआई). Keep the exact wording, order and sentence count; never replace an English "
+                            "word with a formal Hindi word. No digits: write numbers as words. "
                             'Reply with JSON only in exactly this shape: {"hook": "...", "sentences": ["..."], "cta": "...", "loop_line": "..."}',
                             json.dumps(src, ensure_ascii=False), temperature=0.2)
         sp = {"hook": str(res.get("hook", "")).strip(), "sentences": [str(x).strip() for x in res.get("sentences") or []],

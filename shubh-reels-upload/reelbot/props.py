@@ -249,28 +249,28 @@ def follow_prop(t: float, th: Theme = NAVY_T, w: int = 420, h: int = 120) -> np.
     return _finish(img)
 
 
-def chat_card(prompt: str, reply: str, t: float, th: Theme = NAVY_T, w: int = 840, h: int = 470) -> np.ndarray:
+def chat_card(prompt: str, reply: str, t: float, th: Theme = NAVY_T, w: int = 840, h: int = 540) -> np.ndarray:
     """An AI-assistant window: the prompt types itself, three dots pulse, then the answer streams in."""
     img = card_base(w, h, "// ask your AI assistant", "demo", th)
     d = ImageDraw.Draw(img)
     pad = 46
-    f = fonts.get("sans", 31 * S)
+    f = fonts.get("sans", 36 * S)
     x0, y0 = (pad + 28) * S, (pad + 84) * S
     maxw = (w - 56 - 150) * S
     user_bg = th.ink if th.name != "ivory" else IVORY_BUBBLE
-    typed = prompt[: max(0, int((t - 0.25) * 52))]
+    typed = prompt[: max(0, int((t - 0.25) * 48))]
     if typed:
         lines = _wrap(typed, f, maxw - 48 * S)
-        bh = (len(lines) * 44 + 34) * S
+        bh = (len(lines) * 50 + 36) * S
         bw = min(maxw, max(f.getlength(l) for l in lines) + 48 * S)
         bx1 = (pad + w - 28) * S
         d.rounded_rectangle([bx1 - bw, y0, bx1, y0 + bh], radius=26 * S, fill=user_bg + (255,))
         for i, l in enumerate(lines):
-            d.text((bx1 - bw + 24 * S, y0 + (17 + i * 44) * S), l, font=f, fill=(th.card if th.name != "ivory" else th.ink) + (255,))
+            d.text((bx1 - bw + 24 * S, y0 + (17 + i * 50) * S), l, font=f, fill=(th.card if th.name != "ivory" else th.ink) + (255,))
         y_reply = y0 + bh + 26 * S
     else:
         y_reply = y0
-    t_type_end = 0.25 + len(prompt) / 52.0
+    t_type_end = 0.25 + len(prompt) / 48.0
     t_reply = t_type_end + 0.55
     if typed and t >= t_type_end and t < t_reply:
         for i in range(3):
@@ -282,12 +282,12 @@ def chat_card(prompt: str, reply: str, t: float, th: Theme = NAVY_T, w: int = 84
         shown = " ".join(words[: int((t - t_reply) * 14) + 1])
         lines = _wrap(shown, f, maxw)
         full = _wrap(reply, f, maxw)
-        bh = (len(full) * 44 + 34) * S
+        bh = (len(full) * 50 + 36) * S
         bw = min(maxw, max(f.getlength(l) for l in full) + 48 * S)
         d.rounded_rectangle([x0, y_reply, x0 + bw, y_reply + bh], radius=26 * S, fill=th.soft + (255,))
         d.ellipse([x0 - 4 * S, y_reply - 12 * S, x0 + 20 * S, y_reply + 12 * S], fill=th.c_fill + (255,))
         for i, l in enumerate(lines):
-            d.text((x0 + 24 * S, y_reply + (17 + i * 44) * S), l, font=f, fill=th.ink + (255,))
+            d.text((x0 + 24 * S, y_reply + (17 + i * 50) * S), l, font=f, fill=th.ink + (255,))
     return _finish(img)
 
 

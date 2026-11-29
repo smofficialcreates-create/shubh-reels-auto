@@ -6,8 +6,8 @@ OUTRO = "Follow for more smart ways to work."
 OUTRO_SHORT = "I'm Shubh. Follow for more."   # short reels: name goes last, payoff comes first
 
 
-OUTRO_SHORT_HI = "Main Shubh hoon. Aur ke liye follow karo."
-OUTRO_HI_SPEECH = "मैं शुभ हूँ। और वीडियो के लिए फ़ॉलो करो।"
+OUTRO_SHORT_HI = "Main Shubh hoon. Aise aur tips ke liye follow karo."
+OUTRO_HI_SPEECH = "मैं शुभ हूँ। ऐसे और टिप्स के लिए फ़ॉलो करो।"
 
 
 def is_hi(script: dict) -> bool:

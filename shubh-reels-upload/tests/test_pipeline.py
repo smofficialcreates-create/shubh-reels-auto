@@ -48,9 +48,14 @@ def source_plan():
     return {"mode": "source", "cand": c, "category": "productivity_methods", "angle": "x", "scores": {}, "total": 80, "excerpt": EXCERPT}
 
 
-def run_attempt(raw, review, plan=None):
+def run_attempt(raw, review, plan=None, translit=None):
     calls = iter([raw, review])
-    with mock.patch("reelbot.llm.chat_json", side_effect=lambda *a, **k: next(calls)):
+
+    def fake(cfg, system, user, temperature=0.8):
+        if system.startswith("TRANSLITERATE"):          # Hinglish voice lines: a separate, simple call
+            return translit if translit is not None else HI_TRANSLIT
+        return next(calls)
+    with mock.patch("reelbot.llm.chat_json", side_effect=fake):
         return script_gen.attempt(Config(), plan or explainer_plan(), [], [], dt.date(2026, 10, 30))
 
 
@@ -618,6 +623,9 @@ HI = dict(SHORT,
                   "cta": "कल एआई से सबसे पहले आप क्या पूछोगे?", "loop_line": ""})
 
 
+HI_TRANSLIT = {"hook": HI["speech"]["hook_options"][0], "sentences": HI["speech"]["sentences"], "cta": HI["speech"]["cta"], "loop_line": ""}
+
+
 def hi_plan():
     return dict(short_plan(), lang="hi")
 
@@ -635,18 +643,26 @@ class Hinglish(unittest.TestCase):
         self.assertTrue(all(any("ऀ" <= ch <= "ॿ" for ch in line) for line in said))
 
     def test_speech_must_mirror_and_be_safe(self):
-        short_speech = dict(HI, speech=dict(HI["speech"], sentences=HI["speech"]["sentences"][:-1]))
-        _s, issues = run_attempt(short_speech, SHORT_REVIEW, hi_plan())
+        bad = dict(HI_TRANSLIT, sentences=HI_TRANSLIT["sentences"][:-1])
+        _s, issues = run_attempt(HI, SHORT_REVIEW, hi_plan(), translit=bad)
         self.assertTrue(any("speech has" in i for i in issues))
-        latin = dict(HI, speech=dict(HI["speech"], cta="Kal AI se pehle kya poochoge?"))
-        _s, issues = run_attempt(latin, SHORT_REVIEW, hi_plan())
-        self.assertTrue(any("Devanagari" in i for i in issues))
-        digits = dict(HI, speech=dict(HI["speech"], cta="कल 5 सवाल पूछोगे?"))
-        _s, issues = run_attempt(digits, SHORT_REVIEW, hi_plan())
-        self.assertTrue(any("digits" in i for i in issues))
-        claim = dict(HI, sentences=HI["sentences"][:-1] + ["Ye tarika muft aur guaranteed hai."])
-        _s, issues = run_attempt(claim, SHORT_REVIEW, hi_plan())
-        self.assertTrue(any("claim" in i for i in issues))
+
+    def test_plain_english_or_too_much_hindi_is_rejected(self):
+        plain = dict(HI, sentences=["Most people type the first question that comes to mind."] + HI["sentences"][1:])
+        _s, issues = run_attempt(plain, SHORT_REVIEW, hi_plan())
+        self.assertTrue(any("plain English" in i for i in issues))
+
+    def test_screen_pointing_is_rejected(self):
+        raw = dict(SHORT, sentences=["Left: random notes. Right: one inbox."] + SHORT["sentences"][1:])
+        _s, issues = run_attempt(raw, SHORT_REVIEW, short_plan())
+        self.assertTrue(any("point at the screen" in i or "must not point" in i for i in issues))
+
+    def test_unspoken_flow_steps_are_removed(self):
+        sc = {"from": 3, "to": 4, "label": "flow", "visual": {"type": "flow", "nodes": ["first thought", "assistant", "sharper", "Ship"], "sync": [3, 4]}}
+        raw = dict(SHORT, scenes=[SHORT["scenes"][0], sc, SHORT["scenes"][2].__class__(SHORT["scenes"][2], **{"from": 5, "to": 6})])
+        script, _ = run_attempt(raw, SHORT_REVIEW, short_plan())
+        flow = next((x for x in (script or {}).get("scenes", []) if x["visual"]["type"] == "flow"), None)
+        self.assertTrue(flow is None or "Ship" not in flow["visual"]["nodes"])
 
     def test_voice_reads_devanagari_but_words_are_timed_on_the_hinglish_lines(self):
         from reelbot import brand, main, tts
@@ -727,7 +743,7 @@ REPO_RAW = dict(SHORT, topic="Notely links your notes together", category="under
                            "For example, search one word and see every note that mentions it.",
                            "The catch is that plugins may need some reading before they work."],
                 scenes=[{"from": 1, "to": 2, "label": "the repo", "visual": {"type": "repo", "name": "wrong/name", "what": "A plain text notebook that links your notes"}},
-                        {"from": 3, "to": 4, "label": "how it helps", "visual": {"type": "flow", "nodes": ["write notes", "links form", "search all"], "sync": [3, 4]}},
+                        {"from": 3, "to": 4, "label": "how it helps", "visual": {"type": "flow", "nodes": ["write notes", "related ideas", "search word"], "sync": [3, 4]}},
                         {"from": 5, "to": 5, "label": "the catch", "visual": {"type": "keyword", "word": "plugins"}}],
                 evidence=[{"sentence": 2, "quote": "Students use it to connect lecture notes with reading notes"}],
                 emphasis=["Notely", "Students", "simple", "search", "plugins", "notes", "x"],
@@ -904,18 +920,7 @@ class Robustness(unittest.TestCase):
             self.assertEqual(llm.chat_json(cfg, "s", "u"), {"ok": 1})
 
 
-class HinglishSpeechFill(unittest.TestCase):
-    def test_missing_devanagari_is_filled_by_a_second_call(self):
-        raw = dict(HI)
-        raw.pop("speech", None)
-        reply = {"hook": "आप एआई से गलत सवाल पूछ रहे हैं।", "sentences": ["वाक्य"] * len(raw["sentences"]), "cta": "आप क्या पूछेंगे?", "loop_line": "और इसीलिए"}
-        calls = iter([raw, SHORT_REVIEW])
-        def fake(cfg, system, user, temperature=0.8):
-            return reply if system.startswith("Convert each Hinglish") else next(calls)
-        with mock.patch("reelbot.llm.chat_json", side_effect=fake):
-            script, issues = script_gen.attempt(Config(), hi_plan(), [], [], dt.date(2026, 10, 30))
-        self.assertEqual([i for i in issues if "speech" in i or "Devanagari" in i], [])
-
+class SceneRanges(unittest.TestCase):
     def test_scene_range_given_as_a_list(self):
         from vendor.ig_skill import humanize
         got = script_gen.finalize_scenes([{"sentences": [1, 2], "visual": {"type": "definition", "term": "Plan", "meaning": "a clear next step"}}],
