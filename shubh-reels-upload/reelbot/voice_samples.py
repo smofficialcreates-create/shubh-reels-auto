@@ -11,11 +11,11 @@ from . import tts
 
 LINE = ["Main Shubh hoon.", "Aapka inbox kabhi empty nahi hota, kyunki aap sab kuch ek jagah dump karte ho.",
         "Ye ek prompt try karo: apne notes ko three groups mein sort karo.", "Aap kya try karoge?"]
-CANDIDATES = [   # name, voice, rate, pitch
-    ("1-prabhat-young", "en-IN-PrabhatNeural", "+6%", "+18Hz"),
-    ("2-prabhat-younger", "en-IN-PrabhatNeural", "+10%", "+30Hz"),
-    ("3-madhur-hindi", "hi-IN-MadhurNeural", "+6%", "+12Hz"),
-    ("4-neerja-indian-english-female", "en-IN-NeerjaNeural", "+6%", "+0Hz"),
+CANDIDATES = [   # name, voice, rate, pitch: all natural, no pitch or speed tricks
+    ("1-prabhat-indian-male", "en-IN-PrabhatNeural", "+0%", "+0Hz"),
+    ("2-andrew-clear-male", "en-US-AndrewMultilingualNeural", "+0%", "+0Hz"),
+    ("3-madhur-hindi-male", "hi-IN-MadhurNeural", "+0%", "+0Hz"),
+    ("4-neerja-indian-female", "en-IN-NeerjaNeural", "+0%", "+0Hz"),
 ]
 
 
