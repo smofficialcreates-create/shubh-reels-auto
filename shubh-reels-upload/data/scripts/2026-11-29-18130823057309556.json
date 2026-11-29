@@ -1,0 +1,109 @@
+{
+ "topic": "Embeddings: how AI understands meaning",
+ "category": "practical_ai_tutorials",
+ "series": "PROMPT FIX",
+ "episode": 5,
+ "format": "short",
+ "hook": "Zyada log similarity ka hidden truth miss kar dete hain",
+ "hook_focus": "",
+ "hook_mechanism": "hidden truth",
+ "sentences": [
+  "Prompt: Find articles similar to climate change. Result: teen titles weather impact, ye AI ne diya",
+  "Text becomes a point on a meaning map, aap samajh sakte ho",
+  "Similar meanings sit close together, isliye related ideas cluster hoti hain",
+  "Search works by distance, not exact words, toh aapko relevant milta hai",
+  "But closeness sirf similarity hai, sach nahi, check karo context",
+  "Aap kabhi bhi apni search ko test karenge, kaise?"
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 1,
+   "label": "chat demo",
+   "visual": {
+    "type": "chat",
+    "prompt": "Find articles similar to 'climate change'",
+    "result": "Search scholarly databases, news sites, and blogs using keywords like global warming, carbon emissions, climate policy, and environmental impact."
+   }
+  },
+  {
+   "from": 2,
+   "to": 2,
+   "label": "point map",
+   "visual": {
+    "type": "definition",
+    "term": "Embedding",
+    "meaning": "Text becomes a point on a meaning map, aap samajh sakte ho"
+   }
+  },
+  {
+   "from": 3,
+   "to": 3,
+   "label": "close cluster",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Weak view",
+     "rows": [
+      "Words far apart",
+      "Unrelated results"
+     ]
+    },
+    "right": {
+     "title": "Better view",
+     "rows": [
+      "Similar meanings close",
+      "Relevant results cluster"
+     ]
+    }
+   }
+  },
+  {
+   "from": 6,
+   "to": 6,
+   "label": "test question",
+   "visual": {
+    "type": "definition",
+    "term": "Test",
+    "meaning": "Aap kabhi bhi apni search ko test karenge, kaise?"
+   }
+  }
+ ],
+ "cta": "Aap apni next search mein embeddings try karenge?",
+ "takeaway": "Aap embeddings ka use karke meaning ke hisaab se search aur recommendation kar sakte ho.",
+ "caption": "Nobody mentions this about AI meaning mapping.\nAap embeddings ka use karke meaning ke hisaab se search aur recommendation kar sakte ho.\nEmbeddings meaning search AI\nAI-generated video.",
+ "first_comment": "Kya aapne kabhi embeddings se search improve kiya hai?",
+ "cover_text": "Embeddings ka magic samjho",
+ "emphasis": [
+  null,
+  null,
+  "point",
+  "close",
+  "distance",
+  "closeness",
+  "test",
+  null
+ ],
+ "cta_style": "question",
+ "keyword": "",
+ "reward_text": "",
+ "teaser": "",
+ "lang": "hi",
+ "speech": {
+  "hook": "\u091c\u093c\u094d\u092f\u093e\u0926\u093e \u0932\u094b\u0917 similarity \u0915\u093e hidden truth \u092e\u093f\u0938 \u0915\u0930 \u0926\u0947\u0924\u0947 \u0939\u0948\u0902",
+  "sentences": [
+   "\u092a\u094d\u0930\u0949\u092e\u094d\u092a\u094d\u091f: \u092b\u093e\u0907\u0902\u0921 \u0906\u0930\u094d\u091f\u093f\u0915\u0932\u094d\u0938 \u0938\u093f\u092e\u093f\u0932\u0930 \u091f\u0941 \u0915\u094d\u0932\u093e\u0907\u092e\u0947\u091f \u091a\u0947\u0902\u091c\u0964 \u0930\u093f\u091c\u0932\u094d\u091f: \u091f\u0940\u0928 \u091f\u093e\u0907\u091f\u0932\u094d\u0938 \u0935\u0947\u0926\u0930 \u0907\u092e\u094d\u092a\u0948\u0915\u094d\u091f, \u092f\u0947 \u090f\u0906\u0908 \u0928\u0947 \u0926\u093f\u092f\u093e",
+   "\u091f\u0947\u0915\u094d\u0938\u094d\u091f \u092c\u0940\u0915\u092e\u094d\u0938 \u090f \u092a\u0949\u0907\u0902\u091f \u0911\u0928 \u090f \u092e\u0940\u0928\u0940\u0902\u0917 \u092e\u0948\u092a, \u0906\u092a \u0938\u092e\u091d \u0938\u0915\u0924\u0947 \u0939\u094b",
+   "\u0938\u093f\u092e\u093f\u0932\u0930 \u092e\u0940\u0928\u0940\u0902\u0917\u094d\u0938 \u0938\u093f\u091f \u0915\u094d\u0932\u094b\u091c \u091f\u0941\u0917\u0947\u0926\u0930, \u0907\u0938\u0932\u093f\u090f \u0930\u093f\u0932\u0947\u091f\u0947\u0921 \u0906\u0907\u0921\u093f\u092f\u093e\u091c\u093c \u0915\u094d\u0932\u0938\u094d\u091f\u0930 \u0939\u094b\u0924\u0940 \u0939\u0948\u0902",
+   "\u0938\u0930\u094d\u091a \u0935\u0930\u094d\u0915\u094d\u0938 \u092c\u093e\u092f \u0921\u093f\u0938\u094d\u091f\u0947\u0902\u0938, \u0928\u0949\u091f \u090f\u0915\u094d\u0938\u0948\u0915\u094d\u091f \u0935\u0930\u094d\u0921\u094d\u0938, \u0924\u094b\u0939 \u0906\u092a\u0915\u094b\u0902 \u0930\u093f\u0932\u093f\u0935\u0947\u0902\u091f \u092e\u093f\u0932\u0924\u093e \u0939\u0948",
+   "\u092c\u091f \u0915\u094d\u0932\u094b\u091c\u0928\u0947\u0938 \u0938\u093f\u0930\u094d\u092b \u0938\u093f\u092e\u093f\u0932\u0948\u0930\u093f\u091f\u0940 \u0939\u0948, \u0938\u091a \u0928\u0939\u0940\u0902, \u091a\u0947\u0915 \u0915\u0930\u094b \u0915\u0949\u0928\u094d\u091f\u0947\u0915\u094d\u0938\u094d\u091f",
+   "\u0906\u092a \u0915\u092d\u0940 \u092d\u0940 \u0905\u092a\u0928\u0940 \u0938\u0930\u094d\u091a \u0915\u094b \u091f\u0947\u0938\u094d\u091f \u0915\u0930\u0947\u0902\u0917\u0947, \u0915\u0948\u0938\u0947?"
+  ],
+  "cta": "\u0906\u092a \u0905\u092a\u0928\u0940 \u0928\u0947\u0915\u094d\u0938\u094d\u091f \u0938\u0930\u094d\u091a \u092e\u0947\u0902 \u090f\u092e\u094d\u092c\u0947\u0921\u093f\u0902\u0917\u094d\u0938 \u091f\u094d\u0930\u093e\u092f \u0915\u0930\u0947\u0902\u0917\u0947?",
+  "loop_line": "\u0914\u0930 \u092f\u0939\u0940 \u0939\u0940 \u0935\u091c\u0939 \u0939\u0948"
+ },
+ "series_id": null,
+ "repo": null,
+ "media_id": "18130823057309556",
+ "date": "2026-11-29"
+}

@@ -421,5 +421,28 @@
     "source_key": null,
     "posted_at": "2026-11-29T13:55+05:30",
     "media_id": "18085737422421087"
+  },
+  {
+    "date": "2026-11-29",
+    "topic": "Embeddings: how AI understands meaning",
+    "category": "practical_ai_tutorials",
+    "hook": "Zyada log similarity ka hidden truth miss kar dete hain",
+    "format": "short",
+    "hook_mechanism": "hidden truth",
+    "lang": "hi",
+    "cta_type": "question",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 103,
+    "source_url": null,
+    "mode": "explainer",
+    "quality": 85,
+    "series": "PROMPT FIX",
+    "episode": 5,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-11-29T14:33+05:30",
+    "media_id": "18130823057309556"
   }
 ]
