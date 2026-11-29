@@ -190,7 +190,7 @@ def hinglishify(cfg: Config, script: dict, hint: str = "") -> None:
         res = llm.chat_json(cfg, "Rewrite these Instagram reel lines into natural, English-heavy HINGLISH, the way young Indians talk: Roman letters only, "
                             "about 60 percent English words (nouns, tools, ideas stay English: prompt, inbox, notes, AI, review) and Hindi only as glue "
                             "(hai, ko, ke liye, aur, nahi, karo, kyunki, toh, bhi, ye, aap). Every line must contain at least one Hindi word. Keep the exact "
-                            "meaning, order and number of sentences. Keep any special required word in the closing line unchanged (for example the word "
+                            "meaning, order and number of sentences, and keep every sentence under sixteen words. Keep any special required word in the closing line unchanged (for example the word "
                             "blank, the word or, 'one to five', or a comment keyword). No digits (numbers as words), no emojis, no formal Hindi. "
                             "The closing line and the loop line must be Hinglish too, for example closing: 'Comment mein batao: aapka pehla prompt kya hoga?' "
                             "and loop line: 'Aur isi liye'. " + hint +

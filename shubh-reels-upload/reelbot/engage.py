@@ -125,6 +125,8 @@ def plan_for(cfg, history: list[dict], today: dt.date, fmt: str, picker, strateg
     hi = lang == "hi"          # Hinglish reels: no keyword reward and no teaser (both need English text)
     keyword_ok = getattr(cfg, "keyword_dm", "on") != "off" and fmt == "short" and bool(getattr(cfg, "ig_token", "")) and not hi
     style = pick_style(history, today, keyword_ok, strategy) if fmt == "short" else "question"
+    if hi and style == "blank":                # a fill-in-the-blank closing line does not survive Hinglish well
+        style = "question"
     promised = pending_promise(history)
     teaser = pick_teaser(history, today, picker, style == "keyword") if fmt == "short" and not promised and not hi else None
     return {"cta_style": style, "teaser": teaser, "promised": promised}
