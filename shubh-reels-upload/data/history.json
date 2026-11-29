@@ -467,5 +467,28 @@
     "source_key": null,
     "posted_at": "2026-11-29T15:14+05:30",
     "media_id": "18112429049301170"
+  },
+  {
+    "date": "2026-11-30",
+    "topic": "Summarize a long article with questions, not just a summary",
+    "category": "practical_ai_tutorials",
+    "hook": "A summary tells you what it says, not what matters to you.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 79,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "PROMPT FIX",
+    "episode": 6,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-11-30T01:10+05:30",
+    "media_id": "18172601794505933"
   }
 ]
