@@ -179,6 +179,35 @@ def hinglish_issues(script: dict) -> list[str]:
 SCREEN_REF = re.compile(r"\b(left|right)\s*:|\bon the (left|right)\b|\b(above|below)\b|\bon (the )?screen\b|\bthis (chart|card|screen|box)\b", re.I)
 
 
+def hinglishify(cfg: Config, script: dict) -> None:
+    """Models often answer a Hinglish request in plain English. One focused rewrite call fixes the language
+    without changing the meaning; the normal checks then run on the rewritten text."""
+    from vendor.ig_skill import humanize
+    lex = humanize.load_lexicon()
+    src = {"hook": script["hook"], "sentences": script["sentences"], "cta": script["cta"],
+           "loop_line": script.get("loop_line") or "", "first_comment": script.get("first_comment") or ""}
+    try:
+        res = llm.chat_json(cfg, "Rewrite these Instagram reel lines into natural, English-heavy HINGLISH, the way young Indians talk: Roman letters only, "
+                            "about 60 percent English words (nouns, tools, ideas stay English: prompt, inbox, notes, AI, review) and Hindi only as glue "
+                            "(hai, ko, ke liye, aur, nahi, karo, kyunki, toh, bhi, ye, aap). Every line must contain at least one Hindi word. Keep the exact "
+                            "meaning, order and number of sentences. Keep any special required word in the closing line unchanged (for example the word "
+                            "blank, the word or, 'one to five', or a comment keyword). No digits (numbers as words), no emojis, no formal Hindi. "
+                            'Reply with JSON only: {"hook": "...", "sentences": ["..."], "cta": "...", "loop_line": "...", "first_comment": "..."}',
+                            json.dumps(src, ensure_ascii=False), temperature=0.3)
+        sents = [clean_text(str(x), lex) for x in res.get("sentences") or []]
+        if len(sents) != len(script["sentences"]):
+            return
+        script["sentences"] = sents
+        script["hook"] = clean_text(str(res.get("hook") or script["hook"]), lex)
+        script["cta"] = clean_text(str(res.get("cta") or script["cta"]), lex)
+        if script.get("loop_line"):
+            script["loop_line"] = loop_line(res.get("loop_line"), lex) or script["loop_line"]
+        if script.get("first_comment") and res.get("first_comment"):
+            script["first_comment"] = first_comment(res["first_comment"], lex) or script["first_comment"]
+    except Exception as e:  # noqa: BLE001
+        print(f"hinglish rewrite failed: {type(e).__name__}", file=sys.stderr)
+
+
 def fit_labels(script: dict) -> None:
     """A flow, layer or checklist may only show steps the voice actually says. Unspoken labels are removed; with fewer than three left the scene is dropped."""
     body, keep = script["sentences"], []
@@ -591,6 +620,8 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
         print(f"generation error: {type(e).__name__}: {str(e)[:160]}", file=sys.stderr)
         return None, [f"generation error: {type(e).__name__}"]
     stamp(script, plan)
+    if plan.get("lang") == "hi" and hinglish_issues(script):
+        hinglishify(cfg, script)
     source = plan["mode"] == "source"
     issues = safety.check_script(script, grounded=source)
     past = [h.get("topic", "") for h in history][-40:]
@@ -618,7 +649,7 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
         issues += hinglish_issues(script)
         if not issues:                           # the voice lines are a transliteration of the final text
             fill_speech(cfg, script)
-        issues += speech_issues(script)
+            issues += speech_issues(script)
     elif script["hook_score"] < HOOK_FLOOR:
         issues.append(f"best hook only scores {script['hook_score']} (need {HOOK_FLOOR}+)")
     verified = []

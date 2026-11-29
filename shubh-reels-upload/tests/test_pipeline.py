@@ -54,6 +54,8 @@ def run_attempt(raw, review, plan=None, translit=None):
     def fake(cfg, system, user, temperature=0.8):
         if system.startswith("TRANSLITERATE"):          # Hinglish voice lines: a separate, simple call
             return translit if translit is not None else HI_TRANSLIT
+        if system.startswith("Rewrite these Instagram"):  # Hinglish rewrite of plain English lines
+            return HI_REWRITE
         return next(calls)
     with mock.patch("reelbot.llm.chat_json", side_effect=fake):
         return script_gen.attempt(Config(), plan or explainer_plan(), [], [], dt.date(2026, 10, 30))
@@ -626,6 +628,9 @@ HI = dict(SHORT,
 HI_TRANSLIT = {"hook": HI["speech"]["hook_options"][0], "sentences": HI["speech"]["sentences"], "cta": HI["speech"]["cta"], "loop_line": ""}
 
 
+HI_REWRITE = {"hook": HI["hook_options"][0], "sentences": HI["sentences"], "cta": HI["cta"], "loop_line": "", "first_comment": HI["first_comment"]}
+
+
 def hi_plan():
     return dict(short_plan(), lang="hi")
 
@@ -647,9 +652,16 @@ class Hinglish(unittest.TestCase):
         _s, issues = run_attempt(HI, SHORT_REVIEW, hi_plan(), translit=bad)
         self.assertTrue(any("speech has" in i for i in issues))
 
-    def test_plain_english_or_too_much_hindi_is_rejected(self):
-        plain = dict(HI, sentences=["Most people type the first question that comes to mind."] + HI["sentences"][1:])
-        _s, issues = run_attempt(plain, SHORT_REVIEW, hi_plan())
+    def test_plain_english_from_the_writer_is_rewritten_into_hinglish(self):
+        plain = dict(SHORT)                                     # the writer ignored the language request
+        script, issues = run_attempt(plain, SHORT_REVIEW, hi_plan())
+        self.assertEqual(issues, [])
+        self.assertEqual(script["sentences"], HI["sentences"])
+
+    def test_failed_rewrite_is_still_rejected(self):
+        bad = dict(HI_REWRITE, sentences=["only one"])           # wrong sentence count: rewrite ignored
+        with mock.patch.object(script_gen, "hinglishify", lambda cfg, s: None):
+            _s, issues = run_attempt(dict(SHORT), SHORT_REVIEW, hi_plan())
         self.assertTrue(any("plain English" in i for i in issues))
 
     def test_screen_pointing_is_rejected(self):
