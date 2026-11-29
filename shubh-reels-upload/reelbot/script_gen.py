@@ -184,6 +184,9 @@ SERIES_SHAPE = {
     "paper": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK. 2 the problem people have. 3 what researchers tried. 4 what they report. 5 why it could matter to you. 6 the catch (preprint, limits). 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
     "career": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK. 2 the common mistake. 3 the better move in one sentence. 4 one concrete example line the viewer could say or write. 5 why it works. 6 the catch. 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
     "myth": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK that states the myth. 2 what people believe. 3 what is actually true. 4 why the myth feels right. 5 what to do instead. 6 the catch. 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
+    "interview": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK that names the interview question. 2 why interviewers ask it. 3 the weak answer most people give. 4 the stronger answer in a sentence or two. 5 the catch. 6 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
+    "email": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK. 2 the weak email habit, with a short example line. 3 the fix. 4 the improved example line. 5 why it works. 6 the catch. 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
+    "study": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK. 2 what most students do. 3 the better method in one sentence. 4 how to do it tonight, in plain steps. 5 why it works. 6 the catch. 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
     "prompt": None,                     # Prompt Lab keeps the normal results-first shape
 }
 

@@ -16,8 +16,8 @@ from . import safety
 from .research import Candidate
 
 NAMES = {"repo": "REPO OF THE DAY", "paper": "PAPER IN PLAIN WORDS", "prompt": "PROMPT LAB",
-         "career": "CAREER MOVE", "myth": "MYTH CHECK"}
-LEAD = {"repo": "repo", "prompt": "chat", "paper": None, "career": None, "myth": None}   # first scene rule
+         "career": "CAREER MOVE", "myth": "MYTH CHECK", "interview": "INTERVIEW DRILL", "email": "EMAIL FIX", "study": "STUDY HACK"}
+LEAD = {"repo": "repo", "prompt": "chat", "paper": None, "career": None, "myth": None, "interview": None, "email": None, "study": None}   # first scene rule
 UA = {"User-Agent": "shubh-reels/1.0"}
 
 GH_QUERIES = ["productivity", "automation", "note-taking", "learning", "interview", "resume", "ai-tools", "awesome-list",
@@ -40,10 +40,15 @@ def series_for(today: dt.date, path: str = "data/series_schedule.json", mode: st
     if (mode or "series").lower() in ("off", "0", "false", "no"):
         return ""
     try:
-        days = json.load(open(path)).get("days", {})
+        cfg = json.load(open(path))
     except (OSError, ValueError):
         return ""
-    sid = days.get(str(today.weekday()), "")
+    rot, every = cfg.get("rotation") or [], int(cfg.get("every") or 0)
+    if rot and every:
+        n = today.toordinal()
+        sid = rot[(n // every) % len(rot)] if n % every == 0 else ""
+    else:
+        sid = (cfg.get("days") or {}).get(str(today.weekday()), "")
     return sid if sid in NAMES else ""
 
 

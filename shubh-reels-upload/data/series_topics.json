@@ -358,5 +358,365 @@
    "Adjust as you go"
   ],
   "catch": "High risk decisions do deserve more planning."
+ },
+ {
+  "series": "interview",
+  "title": "Tell me about yourself",
+  "category": "career_skills",
+  "analogy": "a trailer for a film, not the whole film",
+  "stages": [
+   "Say who you are now",
+   "Say one proof of skill",
+   "Say why this role"
+  ],
+  "catch": "Keep it under a minute and do not read your resume aloud."
+ },
+ {
+  "series": "interview",
+  "title": "What is your biggest weakness",
+  "category": "career_skills",
+  "analogy": "showing the scar and the lesson",
+  "stages": [
+   "Pick a real, small weakness",
+   "Say what you do about it",
+   "Show progress"
+  ],
+  "catch": "Never pick a fake weakness like caring too much."
+ },
+ {
+  "series": "interview",
+  "title": "Why should we hire you",
+  "category": "career_skills",
+  "analogy": "matching a key to a lock",
+  "stages": [
+   "Name their main need",
+   "Match one skill to it",
+   "Give one example"
+  ],
+  "catch": "Do not compare yourself to other candidates."
+ },
+ {
+  "series": "interview",
+  "title": "Tell me about a failure",
+  "category": "career_skills",
+  "analogy": "a map with the wrong turn marked",
+  "stages": [
+   "Name the situation briefly",
+   "Own your part",
+   "Say what you changed"
+  ],
+  "catch": "Do not blame others."
+ },
+ {
+  "series": "interview",
+  "title": "Where do you see yourself in five years",
+  "category": "career_skills",
+  "analogy": "pointing at a direction, not a house",
+  "stages": [
+   "Name the skills you want",
+   "Tie them to this role",
+   "Stay flexible"
+  ],
+  "catch": "Avoid promising to stay forever."
+ },
+ {
+  "series": "interview",
+  "title": "Why do you want to leave your job",
+  "category": "career_skills",
+  "analogy": "walking toward something, not running away",
+  "stages": [
+   "Say what you want more of",
+   "Praise what you learned",
+   "Never attack the old boss"
+  ],
+  "catch": "Stay calm and brief."
+ },
+ {
+  "series": "interview",
+  "title": "Handle a question you do not know",
+  "category": "career_skills",
+  "analogy": "a GPS recalculating the route",
+  "stages": [
+   "Pause and say so calmly",
+   "Say how you would find out",
+   "Give your best reasoning"
+  ],
+  "catch": "Never bluff, since follow ups expose it."
+ },
+ {
+  "series": "interview",
+  "title": "Do you have any questions for us",
+  "category": "career_skills",
+  "analogy": "a guest who also interviews the host",
+  "stages": [
+   "Ask what success looks like",
+   "Ask what is hard here",
+   "Ask about the team"
+  ],
+  "catch": "Do not ask only about leave and pay."
+ },
+ {
+  "series": "interview",
+  "title": "Describe a time you led",
+  "category": "career_skills",
+  "analogy": "a captain steering a small boat",
+  "stages": [
+   "Set the goal",
+   "Say how you helped others",
+   "Share the result"
+  ],
+  "catch": "You can lead without a title."
+ },
+ {
+  "series": "interview",
+  "title": "Use the story method for answers",
+  "category": "career_skills",
+  "analogy": "a short film with a beginning, middle and end",
+  "stages": [
+   "Situation",
+   "Action",
+   "Result"
+  ],
+  "catch": "Keep each part to a sentence or two."
+ },
+ {
+  "series": "email",
+  "title": "Make the subject line do the work",
+  "category": "business_insights",
+  "analogy": "a headline on a newspaper",
+  "stages": [
+   "Say the action you need",
+   "Add the deadline or topic",
+   "Keep it short"
+  ],
+  "catch": "Do not use vague subjects like quick question."
+ },
+ {
+  "series": "email",
+  "title": "Put the ask in the first line",
+  "category": "business_insights",
+  "analogy": "a front door, not a long hallway",
+  "stages": [
+   "State the request first",
+   "Add the reason second",
+   "End with the next step"
+  ],
+  "catch": "Very sensitive news may need a softer opening."
+ },
+ {
+  "series": "email",
+  "title": "Cut the email in half",
+  "category": "business_insights",
+  "analogy": "trimming a hedge until the shape shows",
+  "stages": [
+   "Delete the warm up",
+   "Delete repeated points",
+   "Keep one clear ask"
+  ],
+  "catch": "Do not cut the context the reader truly needs."
+ },
+ {
+  "series": "email",
+  "title": "Write a polite follow up",
+  "category": "business_insights",
+  "analogy": "a gentle tap on the shoulder",
+  "stages": [
+   "Reference the earlier message",
+   "Restate the ask in one line",
+   "Offer an easy next step"
+  ],
+  "catch": "Wait a reasonable time before nudging."
+ },
+ {
+  "series": "email",
+  "title": "Ask for help without sounding needy",
+  "category": "business_insights",
+  "analogy": "handing over a clear map when asking directions",
+  "stages": [
+   "Say what you tried",
+   "Ask one specific question",
+   "Thank them for their time"
+  ],
+  "catch": "Do not send many questions at once."
+ },
+ {
+  "series": "email",
+  "title": "Say no politely by email",
+  "category": "business_insights",
+  "analogy": "closing a door softly",
+  "stages": [
+   "Thank them",
+   "Give a short honest reason",
+   "Offer an option if you can"
+  ],
+  "catch": "Do not over explain or apologise too much."
+ },
+ {
+  "series": "email",
+  "title": "Turn a long thread into a summary",
+  "category": "business_insights",
+  "analogy": "a recap before the next episode",
+  "stages": [
+   "List the decisions made",
+   "List who does what",
+   "List open questions"
+  ],
+  "catch": "Check the summary against the thread."
+ },
+ {
+  "series": "email",
+  "title": "Write a message to a recruiter",
+  "category": "career_skills",
+  "analogy": "a short intro at a busy party",
+  "stages": [
+   "Say who you are in a line",
+   "Name the role you want",
+   "Attach nothing extra but a link"
+  ],
+  "catch": "Personalise it, since copy pasted notes get ignored."
+ },
+ {
+  "series": "email",
+  "title": "Sound confident in writing",
+  "category": "business_insights",
+  "analogy": "walking with straight posture",
+  "stages": [
+   "Remove words like just and maybe",
+   "State what you will do",
+   "Keep sentences short"
+  ],
+  "catch": "Confident is not rude, so stay polite."
+ },
+ {
+  "series": "email",
+  "title": "Use AI to polish an email safely",
+  "category": "practical_ai_tutorials",
+  "analogy": "a friend proofreading before you send",
+  "stages": [
+   "Write your own draft first",
+   "Ask the AI to tighten it",
+   "Read it and fix anything off"
+  ],
+  "catch": "Never paste private or confidential details."
+ },
+ {
+  "series": "study",
+  "title": "Test yourself instead of rereading",
+  "category": "psychology_learning",
+  "analogy": "lifting weights instead of watching others lift",
+  "stages": [
+   "Close the notes",
+   "Write what you remember",
+   "Check what you missed"
+  ],
+  "catch": "It feels harder, and that is the point."
+ },
+ {
+  "series": "study",
+  "title": "Space your study over days",
+  "category": "psychology_learning",
+  "analogy": "watering a plant a little each day",
+  "stages": [
+   "Study a topic today",
+   "Review it in a day or two",
+   "Review again after a week"
+  ],
+  "catch": "Cramming still works for tomorrow, but fades fast."
+ },
+ {
+  "series": "study",
+  "title": "Teach it to an imaginary friend",
+  "category": "psychology_learning",
+  "analogy": "explaining a recipe to someone who cannot cook",
+  "stages": [
+   "Pick a topic",
+   "Explain it in plain words",
+   "Fix the parts where you got stuck"
+  ],
+  "catch": "Do not just recite memorised lines."
+ },
+ {
+  "series": "study",
+  "title": "Study in short focused blocks",
+  "category": "productivity_methods",
+  "analogy": "sprints, not a marathon",
+  "stages": [
+   "Set a timer",
+   "Work on one thing only",
+   "Take a short break"
+  ],
+  "catch": "Pick a block length that fits you."
+ },
+ {
+  "series": "study",
+  "title": "Use the blank page method",
+  "category": "psychology_learning",
+  "analogy": "drawing the map from memory",
+  "stages": [
+   "Write the topic at the top",
+   "Write everything you remember",
+   "Compare with your notes"
+  ],
+  "catch": "Do it before you look anything up."
+ },
+ {
+  "series": "study",
+  "title": "Mix up the practice",
+  "category": "psychology_learning",
+  "analogy": "a gym routine that varies the exercises",
+  "stages": [
+   "Shuffle problem types",
+   "Switch topics in a session",
+   "Notice which ones trip you up"
+  ],
+  "catch": "Learn the basics of each type first."
+ },
+ {
+  "series": "study",
+  "title": "Ask the AI to quiz you",
+  "category": "practical_ai_tutorials",
+  "analogy": "a sparring partner for your brain",
+  "stages": [
+   "Paste your notes",
+   "Ask for five questions",
+   "Answer before you look"
+  ],
+  "catch": "Check the answers against your own notes."
+ },
+ {
+  "series": "study",
+  "title": "Sleep on it",
+  "category": "psychology_learning",
+  "analogy": "saving a file before closing the app",
+  "stages": [
+   "Study before bed",
+   "Sleep properly",
+   "Review quickly in the morning"
+  ],
+  "catch": "Sleep helps, but it does not replace practice."
+ },
+ {
+  "series": "study",
+  "title": "Make a one page summary",
+  "category": "productivity_methods",
+  "analogy": "a map of a whole city on one sheet",
+  "stages": [
+   "Write the main ideas from memory",
+   "Draw links between them",
+   "Fix gaps from your notes"
+  ],
+  "catch": "Keep it to one page or it stops being useful."
+ },
+ {
+  "series": "study",
+  "title": "Remove distractions before you start",
+  "category": "productivity_methods",
+  "analogy": "clearing the table before cooking",
+  "stages": [
+   "Put the phone in another room",
+   "Close extra tabs",
+   "Start with a two minute task"
+  ],
+  "catch": "Some tasks truly need the phone, so plan for it."
  }
 ]

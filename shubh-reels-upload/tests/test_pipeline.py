@@ -810,11 +810,15 @@ class Series(unittest.TestCase):
         self.assertEqual([p["source_key"] for p in plans], ["2610.00001v1"])
         self.assertEqual(seriesbank.paper_plans([{"source_key": "2610.00001v1"}], dt.date(2026, 10, 30), xml_text=xml), [])
 
-    def test_schedule_and_switch(self):
-        mon, sun = dt.date(2026, 11, 2), dt.date(2026, 11, 1)
-        self.assertEqual(seriesbank.series_for(mon), "repo")
-        self.assertEqual(seriesbank.series_for(sun), "")
-        self.assertEqual(seriesbank.series_for(mon, mode="off"), "")
+    def test_schedule_alternates_and_switch(self):
+        days = [dt.date(2026, 11, 1) + dt.timedelta(days=i) for i in range(18)]
+        got = [seriesbank.series_for(d) for d in days]
+        self.assertTrue(all(bool(a) != bool(b) for a, b in zip(got, got[1:])))          # series, normal, series, normal...
+        long = {seriesbank.series_for(dt.date(2026, 11, 1) + dt.timedelta(days=i)) for i in range(40)}
+        self.assertTrue({"repo", "prompt", "interview", "myth", "email", "paper", "study", "career"} <= long)
+        self.assertEqual({x for x in got if x} - set(seriesbank.NAMES), set())
+        d = next(d for d, g in zip(days, got) if g)
+        self.assertEqual(seriesbank.series_for(d, mode="off"), "")
 
     def test_topic_bank_is_safe_and_rotates(self):
         import json as _j
