@@ -29,10 +29,16 @@ def make_voice(cfg: Config, script: dict, fake: bool = False):
     """Narration for a script. Hindi reels read the Devanagari lines with a Hindi voice."""
     texts = brand.spoken(script)
     if brand.is_hi(script):
-        speech = brand.speech(script)
         if fake:
-            return tts.synth_fake(texts, speech=speech)
-        return tts.synth_voice(texts, cfg.voice_hi, cfg.speed_hi, cfg.model_dir, speech=speech)
+            return tts.synth_fake(texts)
+        if cfg.hi_engine == "edge":                 # an Indian voice reading the Roman Hinglish directly
+            try:
+                return tts.synth_edge(texts, cfg.edge_voice, cfg.edge_rate, cfg.edge_pitch)
+            except Exception as e:  # noqa: BLE001
+                print(f"edge voice failed ({type(e).__name__}: {str(e)[:120]}); trying the Kokoro Hindi voice", flush=True)
+                if not script.get("speech"):
+                    raise
+        return tts.synth_voice(texts, cfg.voice_hi, cfg.speed_hi, cfg.model_dir, speech=brand.speech(script))
     return tts.synth_fake(texts) if fake else tts.synth_voice(texts, cfg.voice, cfg.speed, cfg.model_dir)
 
 

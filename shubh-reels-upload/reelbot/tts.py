@@ -205,6 +205,49 @@ def synth_bundle(texts: list[str], voice: str, speed: float, model_dir: str) -> 
     return assemble([k.create(t, voice, speed) for t in texts], SR, texts)
 
 
+def _decode(mp3: bytes) -> np.ndarray:
+    import subprocess
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"],
+                       input=mp3, capture_output=True, timeout=60)
+    if r.returncode != 0 or not r.stdout:
+        raise RuntimeError("could not decode the voice audio")
+    return np.frombuffer(r.stdout, np.float32).copy()
+
+
+def synth_edge(texts: list[str], voice: str, rate: str = "+0%", pitch: str = "+0Hz", tries: int = 3) -> Narration:
+    """Microsoft Edge neural voices through the edge-tts package (free, no key). An Indian-English voice reads Roman Hinglish
+    naturally, so no Devanagari is needed. Unofficial service: any failure raises and the caller falls back."""
+    import asyncio
+    import time
+    import edge_tts
+
+    async def one(t: str) -> bytes:
+        buf = bytearray()
+        async for ch in edge_tts.Communicate(t, voice, rate=rate, pitch=pitch).stream():
+            if ch["type"] == "audio":
+                buf += ch["data"]
+        if not buf:
+            raise RuntimeError("no audio returned")
+        return bytes(buf)
+
+    chunks = []
+    for t in texts:
+        last = None
+        for k in range(tries):
+            try:
+                chunks.append(_decode(asyncio.run(one(t))))
+                break
+            except Exception as e:  # noqa: BLE001
+                last = e
+                time.sleep(2 * (k + 1))
+        else:
+            raise RuntimeError(f"edge voice failed: {type(last).__name__}")
+    nar = assemble(chunks, SR, texts)
+    peak = float(np.max(np.abs(nar.audio))) or 1.0
+    nar.audio = (nar.audio / peak * 0.9).astype(np.float32)
+    return nar
+
+
 def synth_voice(texts: list[str], voice: str, speed: float, model_dir: str, speech: list[str] | None = None) -> Narration:
     """Preferred: kokoro-onnx (espeak phonemes). Fallback: the verified bundle path (English only).
     With `speech` (Devanagari lines parallel to `texts`) the voice reads Hindi and `texts` only times the on-screen words;

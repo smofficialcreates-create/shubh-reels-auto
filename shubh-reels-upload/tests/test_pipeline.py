@@ -1,5 +1,6 @@
 import datetime as dt
 import json
+import os
 import unittest
 from unittest import mock
 
@@ -57,7 +58,7 @@ def run_attempt(raw, review, plan=None, translit=None):
         if system.startswith("Rewrite these Instagram"):  # Hinglish rewrite of plain English lines
             return HI_REWRITE
         return next(calls)
-    with mock.patch("reelbot.llm.chat_json", side_effect=fake):
+    with mock.patch("reelbot.llm.chat_json", side_effect=fake), mock.patch.dict(os.environ, {"HI_VOICE_ENGINE": "kokoro"}):
         return script_gen.attempt(Config(), plan or explainer_plan(), [], [], dt.date(2026, 10, 30))
 
 
@@ -710,6 +711,8 @@ class Hinglish(unittest.TestCase):
                 return SHORT_REVIEW
             return bad if "HINGLISH" in system else SHORT
         script_gen._NEAR.clear()
+        mock.patch.dict(os.environ, {"HI_VOICE_ENGINE": "kokoro"}).start()
+        self.addCleanup(mock.patch.stopall)
         with mock.patch("reelbot.script_gen.build_plans", return_value=[explainer_plan()]), \
              mock.patch("reelbot.llm.chat_json", side_effect=fake), mock.patch("reelbot.script_gen.demo_run", return_value=False), \
              mock.patch("reelbot.script_gen.engage.plan_for", return_value={"cta_style": "question", "teaser": None, "promised": None}):
@@ -938,3 +941,24 @@ class SceneRanges(unittest.TestCase):
         got = script_gen.finalize_scenes([{"sentences": [1, 2], "visual": {"type": "definition", "term": "Plan", "meaning": "a clear next step"}}],
                                          ["One here.", "Two here.", "Three here."], humanize.load_lexicon())
         self.assertEqual((got[0]["from"], got[0]["to"]), (1, 2))
+
+
+class EdgeVoice(unittest.TestCase):
+    def test_edge_engine_needs_no_devanagari_and_is_the_default(self):
+        self.assertEqual(Config().hi_engine, "edge")
+        calls = iter([HI, SHORT_REVIEW])
+        with mock.patch("reelbot.llm.chat_json", side_effect=lambda *a, **k: next(calls)):
+            script, issues = script_gen.attempt(Config(), hi_plan(), [], [], dt.date(2026, 10, 30))
+        self.assertEqual(issues, [])                      # only two model calls: no Devanagari step
+
+    def test_hinglish_voice_uses_edge_then_reports_failure(self):
+        from reelbot import main as m, tts
+        script = {"hook": "Ye ek tip hai.", "sentences": ["Pehle capture karo.", "Phir sort karo."], "cta": "Aap kya try karoge?",
+                  "lang": "hi", "format": "short", "loop_line": "", "speech": None}
+        fake = tts.synth_fake(["a b c"])
+        with mock.patch.object(tts, "synth_edge", return_value=fake) as e:
+            self.assertIs(m.make_voice(Config(), script), fake)
+            self.assertEqual(e.call_args[0][1], "en-IN-PrabhatNeural")
+        with mock.patch.object(tts, "synth_edge", side_effect=RuntimeError("down")):
+            with self.assertRaises(RuntimeError):
+                m.make_voice(Config(), script)
