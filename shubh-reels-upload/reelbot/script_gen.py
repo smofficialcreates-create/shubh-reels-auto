@@ -179,7 +179,7 @@ def hinglish_issues(script: dict) -> list[str]:
 SCREEN_REF = re.compile(r"\b(left|right)\s*:|\bon the (left|right)\b|\b(above|below)\b|\bon (the )?screen\b|\bthis (chart|card|screen|box)\b", re.I)
 
 
-def hinglishify(cfg: Config, script: dict) -> None:
+def hinglishify(cfg: Config, script: dict, hint: str = "") -> None:
     """Models often answer a Hinglish request in plain English. One focused rewrite call fixes the language
     without changing the meaning; the normal checks then run on the rewritten text."""
     from vendor.ig_skill import humanize
@@ -192,6 +192,8 @@ def hinglishify(cfg: Config, script: dict) -> None:
                             "(hai, ko, ke liye, aur, nahi, karo, kyunki, toh, bhi, ye, aap). Every line must contain at least one Hindi word. Keep the exact "
                             "meaning, order and number of sentences. Keep any special required word in the closing line unchanged (for example the word "
                             "blank, the word or, 'one to five', or a comment keyword). No digits (numbers as words), no emojis, no formal Hindi. "
+                            "The closing line and the loop line must be Hinglish too, for example closing: 'Comment mein batao: aapka pehla prompt kya hoga?' "
+                            "and loop line: 'Aur isi liye'. " + hint +
                             'Reply with JSON only: {"hook": "...", "sentences": ["..."], "cta": "...", "loop_line": "...", "first_comment": "..."}',
                             json.dumps(src, ensure_ascii=False), temperature=0.3)
         sents = [clean_text(str(x), lex) for x in res.get("sentences") or []]
@@ -622,6 +624,11 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
     stamp(script, plan)
     if plan.get("lang") == "hi" and hinglish_issues(script):
         hinglishify(cfg, script)
+        left = hinglish_issues(script)
+        if left:
+            hinglishify(cfg, script, "These lines are still plain English, fix them: " + "; ".join(left)[:400] + ". ")
+        if script.get("loop_line") and any("plain English" in x and script["loop_line"] in x for x in hinglish_issues(script)):
+            script["loop_line"] = ""            # the loop line is optional; never let it block a good reel
     source = plan["mode"] == "source"
     issues = safety.check_script(script, grounded=source)
     past = [h.get("topic", "") for h in history][-40:]
@@ -632,8 +639,9 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
     script["format"] = "short" if short else "long"
     words = sum(len(x.split()) for x in [script["hook"]] + script["sentences"] + [script["cta"]])
     if short:
-        if not (SHORT_WORDS[0] <= words <= SHORT_WORDS[1]):
-            issues.append(f"{words} words; a short reel needs {SHORT_WORDS[0]} to {SHORT_WORDS[1]}")
+        top = SHORT_WORDS[1] + (6 if plan.get("lang") == "hi" else 0)      # Hinglish runs a little longer
+        if not (SHORT_WORDS[0] <= words <= top):
+            issues.append(f"{words} words; a short reel needs {SHORT_WORDS[0]} to {top}")
         issues += engage.check_cta(plan.get("cta_style"), script["cta"], script)
     elif words < MIN_WORDS or len(script["sentences"]) < 9:
         issues.append(f"too thin for a deep explainer: {words} words, {len(script['sentences'])} sentences (need {MIN_WORDS}+ words, 9+ sentences)")
@@ -694,22 +702,28 @@ def speech_ok(script: dict) -> bool:
 
 
 def fill_speech(cfg: Config, script: dict) -> None:
-    """The writer often forgets the Devanagari voice lines. A second, simple call converts the finished Hinglish
-    lines, which is far more reliable than asking for both at once."""
+    """The Devanagari voice lines are a word-for-word transliteration of the final Hinglish text, made by a second,
+    simple call (one retry if a line comes back without Devanagari)."""
     src = {"hook": script["hook"], "sentences": script["sentences"], "cta": script["cta"], "loop_line": script.get("loop_line") or ""}
-    try:
-        res = llm.chat_json(cfg, "TRANSLITERATE, do not translate. Each line is Hinglish (Hindi and English words in Roman letters). Rewrite the SAME words "
-                            "in Devanagari script for a voice-over: Hindi words in Devanagari, English words spelled phonetically in Devanagari "
-                            "(prompt as प्रॉम्प्ट, inbox as इनबॉक्स, AI as एआई). Keep the exact wording, order and sentence count; never replace an English "
-                            "word with a formal Hindi word. No digits: write numbers as words. "
-                            'Reply with JSON only in exactly this shape: {"hook": "...", "sentences": ["..."], "cta": "...", "loop_line": "..."}',
-                            json.dumps(src, ensure_ascii=False), temperature=0.2)
-        sp = {"hook": str(res.get("hook", "")).strip(), "sentences": [str(x).strip() for x in res.get("sentences") or []],
-              "cta": str(res.get("cta", "")).strip(), "loop_line": str(res.get("loop_line", "")).strip()}
-    except Exception as e:  # noqa: BLE001
-        print(f"speech fill failed: {type(e).__name__}", file=sys.stderr)
-        return
-    script["speech"] = sp
+    note = ""
+    for _ in range(2):
+        try:
+            res = llm.chat_json(cfg, "TRANSLITERATE, do not translate. Each line is Hinglish (Hindi and English words in Roman letters). Rewrite the SAME words "
+                                "in Devanagari script for a voice-over: Hindi words in Devanagari, English words spelled phonetically in Devanagari "
+                                "(prompt as प्रॉम्प्ट, inbox as इनबॉक्स, AI as एआई). EVERY line must be entirely in Devanagari, no Roman letters at all. "
+                                "Keep the exact wording, order and sentence count; never replace an English word with a formal Hindi word. "
+                                "No digits: write numbers as words. " + note +
+                                'Reply with JSON only in exactly this shape: {"hook": "...", "sentences": ["..."], "cta": "...", "loop_line": "..."}',
+                                json.dumps(src, ensure_ascii=False), temperature=0.2)
+            sp = {"hook": str(res.get("hook", "")).strip(), "sentences": [str(x).strip() for x in res.get("sentences") or []],
+                  "cta": str(res.get("cta", "")).strip(), "loop_line": str(res.get("loop_line", "")).strip()}
+        except Exception as e:  # noqa: BLE001
+            print(f"speech fill failed: {type(e).__name__}", file=sys.stderr)
+            return
+        script["speech"] = sp
+        if speech_ok(script):
+            return
+        note = "Your last answer had lines not fully in Devanagari or a wrong sentence count; fix that. "
 
 
 def speech_issues(script: dict) -> list[str]:

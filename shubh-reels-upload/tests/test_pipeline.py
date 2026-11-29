@@ -660,7 +660,7 @@ class Hinglish(unittest.TestCase):
 
     def test_failed_rewrite_is_still_rejected(self):
         bad = dict(HI_REWRITE, sentences=["only one"])           # wrong sentence count: rewrite ignored
-        with mock.patch.object(script_gen, "hinglishify", lambda cfg, s: None):
+        with mock.patch.object(script_gen, "hinglishify", lambda cfg, s, hint="": None):
             _s, issues = run_attempt(dict(SHORT), SHORT_REVIEW, hi_plan())
         self.assertTrue(any("plain English" in i for i in issues))
 
