@@ -1,0 +1,116 @@
+{
+ "topic": "Capture, organise, review: a second brain",
+ "category": "productivity_methods",
+ "series": "FOCUS LAB",
+ "episode": 3,
+ "format": "short",
+ "hook": "I just figured out why my inbox never empties",
+ "hook_focus": "",
+ "hook_mechanism": "just figured out",
+ "sentences": [
+  "Prompt your assistant: put my ideas in one place",
+  "It creates a single inbox where every thought lands",
+  "Left: random notes everywhere. Right: all in inbox",
+  "Sort means move items to their purpose folder",
+  "Capture then Sort then Review then Ship",
+  "Add new items, tag purpose, weekly review",
+  "Ask which topic you want explained next in the comments"
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 2,
+   "label": "chat demo",
+   "visual": {
+    "type": "chat",
+    "prompt": "put my ideas in one place",
+    "result": "Gather all ideas in a single document or digital notebook, using headings, bullet points, and tags for easy organization and reference."
+   }
+  },
+  {
+   "from": 4,
+   "to": 4,
+   "label": "definition",
+   "visual": {
+    "type": "definition",
+    "term": "Sort",
+    "meaning": "move items to their purpose folder"
+   }
+  },
+  {
+   "from": 5,
+   "to": 5,
+   "label": "flow chart",
+   "visual": {
+    "type": "flow",
+    "nodes": [
+     "Capture",
+     "Sort",
+     "Review",
+     "Ship"
+    ],
+    "sync": [
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "from": 6,
+   "to": 6,
+   "label": "quick checklist",
+   "visual": {
+    "type": "checklist",
+    "labels": [
+     "Add new",
+     "Tag purpose",
+     "Weekly review"
+    ],
+    "sync": [
+     6
+    ]
+   }
+  }
+ ],
+ "cta": "Which topic should I explain next?",
+ "takeaway": "You can start a simple inbox and weekly review tomorrow",
+ "caption": "Nobody mentions this about your second brain. You can start a simple inbox and weekly review tomorrow. Productivity second brain notes. AI-generated video.",
+ "first_comment": "Share the next skill you want to master",
+ "cover_text": "Build your second brain today",
+ "emphasis": [
+  null,
+  "Prompt",
+  "Inbox",
+  "Random",
+  "Sort",
+  "Capture",
+  "Add",
+  "Next",
+  null
+ ],
+ "cta_style": "next",
+ "keyword": "",
+ "reward_text": "",
+ "teaser": "",
+ "lang": "hi",
+ "speech": {
+  "hook": "\u092e\u0948\u0902 \u0905\u092d\u0940 \u092a\u0924\u093e \u0932\u0917\u093e\u092f\u093e \u0915\u093f \u092e\u0947\u0930\u093e \u0907\u0928\u092c\u0949\u0915\u094d\u0938 \u0915\u092d\u0940 \u0916\u093e\u0932\u0940 \u0928\u0939\u0940\u0902 \u0939\u094b\u0924\u093e",
+  "sentences": [
+   "\u092a\u094d\u0930\u0949\u092e\u094d\u092a\u094d\u091f \u0905\u092a\u0928\u0947 \u0938\u0939\u093e\u092f\u0915 \u0915\u094b: \u092e\u0947\u0930\u0947 \u0935\u093f\u091a\u093e\u0930 \u090f\u0915 \u091c\u0917\u0939 \u0930\u0916\u0947\u0902",
+   "\u092f\u0939 \u090f\u0915 \u090f\u0915\u0932 \u0907\u0928\u092c\u0949\u0915\u094d\u0938 \u092c\u0928\u093e\u0924\u093e \u0939\u0948 \u091c\u0939\u093e\u0901 \u0939\u0930 \u0935\u093f\u091a\u093e\u0930 \u092a\u0939\u0941\u0901\u091a\u0924\u093e \u0939\u0948",
+   "\u092c\u093e\u090f\u0901: \u0939\u0930 \u091c\u0917\u0939 \u092c\u0947\u0924\u0930\u0924\u0940\u092c \u0928\u094b\u091f\u094d\u0938\u0964 \u0926\u093e\u090f\u0901: \u0938\u092c \u0907\u0928\u092c\u0949\u0915\u094d\u0938 \u092e\u0947\u0902",
+   "\u0938\u0949\u0930\u094d\u091f \u0915\u093e \u092e\u0924\u0932\u092c \u0939\u0948 \u0906\u0907\u091f\u092e\u094d\u0938 \u0915\u094b \u0909\u0928\u0915\u0947 \u0909\u0926\u094d\u0926\u0947\u0936\u094d\u092f \u092b\u093c\u094b\u0932\u094d\u0921\u0930 \u092e\u0947\u0902 \u0932\u0947 \u091c\u093e\u0928\u093e",
+   "\u0915\u0948\u092a\u094d\u091a\u0930 \u092b\u093f\u0930 \u0938\u0949\u0930\u094d\u091f \u092b\u093f\u0930 \u0930\u093f\u0935\u094d\u092f\u0942 \u092b\u093f\u0930 \u0936\u093f\u092a",
+   "\u0928\u090f \u0906\u0907\u091f\u092e\u094d\u0938 \u091c\u094b\u0921\u093c\u0947\u0902, \u0909\u0926\u094d\u0926\u0947\u0936\u094d\u092f \u091f\u0948\u0917 \u0915\u0930\u0947\u0902, \u0938\u093e\u092a\u094d\u0924\u093e\u0939\u093f\u0915 \u0930\u093f\u0935\u094d\u092f\u0942",
+   "\u091f\u093f\u092a\u094d\u092a\u0923\u093f\u092f\u094b\u0902 \u092e\u0947\u0902 \u092a\u0942\u091b\u0947\u0902 \u0915\u093f \u0906\u092a \u0905\u0917\u0932\u093e \u0915\u094c\u0928 \u0938\u093e \u091f\u0949\u092a\u093f\u0915 \u0938\u092e\u091d\u093e\u092f\u093e \u091c\u093e\u0928\u093e \u091a\u093e\u0939\u0924\u0947 \u0939\u0948\u0902"
+  ],
+  "cta": "\u0905\u0917\u0932\u093e \u0915\u094c\u0928 \u0938\u093e \u091f\u0949\u092a\u093f\u0915 \u092e\u0948\u0902 \u0938\u092e\u091d\u093e\u090a\u0901?",
+  "loop_line": "\u0914\u0930 \u092f\u0939\u0940 \u0915\u093e\u0930\u0923 \u0939\u0948"
+ },
+ "series_id": null,
+ "repo": null,
+ "media_id": "18085737422421087",
+ "date": "2026-11-29"
+}

@@ -398,5 +398,28 @@
     "episode": 1,
     "posted_at": "2026-11-29T02:18+05:30",
     "media_id": "18129741587313234"
+  },
+  {
+    "date": "2026-11-29",
+    "topic": "Capture, organise, review: a second brain",
+    "category": "productivity_methods",
+    "hook": "I just figured out why my inbox never empties",
+    "format": "short",
+    "hook_mechanism": "just figured out",
+    "lang": "hi",
+    "cta_type": "next",
+    "cta_style": "next",
+    "keyword": null,
+    "promise": null,
+    "words": 85,
+    "source_url": null,
+    "mode": "explainer",
+    "quality": 81,
+    "series": "FOCUS LAB",
+    "episode": 3,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-11-29T13:55+05:30",
+    "media_id": "18085737422421087"
   }
 ]
