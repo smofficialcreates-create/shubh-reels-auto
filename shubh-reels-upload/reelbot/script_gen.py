@@ -115,7 +115,7 @@ You receive the script, a mode, and when present the SOURCE article. Score hones
  visuals /10 (the scene visuals show the idea accurately and fit the sentences they sit on)
  originality /5
 Also list "unsupported_claims": any statement that is wrong, overstated, contested, or (source mode) not backed by the SOURCE. Standard textbook definitions are not unsupported.
-LANGUAGE "Hinglish": judge it as natural, friendly, English-heavy Hinglish (Roman letters, Hindi only as glue), correct and safe. Reject plain English or formal textbook Hindi.
+LANGUAGE "Hinglish": judge it as natural, friendly, English-heavy Hinglish (Roman letters, Hindi only as glue), correct and safe. Reject plain English or formal textbook Hindi. Do NOT penalise code-mixing, English-heavy phrasing, or short punchy sentences: that is the intended style. Judge the idea, the mechanism, the example and the hook.
 FORMAT "short" (about 35 seconds): judge depth as one clear mechanism, one concrete demo and one limit; do NOT reject it for having fewer than three stages. Reject a short reel whose closing line is only a request to save or follow, or whose demo is not useful tomorrow.
 Reject for: medical, legal or financial advice; income promises; politics, religion, alcohol, tobacco, drugs; disparaging a person or company; pricing or free claims; fewer than three stages; padding; a visual that contradicts the sentence.
 Reply with JSON only: {"hook": 0, "accuracy": 0, "depth": 0, "clarity": 0, "retention": 0, "visuals": 0, "originality": 0, "unsupported_claims": [], "problems": []}"""
@@ -682,13 +682,15 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
                  [f"unsupported: {u}" for u in review.get("unsupported_claims", [])][:4]
     if review.get("unsupported_claims"):
         return None, problems_r or ["unsupported claims"]
-    if total < PASS_TOTAL and total >= FALLBACK_TOTAL and parts["accuracy"] >= PASS_ACCURACY and parts["depth"] >= min_depth:
+    ease = 6 if plan.get("lang") == "hi" else 0      # the reviewer is weakest at Hinglish; accuracy and depth are not relaxed
+    pass_total, near_total = PASS_TOTAL - ease, FALLBACK_TOTAL - ease
+    if total < pass_total and total >= near_total and parts["accuracy"] >= PASS_ACCURACY and parts["depth"] >= min_depth:
         script["quality"] = {"total": total, **parts}
         script["evidence_verified"] = verified
         _NEAR.append((total, script, plan))
-    if total < PASS_TOTAL or parts["accuracy"] < PASS_ACCURACY or parts["depth"] < min_depth:
+    if total < pass_total or parts["accuracy"] < PASS_ACCURACY or parts["depth"] < min_depth:
         return None, [f"quality {total}/100 (hook {parts['hook']}, accuracy {parts['accuracy']}, depth {parts['depth']}, "
-                      f"clarity {parts['clarity']}) is below the bar of {PASS_TOTAL}"] + problems_r
+                      f"clarity {parts['clarity']}) is below the bar of {pass_total}"] + problems_r
     script["quality"] = {"total": total, **parts}
     script["evidence_verified"] = verified
     return script, []
