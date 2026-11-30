@@ -7,17 +7,23 @@ OUTRO_SHORT = "I'm Shubh. Follow for more."   # short reels: name goes last, pay
 
 
 OUTRO_SHORT_HI = "Main Shubh hoon. Aise aur tips ke liye follow karo."
-OUTRO_HI_SPEECH = "मैं शुभ हूँ। ऐसे और टिप्स के लिए फ़ॉलो करो।"
+OUTRO_HI_SPEECH_DEV = "मैं शुभ हूँ। ऐसे और टिप्स के लिए फ़ॉलो करो।"
+OUTRO_HI_SPEECH_MIXED = "मैं शुभ हूँ। ऐसे और tips के लिए follow करो।"     # English words stay English for the bilingual voice
 
 
 def is_hi(script: dict) -> bool:
     return script.get("lang") == "hi"
 
 
+def hi_outro_speech() -> str:
+    import os
+    return OUTRO_HI_SPEECH_DEV if os.getenv("HI_VOICE_ENGINE") == "kokoro" else OUTRO_HI_SPEECH_MIXED
+
+
 def speech(script: dict) -> list[str]:
     """Lines for the voice, parallel to spoken(): Devanagari for Hindi reels (the on-screen text stays Hinglish)."""
     sp = script.get("speech") or {}
-    lines = [sp["hook"]] + list(sp["sentences"]) + [sp["cta"], OUTRO_HI_SPEECH]
+    lines = [sp["hook"]] + list(sp["sentences"]) + [sp["cta"], hi_outro_speech()]
     if has_loop(script) and sp.get("loop_line"):
         lines.append(sp["loop_line"])
     return lines

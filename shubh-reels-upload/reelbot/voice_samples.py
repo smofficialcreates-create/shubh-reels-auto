@@ -11,8 +11,8 @@ from . import tts
 
 LINE = ["Main Shubh hoon.", "Aapka inbox kabhi empty nahi hota, kyunki aap sab kuch ek jagah dump karte ho.",
         "Ye ek prompt try karo: apne notes ko three groups mein sort karo.", "Aap kya try karoge?"]
-DEV = ["मैं शुभ हूँ।", "आपका इनबॉक्स कभी एम्प्टी नहीं होता, क्योंकि आप सब कुछ एक जगह डंप करते हो।",
-       "ये एक प्रॉम्प्ट ट्राई करो: अपने नोट्स को थ्री ग्रुप्स में सॉर्ट करो।", "आप क्या ट्राई करोगे?"]
+DEV = ["मैं शुभ हूँ।", "आपका inbox कभी empty नहीं होता, क्योंकि आप सब कुछ एक जगह dump करते हो।",
+       "ये एक prompt try करो: अपने notes को three groups में sort करो।", "आप क्या try करोगे?"]
 CANDIDATES = [   # name, voice, rate, pitch: all natural, no pitch or speed tricks
     ("0-arjun-hindi-male-CHOSEN", "hi-IN-ArjunNeural", "+0%", "+0Hz"),
     ("1-prabhat-indian-male", "en-IN-PrabhatNeural", "+0%", "+0Hz"),

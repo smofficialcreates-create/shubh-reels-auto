@@ -708,11 +708,14 @@ def fill_speech(cfg: Config, script: dict) -> None:
     note = ""
     for _ in range(2):
         try:
+            mixed = cfg.hi_engine != "kokoro"
+            how = ("Hindi words in Devanagari, but every English word stays in Roman letters exactly as written (prompt, inbox, notes, AI, review, "
+                   "weekly): a Hindi voice then pronounces the English words correctly, like a bilingual speaker. Every line needs at least one Devanagari word. "
+                   if mixed else
+                   "Hindi words in Devanagari, English words spelled phonetically in Devanagari (prompt as प्रॉम्प्ट, AI as एआई). Every line entirely in Devanagari. ")
             res = llm.chat_json(cfg, "TRANSLITERATE, do not translate. Each line is Hinglish (Hindi and English words in Roman letters). Rewrite the SAME words "
-                                "in Devanagari script for a voice-over: Hindi words in Devanagari, English words spelled phonetically in Devanagari "
-                                "(prompt as प्रॉम्प्ट, inbox as इनबॉक्स, AI as एआई). EVERY line must be entirely in Devanagari, no Roman letters at all. "
-                                "Keep the exact wording, order and sentence count; never replace an English word with a formal Hindi word. "
-                                "No digits: write numbers as words. " + note +
+                                "for a voice-over: " + how + "Keep the exact wording, order and sentence count; never replace an English word with a formal "
+                                "Hindi word. No digits: write numbers as words. " + note +
                                 'Reply with JSON only in exactly this shape: {"hook": "...", "sentences": ["..."], "cta": "...", "loop_line": "..."}',
                                 json.dumps(src, ensure_ascii=False), temperature=0.2)
             sp = {"hook": str(res.get("hook", "")).strip(), "sentences": [str(x).strip() for x in res.get("sentences") or []],
