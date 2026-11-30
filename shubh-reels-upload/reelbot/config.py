@@ -28,7 +28,7 @@ class Config:
     voice_hi: str = field(default_factory=lambda: _env("KOKORO_VOICE_HI", "hm_omega"))
     speed_hi: float = field(default_factory=lambda: float(_env("KOKORO_SPEED_HI", "1.0")))
     hi_engine: str = field(default_factory=lambda: _env("HI_VOICE_ENGINE", "edge"))      # edge | kokoro
-    edge_voice: str = field(default_factory=lambda: _env("EDGE_VOICE", "en-IN-PrabhatNeural"))
+    edge_voice: str = field(default_factory=lambda: _env("EDGE_VOICE", "hi-IN-ArjunNeural"))
     edge_rate: str = field(default_factory=lambda: _env("EDGE_RATE", "+0%"))
     edge_pitch: str = field(default_factory=lambda: _env("EDGE_PITCH", "+0Hz"))          # natural, untouched
     hi_strict: bool = field(default_factory=lambda: bool(_env("HI_STRICT", "")))   # test runs: fail loudly instead of falling back to English

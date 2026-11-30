@@ -214,7 +214,8 @@ def _decode(mp3: bytes) -> np.ndarray:
     return np.frombuffer(r.stdout, np.float32).copy()
 
 
-def synth_edge(texts: list[str], voice: str, rate: str = "+0%", pitch: str = "+0Hz", tries: int = 3) -> Narration:
+def synth_edge(texts: list[str], voice: str, rate: str = "+0%", pitch: str = "+0Hz", tries: int = 3,
+               speech: list[str] | None = None) -> Narration:
     """Microsoft Edge neural voices through the edge-tts package (free, no key). An Indian-English voice reads Roman Hinglish
     naturally, so no Devanagari is needed. Unofficial service: any failure raises and the caller falls back."""
     import asyncio
@@ -230,12 +231,15 @@ def synth_edge(texts: list[str], voice: str, rate: str = "+0%", pitch: str = "+0
             raise RuntimeError("no audio returned")
         return bytes(buf)
 
+    if speech is not None and len(speech) != len(texts):
+        raise ValueError("speech lines and on-screen lines do not match")
     chunks = []
-    for t in texts:
+    for i, t in enumerate(texts):
         last = None
+        spoken = speech[i] if speech is not None else t          # Hindi voices read Devanagari; `texts` only times the words
         for k in range(tries):
             try:
-                chunks.append(_decode(asyncio.run(one(t))))
+                chunks.append(_decode(asyncio.run(one(spoken))))
                 break
             except Exception as e:  # noqa: BLE001
                 last = e

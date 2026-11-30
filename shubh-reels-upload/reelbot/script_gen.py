@@ -655,7 +655,7 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
         issues += safety.check_text("loop line", script["loop_line"])
     if plan.get("lang") == "hi":
         issues += hinglish_issues(script)
-        if not issues and cfg.hi_engine == "kokoro":     # only the Kokoro Hindi voice needs Devanagari voice lines
+        if not issues and (cfg.hi_engine == "kokoro" or cfg.edge_voice.startswith("hi-")):     # Hindi voices read Devanagari lines
             fill_speech(cfg, script)
             issues += speech_issues(script)
     elif script["hook_score"] < HOOK_FLOOR:

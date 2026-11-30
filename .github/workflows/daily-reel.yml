@@ -67,7 +67,7 @@ jobs:
           KOKORO_VOICE: ${{ vars.KOKORO_VOICE }}
           KOKORO_VOICE_HI: ${{ vars.KOKORO_VOICE_HI }}
           HI_VOICE_ENGINE: ${{ vars.HI_VOICE_ENGINE || 'edge' }}
-          EDGE_VOICE: ${{ vars.EDGE_VOICE || 'en-IN-PrabhatNeural' }}
+          EDGE_VOICE: ${{ vars.EDGE_VOICE || 'hi-IN-ArjunNeural' }}
           EDGE_RATE: ${{ vars.EDGE_RATE || '+0%' }}
           EDGE_PITCH: ${{ vars.EDGE_PITCH || '+0Hz' }}
           REEL_LANG: ${{ (github.event_name == 'workflow_dispatch' && inputs.lang) || vars.REEL_LANG || 'en' }}

@@ -947,7 +947,8 @@ class EdgeVoice(unittest.TestCase):
     def test_edge_engine_needs_no_devanagari_and_is_the_default(self):
         self.assertEqual(Config().hi_engine, "edge")
         calls = iter([HI, SHORT_REVIEW])
-        with mock.patch("reelbot.llm.chat_json", side_effect=lambda *a, **k: next(calls)):
+        with mock.patch("reelbot.llm.chat_json", side_effect=lambda *a, **k: next(calls)), \
+             mock.patch.dict(os.environ, {"EDGE_VOICE": "en-IN-PrabhatNeural"}):
             script, issues = script_gen.attempt(Config(), hi_plan(), [], [], dt.date(2026, 10, 30))
         self.assertEqual(issues, [])                      # only two model calls: no Devanagari step
 
@@ -962,3 +963,20 @@ class EdgeVoice(unittest.TestCase):
         with mock.patch.object(tts, "synth_edge", side_effect=RuntimeError("down")):
             with self.assertRaises(RuntimeError):
                 m.make_voice(Config(), script)
+
+    def test_arjun_is_the_default_and_reads_devanagari_with_fallbacks(self):
+        from reelbot import main as m, tts
+        cfg = Config()
+        self.assertEqual(cfg.edge_voice, "hi-IN-ArjunNeural")
+        script = {"hook": "Ye ek tip hai.", "sentences": ["Pehle capture karo.", "Phir sort karo."], "cta": "Aap kya try karoge?",
+                  "lang": "hi", "format": "short", "loop_line": "", "speech": {"hook": "ये एक टिप है।", "sentences": ["पहले कैप्चर करो।", "फिर सॉर्ट करो।"],
+                                                                                 "cta": "आप क्या ट्राई करोगे?", "loop_line": ""}}
+        fake, seen = tts.synth_fake(["a b"]), []
+        def edge(texts, voice, rate, pitch, speech=None):
+            seen.append((voice, bool(speech)))
+            if voice == "hi-IN-ArjunNeural":
+                raise RuntimeError("not available")
+            return fake
+        with mock.patch.object(tts, "synth_edge", side_effect=edge):
+            self.assertIs(m.make_voice(cfg, script), fake)
+        self.assertEqual(seen, [("hi-IN-ArjunNeural", True), ("hi-IN-MadhurNeural", True)])

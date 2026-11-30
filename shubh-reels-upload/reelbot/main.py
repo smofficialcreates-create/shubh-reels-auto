@@ -31,13 +31,17 @@ def make_voice(cfg: Config, script: dict, fake: bool = False):
     if brand.is_hi(script):
         if fake:
             return tts.synth_fake(texts)
-        if cfg.hi_engine == "edge":                 # an Indian voice reading the Roman Hinglish directly
-            try:
-                return tts.synth_edge(texts, cfg.edge_voice, cfg.edge_rate, cfg.edge_pitch)
-            except Exception as e:  # noqa: BLE001
-                print(f"edge voice failed ({type(e).__name__}: {str(e)[:120]}); trying the Kokoro Hindi voice", flush=True)
-                if not script.get("speech"):
-                    raise
+        if cfg.hi_engine == "edge":
+            speech = brand.speech(script) if script.get("speech") else None
+            for v in dict.fromkeys([cfg.edge_voice, "hi-IN-MadhurNeural", "en-IN-PrabhatNeural"]):
+                if v.startswith("hi-") and speech is None:
+                    continue                          # Hindi voices need the Devanagari lines
+                try:
+                    return tts.synth_edge(texts, v, cfg.edge_rate, cfg.edge_pitch, speech=speech if v.startswith("hi-") else None)
+                except Exception as e:  # noqa: BLE001
+                    print(f"edge voice {v} failed ({type(e).__name__}: {str(e)[:120]})", flush=True)
+            if not script.get("speech"):
+                raise RuntimeError("no edge voice worked")
         return tts.synth_voice(texts, cfg.voice_hi, cfg.speed_hi, cfg.model_dir, speech=brand.speech(script))
     return tts.synth_fake(texts) if fake else tts.synth_voice(texts, cfg.voice, cfg.speed, cfg.model_dir)
 
