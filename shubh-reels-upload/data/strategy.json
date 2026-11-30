@@ -1,84 +1,209 @@
 {
- "updated": "2026-11-23",
- "sample_size": 2,
- "level": "collecting",
- "prefer_categories": [],
- "avoid_categories": [],
+ "updated": "2026-11-30",
+ "sample_size": 13,
+ "level": "early",
+ "prefer_categories": [
+  "productivity_methods",
+  "practical_ai_tutorials"
+ ],
+ "avoid_categories": [
+  "career_skills"
+ ],
  "prefer_hooks": [],
  "avoid_hooks": [],
- "prefer_cta": [],
+ "prefer_cta": [
+  "rate",
+  "question"
+ ],
  "avoid_cta": [],
  "format_winner": null,
- "best_time": null,
+ "lang_winner": null,
+ "best_time": "evening",
  "groups": {
   "category": {
    "productivity_methods": {
-    "n": 1,
-    "reach": 0,
-    "score": 0.0,
-    "watch_s": 4.8
+    "n": 4,
+    "reach": 58,
+    "score": 243.9,
+    "watch_s": 5.1
    },
    "business_insights": {
     "n": 1,
-    "reach": 19,
-    "score": 105.3,
-    "watch_s": 2.9
+    "reach": 25,
+    "score": 160.0,
+    "watch_s": 3.4
+   },
+   "practical_ai_tutorials": {
+    "n": 3,
+    "reach": 109.3,
+    "score": 78.1,
+    "watch_s": 5.7
+   },
+   "underrated_tools": {
+    "n": 1,
+    "reach": 30,
+    "score": 66.7,
+    "watch_s": 5.7
+   },
+   "career_skills": {
+    "n": 3,
+    "reach": 64.3,
+    "score": 50.3,
+    "watch_s": 4.4
+   },
+   "psychology_learning": {
+    "n": 1,
+    "reach": 102,
+    "score": 49.0,
+    "watch_s": 3.9
    }
   },
   "hook": {
    "nobody mentions": {
-    "n": 2,
-    "reach": 9.5,
-    "score": 52.6,
-    "watch_s": 3.8
+    "n": 5,
+    "reach": 57.8,
+    "score": 244.1,
+    "watch_s": 5.1
+   },
+   "just figured out": {
+    "n": 1,
+    "reach": 89,
+    "score": 78.7,
+    "watch_s": 5.4
+   },
+   "result first": {
+    "n": 1,
+    "reach": 101,
+    "score": 19.8,
+    "watch_s": 4.2
+   },
+   "costly mistake": {
+    "n": 1,
+    "reach": 83,
+    "score": 24.1,
+    "watch_s": 4.4
    }
   },
   "format": {
    "short": {
-    "n": 2,
-    "reach": 9.5,
-    "score": 52.6,
-    "watch_s": 3.8
+    "n": 13,
+    "reach": 70,
+    "score": 125.9,
+    "watch_s": 4.9
    }
   },
   "series": {
    "FOCUS LAB": {
-    "n": 1,
-    "reach": 0,
-    "score": 0.0,
-    "watch_s": 4.8
+    "n": 4,
+    "reach": 58,
+    "score": 243.9,
+    "watch_s": 5.1
    },
    "CAREER MOVE": {
+    "n": 4,
+    "reach": 54.5,
+    "score": 77.8,
+    "watch_s": 4.2
+   },
+   "PROMPT FIX": {
+    "n": 3,
+    "reach": 109.3,
+    "score": 78.1,
+    "watch_s": 5.7
+   },
+   "AI DECODED": {
     "n": 1,
-    "reach": 19,
-    "score": 105.3,
-    "watch_s": 2.9
+    "reach": 30,
+    "score": 66.7,
+    "watch_s": 5.7
+   },
+   "BRAIN LAB": {
+    "n": 1,
+    "reach": 102,
+    "score": 49.0,
+    "watch_s": 3.9
    }
   },
   "time": {
    "evening": {
+    "n": 3,
+    "reach": 47.7,
+    "score": 373.1,
+    "watch_s": 5.1
+   },
+   "night": {
+    "n": 7,
+    "reach": 70.6,
+    "score": 56.4,
+    "watch_s": 4.9
+   },
+   "afternoon": {
     "n": 2,
-    "reach": 9.5,
-    "score": 52.6,
-    "watch_s": 3.8
+    "reach": 95,
+    "score": 49.2,
+    "watch_s": 4.8
+   },
+   "morning": {
+    "n": 1,
+    "reach": 83,
+    "score": 24.1,
+    "watch_s": 4.4
    }
   },
   "cta": {
    "keyword": {
-    "n": 1,
-    "reach": 0,
-    "score": 0.0,
-    "watch_s": 4.8
+    "n": 2,
+    "reach": 17.5,
+    "score": 433.4,
+    "watch_s": 5.7
    },
    "blank": {
     "n": 1,
-    "reach": 19,
-    "score": 105.3,
-    "watch_s": 2.9
+    "reach": 25,
+    "score": 160.0,
+    "watch_s": 3.4
+   },
+   "rate": {
+    "n": 2,
+    "reach": 107,
+    "score": 89.6,
+    "watch_s": 5.3
+   },
+   "share": {
+    "n": 1,
+    "reach": 116,
+    "score": 34.5,
+    "watch_s": 4.6
+   },
+   "question": {
+    "n": 6,
+    "reach": 71.8,
+    "score": 52.9,
+    "watch_s": 4.8
+   },
+   "next": {
+    "n": 1,
+    "reach": 89,
+    "score": 78.7,
+    "watch_s": 5.4
+   }
+  },
+  "lang": {
+   "en": {
+    "n": 10,
+    "reach": 63.7,
+    "score": 151.4,
+    "watch_s": 5.0
+   },
+   "hi": {
+    "n": 3,
+    "reach": 91,
+    "score": 40.9,
+    "watch_s": 4.7
    }
   }
  },
  "notes": [
-  "Only 2 reels with data so far. Collecting; no changes are made to the writer yet (it needs 12)."
+  "13 reels with data: early signals only. Topic and hook hints are applied lightly; format stays as set."
  ]
 }
