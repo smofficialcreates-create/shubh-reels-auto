@@ -980,3 +980,37 @@ class EdgeVoice(unittest.TestCase):
         with mock.patch.object(tts, "synth_edge", side_effect=edge):
             self.assertIs(m.make_voice(cfg, script), fake)
         self.assertEqual(seen, [("hi-IN-ArjunNeural", True), ("hi-IN-MadhurNeural", True)])
+
+
+class LateRuns(unittest.TestCase):
+    def _wait(self, hour, minute):
+        from reelbot import publish
+        now = dt.datetime(2026, 11, 30, hour, minute, tzinfo=publish.IST)
+        class FakeDT(dt.datetime):
+            @classmethod
+            def now(cls, tz=None): return now
+        slept = []
+        with mock.patch.object(publish.dt, "datetime", FakeDT), mock.patch.object(publish.time, "sleep", slept.append):
+            publish.wait_until("19:30")
+        return slept
+
+    def test_normal_evening_start_waits_for_the_post_time(self):
+        s = self._wait(18, 10)
+        self.assertEqual(len(s), 1)
+        self.assertLess(abs(s[0] - 77 * 60), 70)
+
+    def test_one_am_start_is_held_until_morning(self):
+        s = self._wait(1, 0)
+        self.assertEqual(len(s), 1)
+        self.assertLess(abs(s[0] - (5 * 60 + 27) * 60), 70)
+
+    def test_very_late_or_daytime_start_posts_at_once(self):
+        self.assertEqual(self._wait(0, 10), [])       # too far from 06:30 for a six hour runner
+        self.assertEqual(self._wait(21, 0), [])
+        self.assertEqual(self._wait(10, 0), [])
+
+    def test_keyword_closing_line_is_built_in_code(self):
+        raw = dict(SHORT, cta="Tell me what you think.", keyword="PROMPT", reward_text=" ".join(["word"] * 30))
+        script, issues = run_attempt(raw, SHORT_REVIEW, dict(short_plan(), cta_style="keyword"))
+        self.assertEqual([i for i in issues if "keyword" in i], [])
+        self.assertIn("Comment PROMPT", script["cta"])

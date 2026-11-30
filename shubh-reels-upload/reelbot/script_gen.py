@@ -459,10 +459,11 @@ def finalize_scenes(raw, body: list[str], lex) -> list[dict]:
                 a = int(sc.get("from", sc.get("start", sc.get("sentence", 0))))
                 b = int(sc.get("to", sc.get("end", a)))
             v = sc.get("visual") if isinstance(sc.get("visual"), dict) else sc
-            typ = str(v["type"]).strip().lower()
+            v = {"type": v} if isinstance(v, str) else v
+            typ = str(v.get("type") or v.get("kind") or v.get("visual_type") or v["visual"]).strip().lower()
             typ = TYPE_ALIASES.get(typ, typ)
         except (KeyError, TypeError, ValueError, AttributeError):
-            _DROPS.append("a scene is missing from, to or visual.type")
+            _DROPS.append(f"a scene needs exactly this shape {{from, to, label, visual:{{type, ...}}}}; got {json.dumps(sc, default=str)[:140]}")
             continue
         a, b = max(1, a), min(n, b)
         if typ not in VISUAL_TYPES:
@@ -642,6 +643,11 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
         top = SHORT_WORDS[1] + (6 if plan.get("lang") == "hi" else 0)      # Hinglish runs a little longer
         if not (SHORT_WORDS[0] <= words <= top):
             issues.append(f"{words} words; a short reel needs {SHORT_WORDS[0]} to {top}")
+        if plan.get("cta_style") == "keyword" and (script.get("keyword") or "").upper() in engage.KEYWORDS:
+            kw = script["keyword"].upper()          # the model keeps forgetting the keyword, so the closing line is built here
+            if "comment" not in script["cta"].lower() or kw.lower() not in script["cta"].lower():
+                script["cta"] = (f"Comment {kw} mein likho, main aapko full version bhejta hoon." if plan.get("lang") == "hi"
+                                 else f"Comment {kw} and I will send you the full version.")
         issues += engage.check_cta(plan.get("cta_style"), script["cta"], script)
     elif words < MIN_WORDS or len(script["sentences"]) < 9:
         issues.append(f"too thin for a deep explainer: {words} words, {len(script['sentences'])} sentences (need {MIN_WORDS}+ words, 9+ sentences)")

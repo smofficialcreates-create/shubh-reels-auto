@@ -61,6 +61,9 @@ def push_media(cfg: Config, video_path: str, cover_path: str | None = None, bran
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 
+MORNING_HOLD_MAX_MIN = 340     # stay inside the six hour limit of a hosted runner
+
+
 def wait_until(hhmm: str, lead_min: int = 3, max_wait_min: int = 120) -> None:
     """Sleep until hh:mm India time (minus a few minutes for upload and processing), but only when
     that moment is less than max_wait_min away. Past it, or far in the future, post at once."""
@@ -75,6 +78,13 @@ def wait_until(hhmm: str, lead_min: int = 3, max_wait_min: int = 120) -> None:
     if 0 < wait <= max_wait_min * 60:
         print(f"waiting {wait / 60:.0f} min to post at {hhmm} IST", flush=True)
         time.sleep(wait)
+        return
+    # GitHub sometimes starts the run hours late. A reel at 1-3 am reaches nobody, so a late-night start is held to the morning.
+    morning = now.replace(hour=6, minute=30, second=0, microsecond=0) - dt.timedelta(minutes=lead_min)
+    held = (morning - now).total_seconds()
+    if 0 < held <= MORNING_HOLD_MAX_MIN * 60 and now.hour < 7:
+        print(f"late-night start: holding {held / 60:.0f} min to post at 06:30 IST", flush=True)
+        time.sleep(held)
     else:
         print(f"not waiting (target {hhmm} IST is {wait / 60:.0f} min away); posting now")
 
