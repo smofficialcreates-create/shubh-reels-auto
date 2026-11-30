@@ -1,0 +1,95 @@
+{
+ "topic": "Energy Matching",
+ "category": "productivity_methods",
+ "series": "FOCUS LAB",
+ "episode": 4,
+ "format": "short",
+ "hook": "Zyada log apna best hour routine kaam mein waste kar dete hain.",
+ "hook_focus": "",
+ "hook_mechanism": "costly mistake",
+ "sentences": [
+  "Yeh prompt: Arrange kal ke tasks energy ke hisaab se, AI says eight\u2011ten deep work, ten\u2011eleven emails.",
+  "Aap dekhte ho ki slot ko tough kaam milta hai, aur low slot ko simple kaam.",
+  "Try karo ye prompt: Map my peak hour to hardest task.",
+  "Yeh kaam karta hai kyunki fresh mind hardest challenge ko handle karta hai.",
+  "Lekin yaad rakho, peak hour har kisi ka alag hota hai, pehle observe karo.",
+  "Aapka sabse productive hour kaun sa hai?"
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 1,
+   "label": "chat demo",
+   "visual": {
+    "type": "chat",
+    "prompt": "Arrange my tasks for tomorrow based on my energy levels.",
+    "result": "Prioritize high\u2011energy tasks first, then moderate tasks, and leave low\u2011energy tasks for later; schedule breaks between each block."
+   }
+  },
+  {
+   "from": 2,
+   "to": 2,
+   "label": "concept",
+   "visual": {
+    "type": "definition",
+    "term": "Peak Hour",
+    "meaning": "Time when your mind feels most clear."
+   }
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "label": "checklist",
+   "visual": {
+    "type": "checklist",
+    "labels": [
+     "Observe energy pattern",
+     "Assign hardest task",
+     "Shield hour from meetings"
+    ],
+    "sync": [
+     3,
+     4,
+     5
+    ]
+   }
+  }
+ ],
+ "cta": "Aapka sabse productive hour kaun sa hai?",
+ "takeaway": "Ab aap apni peak hour ko hardest task de sakte ho.",
+ "caption": "Nobody mentions this about matching tasks to energy.\nAb aap apni peak hour ko hardest task de sakte ho.\nProductivity, energy matching, time management\nAI-generated video.",
+ "first_comment": "Apni peak hour share karo, taaki hum sab improve kar saken!",
+ "cover_text": "Energy ke saath tasks match karo",
+ "emphasis": [
+  null,
+  null,
+  "high",
+  "map",
+  "fresh",
+  "observe",
+  "hour",
+  null
+ ],
+ "cta_style": "question",
+ "keyword": "",
+ "reward_text": "",
+ "teaser": "",
+ "lang": "hi",
+ "speech": {
+  "hook": "\u091c\u093c\u094d\u092f\u093e\u0926\u093e \u0932\u094b\u0917 \u0905\u092a\u0928\u093e \u092c\u0947\u0938\u094d\u091f \u0906\u0935\u0930 \u0930\u0942\u091f\u0940\u0928 \u0915\u093e\u092e \u092e\u0947\u0902 \u0935\u0947\u0938\u094d\u091f \u0915\u0930 \u0926\u0947\u0924\u0947 \u0939\u0948\u0902\u0964",
+  "sentences": [
+   "\u092f\u0939 \u092a\u094d\u0930\u0949\u092e\u094d\u092a\u094d\u091f: \u0905\u0930\u0947\u0902\u091c \u0915\u0932 \u0915\u0947 \u091f\u093e\u0938\u094d\u0915\u094d\u0938 \u090f\u0928\u0930\u094d\u091c\u0940 \u0915\u0947 \u0939\u093f\u0938\u093e\u092c \u0938\u0947, \u090f\u0906\u0908 \u0938\u0948\u091c\u093c \u090f\u091f\u2011\u091f\u0947\u0928 \u0921\u0940\u092a \u0935\u0930\u094d\u0915, \u091f\u0947\u0928\u2011\u0907\u0932\u0947\u0935\u0928 \u0908\u092e\u0947\u0932\u094d\u0938\u0964",
+   "\u0906\u092a \u0926\u0947\u0916\u0924\u0947 \u0939\u094b \u0915\u093f \u0938\u094d\u0932\u0949\u091f \u0915\u094b \u091f\u092b\u093c\u094d\u092b \u0915\u093e\u092e \u092e\u093f\u0932\u0924\u093e \u0939\u0948, \u0914\u0930 \u0932\u094b \u0938\u094d\u0932\u0949\u091f \u0915\u094b \u0938\u093f\u092e\u094d\u092a\u0932 \u0915\u093e\u092e\u0964",
+   "\u091f\u094d\u0930\u093e\u092f \u0915\u0930\u094b \u092f\u0947 \u092a\u094d\u0930\u0949\u092e\u094d\u092a\u094d\u091f: \u092e\u0948\u092a \u092e\u093e\u0908 \u092a\u0940\u0915 \u0906\u0935\u0930 \u091f\u0941 \u0939\u093e\u0930\u094d\u0921\u0947\u0938\u094d\u091f \u091f\u093e\u0938\u094d\u0915\u0964",
+   "\u092f\u0939 \u0915\u093e\u092e \u0915\u0930\u0924\u093e \u0939\u0948 \u0915\u094d\u092f\u094b\u0902\u0915\u093f \u092b\u094d\u0930\u0947\u0936 \u092e\u093e\u0907\u0902\u0921 \u0939\u093e\u0930\u094d\u0921\u0947\u0938\u094d\u091f \u091a\u0948\u0932\u0947\u0902\u091c \u0915\u094b \u0939\u0948\u0902\u0921\u0932 \u0915\u0930\u0924\u093e \u0939\u0948\u0964",
+   "\u0932\u0947\u0915\u093f\u0928 \u092f\u093e\u0926 \u0930\u0916\u094b, \u092a\u0940\u0915 \u0906\u0935\u0930 \u0939\u0930 \u0915\u093f\u0938\u0940 \u0915\u093e \u0905\u0932\u0917 \u0939\u094b\u0924\u093e \u0939\u0948, \u092a\u0939\u0932\u0947 \u0911\u092c\u094d\u091c\u093c\u0930\u094d\u0935 \u0915\u0930\u094b\u0964",
+   "\u0906\u092a\u0915\u093e \u0938\u092c\u0938\u0947 \u092a\u094d\u0930\u094b\u0921\u0915\u094d\u091f\u093f\u0935 \u0906\u0935\u0930 \u0915\u094c\u0928 \u0938\u093e \u0939\u0948?"
+  ],
+  "cta": "\u0906\u092a\u0915\u093e \u0938\u092c\u0938\u0947 \u092a\u094d\u0930\u094b\u0921\u0915\u094d\u091f\u093f\u0935 \u0906\u0935\u0930 \u0915\u094c\u0928 \u0938\u093e \u0939\u0948?",
+  "loop_line": "\u0914\u0930 \u0907\u0938\u0932\u093f\u090f \u0906\u092a\u0915\u094b \u0938\u092e\u091d\u0928\u093e \u091a\u093e\u0939\u093f\u090f"
+ },
+ "series_id": null,
+ "repo": null,
+ "media_id": "18019974452974295",
+ "date": "2026-11-30"
+}

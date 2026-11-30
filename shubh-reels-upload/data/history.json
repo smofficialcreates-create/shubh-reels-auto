@@ -490,5 +490,28 @@
     "source_key": null,
     "posted_at": "2026-11-30T01:10+05:30",
     "media_id": "18172601794505933"
+  },
+  {
+    "date": "2026-11-30",
+    "topic": "Energy Matching",
+    "category": "productivity_methods",
+    "hook": "Zyada log apna best hour routine kaam mein waste kar dete hain.",
+    "format": "short",
+    "hook_mechanism": "costly mistake",
+    "lang": "hi",
+    "cta_type": "question",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 112,
+    "source_url": null,
+    "mode": "explainer",
+    "quality": 81,
+    "series": "FOCUS LAB",
+    "episode": 4,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-11-30T10:10+05:30",
+    "media_id": "18019974452974295"
   }
 ]
