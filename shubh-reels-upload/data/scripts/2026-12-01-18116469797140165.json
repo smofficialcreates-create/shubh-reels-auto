@@ -1,0 +1,96 @@
+{
+ "topic": "Chrome privacy tweaks",
+ "category": "productivity_methods",
+ "series": "FOCUS LAB",
+ "episode": 5,
+ "format": "short",
+ "hook": "Nobody mentions this about Chrome privacy.",
+ "hook_focus": "Chrome",
+ "hook_mechanism": "nobody mentions",
+ "sentences": [
+  "Here is a default Chrome setting that preloads pages and shares data before you click.",
+  "Disable preloading to stop that background data collection.",
+  "Prompt: Settings > Performance > Speed > turn off preloading.",
+  "It works because Chrome stops sending URLs to Google until you actually navigate.",
+  "If you need speed, choose the standard level instead of full off.",
+  "Now you have tighter browsing privacy with one simple toggle."
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 2,
+   "label": "chat demo",
+   "visual": {
+    "type": "chat",
+    "prompt": "How to stop Chrome preloading?",
+    "result": "Open chrome://flags, disable \"Preload pages for faster browsing and searching\" and \"NoState Prefetch\", then restart Chrome."
+   }
+  },
+  {
+   "from": 3,
+   "to": 3,
+   "label": "prompt step",
+   "visual": {
+    "type": "definition",
+    "term": "Prompt",
+    "meaning": "Settings > Performance > Speed > off"
+   }
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "why it works",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "With preloading",
+     "rows": [
+      "URLs sent early",
+      "Potential data sharing"
+     ]
+    },
+    "right": {
+     "title": "Without preloading",
+     "rows": [
+      "No early URLs",
+      "Better privacy"
+     ]
+    }
+   }
+  },
+  {
+   "from": 6,
+   "to": 6,
+   "label": "result",
+   "visual": {
+    "type": "keyword",
+    "word": "privacy"
+   }
+  }
+ ],
+ "cta": "Comment CHECKLIST to get the full privacy checklist.",
+ "takeaway": "You can lock down Chrome privacy in seconds with one toggle.",
+ "caption": "Nobody mentions this about Chrome privacy.\nYou can lock down Chrome privacy in seconds with one toggle.\nChrome privacy settings privacy tips tutorial\nAI-generated video.",
+ "first_comment": "Comment CHECKLIST below and I will send it to you.",
+ "cover_text": "Lock down Chrome privacy now",
+ "emphasis": [
+  "Chrome",
+  null,
+  "disable",
+  "Prompt",
+  "works",
+  "speed",
+  "privacy",
+  null
+ ],
+ "cta_style": "keyword",
+ "keyword": "CHECKLIST",
+ "reward_text": "Here is what I promised from the reel: A concise checklist you can copy \u2013 1. Open Settings. 2. Go to Performance. 3. Tap Speed. 4. Switch Preloading off. 5. Review other privacy toggles you wish to adjust. Use this list to harden your Chrome in minutes.",
+ "teaser": "",
+ "lang": "en",
+ "speech": null,
+ "series_id": null,
+ "repo": null,
+ "media_id": "18116469797140165",
+ "date": "2026-12-01"
+}

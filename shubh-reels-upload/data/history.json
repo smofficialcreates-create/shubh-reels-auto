@@ -513,5 +513,28 @@
     "source_key": null,
     "posted_at": "2026-11-30T10:10+05:30",
     "media_id": "18019974452974295"
+  },
+  {
+    "date": "2026-12-01",
+    "topic": "Chrome privacy tweaks",
+    "category": "productivity_methods",
+    "hook": "Nobody mentions this about Chrome privacy.",
+    "format": "short",
+    "hook_mechanism": "nobody mentions",
+    "lang": "en",
+    "cta_type": "keyword",
+    "cta_style": "keyword",
+    "keyword": "CHECKLIST",
+    "promise": null,
+    "words": 92,
+    "source_url": "https://lifehacker.com/tech/10-privacy-hacks-every-chrome-user-should-know?utm_medium=RSS",
+    "mode": "source",
+    "quality": 73,
+    "series": "FOCUS LAB",
+    "episode": 5,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-01T06:27+05:30",
+    "media_id": "18116469797140165"
   }
 ]
