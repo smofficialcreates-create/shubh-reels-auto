@@ -536,5 +536,28 @@
     "source_key": null,
     "posted_at": "2026-12-01T06:27+05:30",
     "media_id": "18116469797140165"
+  },
+  {
+    "date": "2026-12-02",
+    "topic": "Build a weekly review in ten minutes",
+    "category": "productivity_methods",
+    "hook": "Ten minutes on Friday can save your whole next week.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 70,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "FOCUS LAB",
+    "episode": 6,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-02T15:03+05:30",
+    "media_id": "18121638676810555"
   }
 ]
