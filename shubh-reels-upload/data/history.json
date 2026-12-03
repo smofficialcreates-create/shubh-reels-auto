@@ -559,5 +559,28 @@
     "source_key": null,
     "posted_at": "2026-12-02T15:03+05:30",
     "media_id": "18121638676810555"
+  },
+  {
+    "date": "2026-12-03",
+    "topic": "Learn a new skill by teaching it back",
+    "category": "psychology_learning",
+    "hook": "If you cannot explain it simply, you have not learned it yet.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 77,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "BRAIN LAB",
+    "episode": 2,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-03T19:33+05:30",
+    "media_id": "18107150120034126"
   }
 ]
