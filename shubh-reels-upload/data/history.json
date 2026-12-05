@@ -582,5 +582,28 @@
     "source_key": null,
     "posted_at": "2026-12-03T19:33+05:30",
     "media_id": "18107150120034126"
+  },
+  {
+    "date": "2026-12-05",
+    "topic": "Stop saying yes to everything at work",
+    "category": "career_skills",
+    "hook": "Saying yes to everything makes you easy to ignore.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 68,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "CAREER MOVE",
+    "episode": 6,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-05T06:27+05:30",
+    "media_id": "18131103451807703"
   }
 ]
