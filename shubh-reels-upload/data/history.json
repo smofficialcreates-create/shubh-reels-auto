@@ -605,5 +605,28 @@
     "source_key": null,
     "posted_at": "2026-12-05T06:27+05:30",
     "media_id": "18131103451807703"
+  },
+  {
+    "date": "2026-12-06",
+    "topic": "Draft emails faster with a tone and goal prompt",
+    "category": "practical_ai_tutorials",
+    "hook": "Stop staring at a blank email for ten minutes.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 77,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "PROMPT FIX",
+    "episode": 7,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-06T06:27+05:30",
+    "media_id": "18121081655468173"
   }
 ]
