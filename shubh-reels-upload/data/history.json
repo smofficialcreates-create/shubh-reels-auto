@@ -628,5 +628,28 @@
     "source_key": null,
     "posted_at": "2026-12-06T06:27+05:30",
     "media_id": "18121081655468173"
+  },
+  {
+    "date": "2026-12-07",
+    "topic": "Single task for one hour beats juggling",
+    "category": "productivity_methods",
+    "hook": "Juggling five tasks is slower than doing one at a time.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 72,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "FOCUS LAB",
+    "episode": 7,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-07T06:28+05:30",
+    "media_id": "17962102164260189"
   }
 ]
