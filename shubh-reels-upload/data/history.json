@@ -651,5 +651,28 @@
     "source_key": null,
     "posted_at": "2026-12-07T06:28+05:30",
     "media_id": "17962102164260189"
+  },
+  {
+    "date": "2026-12-08",
+    "topic": "Google Calendar time\u2011buffer trick",
+    "category": "productivity_methods",
+    "hook": "Nobody mentions this Google Calendar shortcut.",
+    "format": "short",
+    "hook_mechanism": "nobody mentions",
+    "lang": "en",
+    "cta_type": "keyword",
+    "cta_style": "keyword",
+    "keyword": "STEPS",
+    "promise": null,
+    "words": 103,
+    "source_url": "https://lifehacker.com/tech/10-hacks-every-google-calendar-user-should-know?utm_medium=RSS",
+    "mode": "source",
+    "quality": 77,
+    "series": "FOCUS LAB",
+    "episode": 8,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-08T06:27+05:30",
+    "media_id": "18019312379965691"
   }
 ]

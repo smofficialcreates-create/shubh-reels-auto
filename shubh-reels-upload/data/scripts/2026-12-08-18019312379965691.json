@@ -1,0 +1,70 @@
+{
+ "topic": "Google Calendar time\u2011buffer trick",
+ "category": "productivity_methods",
+ "series": "FOCUS LAB",
+ "episode": 8,
+ "format": "short",
+ "hook": "Nobody mentions this Google Calendar shortcut.",
+ "hook_focus": "shortcut",
+ "hook_mechanism": "nobody mentions",
+ "sentences": [
+  "Here is a meeting that starts five minutes later automatically.",
+  "Open Settings, go to Settings for my calendars, choose default duration, then select Start five minutes later.",
+  "The setting inserts a buffer so you never jump straight from one call to the next.",
+  "It works because Calendar applies the offset to every new event you create.",
+  "It won't change meetings you have already customized with a custom start time.",
+  "Comment PROMPT and I will send you the exact steps."
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 2,
+   "label": "chat demo",
+   "visual": {
+    "type": "chat",
+    "prompt": "How to start meetings five minutes later?",
+    "result": "Adjust calendar defaults, send reminders 5 minutes early, inform participants, and schedule buffer time before the next commitment."
+   }
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "settings flow",
+   "visual": {
+    "type": "flow",
+    "nodes": [
+     "Settings",
+     "Calendar settings",
+     "Default duration",
+     "Start 5 min later"
+    ],
+    "sync": []
+   }
+  }
+ ],
+ "cta": "Comment STEPS and I will send you the full version.",
+ "takeaway": "You can add a five\u2011minute buffer to every meeting with one Calendar setting.",
+ "caption": "Nobody mentions this Google Calendar shortcut. You can add a five\u2011minute buffer to every meeting with one Calendar setting. Google Calendar shortcut, time buffer, meeting planning. AI-generated video.",
+ "first_comment": "Comment STEPS below and I will send it to you.",
+ "cover_text": "Add a five\u2011minute buffer",
+ "emphasis": [
+  "shortcut",
+  "meeting",
+  "Settings",
+  "buffer",
+  "offset",
+  null,
+  "PROMPT",
+  null
+ ],
+ "cta_style": "keyword",
+ "keyword": "STEPS",
+ "reward_text": "Here is what I promised from the reel: Open Google Calendar Settings, select Settings for my calendars, scroll to Default duration, choose Start five minutes later, save. Every new event will now begin with a five\u2011minute gap, giving you breathing room between meetings.",
+ "teaser": "",
+ "lang": "en",
+ "speech": null,
+ "series_id": null,
+ "repo": null,
+ "media_id": "18019312379965691",
+ "date": "2026-12-08"
+}
