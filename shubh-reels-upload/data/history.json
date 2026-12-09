@@ -674,5 +674,28 @@
     "source_key": null,
     "posted_at": "2026-12-08T06:27+05:30",
     "media_id": "18019312379965691"
+  },
+  {
+    "date": "2026-12-09",
+    "topic": "Use AI as a study partner, not an answer machine",
+    "category": "psychology_learning",
+    "hook": "If AI gives you every answer, you are not learning.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 72,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "BRAIN LAB",
+    "episode": 3,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-09T06:28+05:30",
+    "media_id": "18456824056131297"
   }
 ]
