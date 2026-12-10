@@ -697,5 +697,28 @@
     "source_key": null,
     "posted_at": "2026-12-09T06:28+05:30",
     "media_id": "18456824056131297"
+  },
+  {
+    "date": "2026-12-10",
+    "topic": "Prepare for an interview with a mock panel",
+    "category": "career_skills",
+    "hook": "Reading answers is not the same as saying them.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 71,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "CAREER MOVE",
+    "episode": 7,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-10T07:23+05:30",
+    "media_id": "17959347741032776"
   }
 ]
