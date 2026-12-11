@@ -720,5 +720,28 @@
     "source_key": null,
     "posted_at": "2026-12-10T07:23+05:30",
     "media_id": "17959347741032776"
+  },
+  {
+    "date": "2026-12-11",
+    "topic": "Critical Windows Patch",
+    "category": "productivity_methods",
+    "hook": "Nobody mentions this Windows patch you need today",
+    "format": "short",
+    "hook_mechanism": "nobody mentions",
+    "lang": "en",
+    "cta_type": "rate",
+    "cta_style": "rate",
+    "keyword": null,
+    "promise": null,
+    "words": 92,
+    "source_url": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
+    "mode": "source",
+    "quality": 88,
+    "series": "FOCUS LAB",
+    "episode": 9,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-11T10:18+05:30",
+    "media_id": "17931445443439947"
   }
 ]

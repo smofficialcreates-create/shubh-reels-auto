@@ -1,0 +1,96 @@
+{
+ "topic": "Critical Windows Patch",
+ "category": "productivity_methods",
+ "series": "FOCUS LAB",
+ "episode": 9,
+ "format": "short",
+ "hook": "Nobody mentions this Windows patch you need today",
+ "hook_focus": "patch",
+ "hook_mechanism": "nobody mentions",
+ "sentences": [
+  "Here is the vulnerable IIS prompt and the patched response.",
+  "The patch stops the ASP.NET logic flaw that lets malicious VB code run.",
+  "That flaw lets hackers inject code, steal cloud keys, and install cryptominers.",
+  "Ask your system to install the latest Windows update now.",
+  "It works because the update removes the vulnerable code path.",
+  "It won't help if you've already deployed a webshell on disk."
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 1,
+   "label": "chat demo",
+   "visual": {
+    "type": "chat",
+    "prompt": "What does the Windows patch fix?",
+    "result": "It resolves a security vulnerability, improves system stability, and addresses compatibility issues introduced by the previous update."
+   }
+  },
+  {
+   "from": 2,
+   "to": 2,
+   "label": "better answer",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Vague answer",
+     "rows": [
+      "Patch applied",
+      "Fixes issue"
+     ]
+    },
+    "right": {
+     "title": "Precise answer",
+     "rows": [
+      "Stops ASP.NET logic flaw",
+      "Blocks malicious VB injection"
+     ]
+    }
+   }
+  },
+  {
+   "from": 3,
+   "to": 3,
+   "label": "flaw definition",
+   "visual": {
+    "type": "definition",
+    "term": "Logic flaw",
+    "meaning": "Allows injection of malicious Visual Basic into ASP.NET code."
+   }
+  },
+  {
+   "from": 6,
+   "to": 6,
+   "label": "persistence risk",
+   "visual": {
+    "type": "keyword",
+    "word": "webshell"
+   }
+  }
+ ],
+ "cta": "How useful was this tip from one to five?",
+ "takeaway": "You can verify and install the latest Windows update to close the IIS flaw.",
+ "caption": "Nobody mentions this Windows patch you need today. You can verify and install the latest Windows update to close the IIS flaw. Windows patch, iis vulnerability, security update. AI-generated video.",
+ "first_comment": "Did you already apply the Windows update? Share your experience.",
+ "cover_text": "Critical Windows patch you need",
+ "emphasis": [
+  "patch",
+  null,
+  "flaw",
+  "hackers",
+  "install",
+  "removes",
+  "webshell",
+  null
+ ],
+ "cta_style": "rate",
+ "keyword": "",
+ "reward_text": "",
+ "teaser": "",
+ "lang": "en",
+ "speech": null,
+ "series_id": null,
+ "repo": null,
+ "media_id": "17931445443439947",
+ "date": "2026-12-11"
+}
