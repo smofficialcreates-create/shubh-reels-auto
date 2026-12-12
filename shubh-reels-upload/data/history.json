@@ -743,5 +743,28 @@
     "source_key": null,
     "posted_at": "2026-12-11T10:18+05:30",
     "media_id": "17931445443439947"
+  },
+  {
+    "date": "2026-12-12",
+    "topic": "The myth that busy means productive",
+    "category": "myths_vs_reality",
+    "hook": "Being busy all day does not mean you got anything done.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 75,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "MYTH CHECK",
+    "episode": 1,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-12T10:14+05:30",
+    "media_id": "17921264820497794"
   }
 ]
