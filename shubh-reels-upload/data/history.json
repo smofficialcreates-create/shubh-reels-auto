@@ -766,5 +766,28 @@
     "source_key": null,
     "posted_at": "2026-12-12T10:14+05:30",
     "media_id": "17921264820497794"
+  },
+  {
+    "date": "2026-12-13",
+    "topic": "Make a checklist once, reuse it forever",
+    "category": "step_by_step_workflows",
+    "hook": "Doing the same task from memory is a slow way to work.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 82,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "PROMPT FIX",
+    "episode": 8,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-13T08:51+05:30",
+    "media_id": "17962381404300858"
   }
 ]
