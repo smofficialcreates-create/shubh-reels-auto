@@ -789,5 +789,28 @@
     "source_key": null,
     "posted_at": "2026-12-13T08:51+05:30",
     "media_id": "17962381404300858"
+  },
+  {
+    "date": "2026-12-14",
+    "topic": "Choose a skill to learn with the three question filter",
+    "category": "career_skills",
+    "hook": "Learning random skills is how people stay busy and stuck.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 75,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "CAREER MOVE",
+    "episode": 8,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-14T08:21+05:30",
+    "media_id": "18184859533440380"
   }
 ]
