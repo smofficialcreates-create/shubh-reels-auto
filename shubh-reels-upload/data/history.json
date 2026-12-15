@@ -812,5 +812,28 @@
     "source_key": null,
     "posted_at": "2026-12-14T08:21+05:30",
     "media_id": "18184859533440380"
+  },
+  {
+    "date": "2026-12-15",
+    "topic": "Context Window Limits",
+    "category": "practical_ai_tutorials",
+    "hook": "Watch a long chat lose its key facts.",
+    "format": "short",
+    "hook_mechanism": "result first",
+    "lang": "en",
+    "cta_type": "keyword",
+    "cta_style": "keyword",
+    "keyword": "TEMPLATE",
+    "promise": null,
+    "words": 110,
+    "source_url": null,
+    "mode": "explainer",
+    "quality": 79,
+    "series": "PROMPT FIX",
+    "episode": 9,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-15T14:33+05:30",
+    "media_id": "18144126790725813"
   }
 ]

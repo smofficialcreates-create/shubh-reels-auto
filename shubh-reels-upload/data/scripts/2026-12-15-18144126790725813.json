@@ -1,0 +1,67 @@
+{
+ "topic": "Context Window Limits",
+ "category": "practical_ai_tutorials",
+ "series": "PROMPT FIX",
+ "episode": 9,
+ "format": "short",
+ "hook": "Watch a long chat lose its key facts.",
+ "hook_focus": "",
+ "hook_mechanism": "result first",
+ "sentences": [
+  "Here is a vague summary from a long chat.",
+  "Now a clear summary after a better prompt.",
+  "The better prompt is: Summarize the last three points and keep key facts.",
+  "It works because it forces the assistant to focus on the most recent, visible context.",
+  "The catch: anything that fell off the desk is no longer visible to the model.",
+  "Keep important facts at the top or restart the chat with a brief recap.",
+  "Place the recap at the top of the next prompt."
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 2,
+   "label": "chat demo",
+   "visual": {
+    "type": "chat",
+    "prompt": "Summarize the last three points and keep key facts.",
+    "result": "The last three points stress key facts: concise conclusions, actionable recommendations, and measurable outcomes for effective implementation."
+   }
+  },
+  {
+   "from": 3,
+   "to": 3,
+   "label": "desk analogy",
+   "visual": {
+    "type": "definition",
+    "term": "desk",
+    "meaning": "limited workspace for information"
+   }
+  }
+ ],
+ "cta": "What keyword will you comment to get the template?",
+ "takeaway": "You can keep AI memory effective by summarizing and restarting before the context fills up.",
+ "caption": "Nobody mentions this about your AI chat memory.\nYou can keep AI memory effective by summarizing and restarting before the context fills up.\nAI context, memory limit, chat restart\nAI-generated video.",
+ "first_comment": "Comment TEMPLATE below and I will send it to you.",
+ "cover_text": "Why AI chats forget",
+ "emphasis": [
+  null,
+  "vague",
+  "clear",
+  "prompt",
+  "focus",
+  "catch",
+  "restart",
+  null,
+  null
+ ],
+ "cta_style": "keyword",
+ "keyword": "TEMPLATE",
+ "reward_text": "Here is what I promised from the reel: A ready\u2011to\u2011use template you can paste into any AI chat. First line: \"Brief recap: [list top three facts].\" Then continue your new question. This keeps the most important context visible and prevents the assistant from forgetting earlier details.",
+ "teaser": "",
+ "lang": "en",
+ "speech": null,
+ "series_id": null,
+ "repo": null,
+ "media_id": "18144126790725813",
+ "date": "2026-12-15"
+}
