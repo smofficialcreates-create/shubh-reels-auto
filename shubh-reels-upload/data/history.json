@@ -881,5 +881,28 @@
     "source_key": null,
     "posted_at": "2026-12-17T06:27+05:30",
     "media_id": "18161221789469794"
+  },
+  {
+    "date": "2026-12-18",
+    "topic": "Dictate Anywhere with Claude",
+    "category": "practical_ai_tutorials",
+    "hook": "I just figured out why my dictations never left the Claude app",
+    "format": "short",
+    "hook_mechanism": "just figured out",
+    "lang": "en",
+    "cta_type": "blank",
+    "cta_style": "blank",
+    "keyword": null,
+    "promise": null,
+    "words": 87,
+    "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+    "mode": "source",
+    "quality": 85,
+    "series": "PROMPT FIX",
+    "episode": 10,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-18T00:32+05:30",
+    "media_id": "18010856087794246"
   }
 ]

@@ -1,0 +1,63 @@
+{
+ "topic": "Dictate Anywhere with Claude",
+ "category": "practical_ai_tutorials",
+ "series": "PROMPT FIX",
+ "episode": 10,
+ "format": "short",
+ "hook": "I just figured out why my dictations never left the Claude app",
+ "hook_focus": "",
+ "hook_mechanism": "just figured out",
+ "sentences": [
+  "Here's Claude typing your words straight into an email draft.",
+  "You click the email field, hold the shortcut, and speak.",
+  "Prompt: hold the quick\u2011write shortcut and say what you want.",
+  "It works because Claude listens only while you hold the key and types live.",
+  "It won't work in password fields or terminals."
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 2,
+   "label": "chat demo",
+   "visual": {
+    "type": "chat",
+    "prompt": "hold shortcut, dictate email",
+    "result": "Use Windows+H (or Command+Space then dictate) to start voice typing, then speak your email content and send it."
+   }
+  },
+  {
+   "from": 3,
+   "to": 3,
+   "label": "definition",
+   "visual": {
+    "type": "definition",
+    "term": "quick write",
+    "meaning": "speech\u2011to\u2011text that types into any app while you hold a shortcut"
+   }
+  }
+ ],
+ "cta": "Finish this in the comments: the first thing I dictate with Claude is blank",
+ "takeaway": "You can dictate notes or emails directly in any app with Claude's quick\u2011write.",
+ "caption": "Watch a blank email fill itself as you speak. You can now dictate notes or emails directly in any app. Voice dictation, Claude quick write, productivity AI-generated video.",
+ "first_comment": "What's the first thing you'll dictate using quick write?",
+ "cover_text": "Voice dictation everywhere",
+ "emphasis": [
+  null,
+  "Claude",
+  "click",
+  "hold",
+  "listens",
+  "password",
+  "blank"
+ ],
+ "cta_style": "blank",
+ "keyword": "",
+ "reward_text": "",
+ "teaser": "",
+ "lang": "en",
+ "speech": null,
+ "series_id": null,
+ "repo": null,
+ "media_id": "18010856087794246",
+ "date": "2026-12-17"
+}
