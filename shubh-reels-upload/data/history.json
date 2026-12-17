@@ -858,5 +858,28 @@
     "source_key": null,
     "posted_at": "2026-12-16T10:52+05:30",
     "media_id": "18150663835716825"
+  },
+  {
+    "date": "2026-12-17",
+    "topic": "Plan tomorrow tonight in three minutes",
+    "category": "productivity_methods",
+    "hook": "The best part of tomorrow can be decided tonight.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 70,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "FOCUS LAB",
+    "episode": 10,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-17T06:27+05:30",
+    "media_id": "18161221789469794"
   }
 ]
