@@ -927,5 +927,28 @@
     "source_key": null,
     "posted_at": "2026-12-19T21:42+05:30",
     "media_id": "18032524889926191"
+  },
+  {
+    "date": "2026-12-20",
+    "topic": "Break a big goal into a three day sprint",
+    "category": "step_by_step_workflows",
+    "hook": "Big goals die because they have no next step.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 71,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "PROMPT FIX",
+    "episode": 11,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-20T22:01+05:30",
+    "media_id": "18138762337753976"
   }
 ]
