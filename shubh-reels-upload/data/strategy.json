@@ -1,13 +1,17 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "sample_size": 26,
  "level": "reliable",
  "prefer_categories": [
-  "practical_ai_tutorials",
-  "productivity_methods"
+  "productivity_methods",
+  "career_skills",
+  "psychology_learning"
  ],
  "avoid_categories": [],
- "prefer_hooks": [],
+ "prefer_hooks": [
+  "nobody mentions",
+  "just figured out"
+ ],
  "avoid_hooks": [],
  "prefer_cta": [
   "keyword",
@@ -16,38 +20,14 @@
  "avoid_cta": [],
  "format_winner": null,
  "lang_winner": null,
- "best_time": "evening",
+ "best_time": "morning",
  "groups": {
   "category": {
-   "productivity_methods": {
-    "n": 9,
-    "reach": 50.7,
-    "score": 233.3,
-    "watch_s": 4.3
-   },
-   "business_insights": {
-    "n": 1,
-    "reach": 26,
-    "score": 153.8,
-    "watch_s": 3.1
-   },
-   "practical_ai_tutorials": {
-    "n": 4,
-    "reach": 87,
-    "score": 109.4,
-    "watch_s": 5.0
-   },
-   "underrated_tools": {
-    "n": 1,
-    "reach": 31,
-    "score": 96.8,
-    "watch_s": 5.3
-   },
    "career_skills": {
-    "n": 6,
-    "reach": 70.7,
-    "score": 98.0,
-    "watch_s": 5.1
+    "n": 7,
+    "reach": 63.7,
+    "score": 108.9,
+    "watch_s": 5.0
    },
    "psychology_learning": {
     "n": 3,
@@ -55,77 +35,71 @@
     "score": 136.1,
     "watch_s": 3.6
    },
+   "productivity_methods": {
+    "n": 8,
+    "reach": 62.2,
+    "score": 178.8,
+    "watch_s": 4.0
+   },
+   "practical_ai_tutorials": {
+    "n": 4,
+    "reach": 36.8,
+    "score": 166.9,
+    "watch_s": 3.6
+   },
    "myths_vs_reality": {
-    "n": 1,
-    "reach": 21,
-    "score": 142.9,
-    "watch_s": 6.3
+    "n": 2,
+    "reach": 16,
+    "score": 253.6,
+    "watch_s": 4.2
    },
    "step_by_step_workflows": {
-    "n": 1,
-    "reach": 37,
-    "score": 81.1,
-    "watch_s": 2.6
+    "n": 2,
+    "reach": 29.5,
+    "score": 101.3,
+    "watch_s": 3.0
    }
   },
   "hook": {
-   "nobody mentions": {
-    "n": 8,
-    "reach": 53.4,
-    "score": 270.2,
-    "watch_s": 4.7
-   },
    "just figured out": {
-    "n": 1,
-    "reach": 90,
-    "score": 88.9,
-    "watch_s": 5.3
+    "n": 2,
+    "reach": 50.5,
+    "score": 180.8,
+    "watch_s": 4.2
    },
    "result first": {
-    "n": 1,
-    "reach": 102,
-    "score": 29.4,
-    "watch_s": 4.1
+    "n": 2,
+    "reach": 60.5,
+    "score": 93.7,
+    "watch_s": 3.3
    },
    "costly mistake": {
     "n": 1,
     "reach": 99,
     "score": 30.3,
     "watch_s": 4.2
+   },
+   "nobody mentions": {
+    "n": 3,
+    "reach": 44.7,
+    "score": 363.8,
+    "watch_s": 3.9
    }
   },
   "format": {
    "short": {
     "n": 26,
-    "reach": 57.2,
-    "score": 154.1,
-    "watch_s": 4.5
+    "reach": 51.0,
+    "score": 153.0,
+    "watch_s": 4.1
    }
   },
   "series": {
-   "FOCUS LAB": {
-    "n": 9,
-    "reach": 50.7,
-    "score": 233.3,
-    "watch_s": 4.3
-   },
    "CAREER MOVE": {
     "n": 7,
-    "reach": 64.3,
-    "score": 105.9,
-    "watch_s": 4.8
-   },
-   "PROMPT FIX": {
-    "n": 5,
-    "reach": 77,
-    "score": 103.7,
-    "watch_s": 4.5
-   },
-   "AI DECODED": {
-    "n": 1,
-    "reach": 31,
-    "score": 96.8,
-    "watch_s": 5.3
+    "reach": 63.7,
+    "score": 108.9,
+    "watch_s": 5.0
    },
    "BRAIN LAB": {
     "n": 3,
@@ -133,89 +107,95 @@
     "score": 136.1,
     "watch_s": 3.6
    },
+   "FOCUS LAB": {
+    "n": 8,
+    "reach": 62.2,
+    "score": 178.8,
+    "watch_s": 4.0
+   },
+   "PROMPT FIX": {
+    "n": 6,
+    "reach": 34.3,
+    "score": 145.0,
+    "watch_s": 3.4
+   },
    "MYTH CHECK": {
-    "n": 1,
-    "reach": 21,
-    "score": 142.9,
-    "watch_s": 6.3
+    "n": 2,
+    "reach": 16,
+    "score": 253.6,
+    "watch_s": 4.2
    }
   },
   "time": {
-   "evening": {
-    "n": 4,
-    "reach": 44,
-    "score": 269.6,
-    "watch_s": 5.2
-   },
    "night": {
     "n": 7,
-    "reach": 71.9,
-    "score": 72.8,
-    "watch_s": 4.8
+    "reach": 49.9,
+    "score": 115.9,
+    "watch_s": 4.3
    },
    "afternoon": {
-    "n": 3,
-    "reach": 79.3,
-    "score": 61.2,
-    "watch_s": 4.2
+    "n": 4,
+    "reach": 64.2,
+    "score": 85.4,
+    "watch_s": 3.8
    },
    "morning": {
-    "n": 12,
-    "reach": 47.6,
-    "score": 186.3,
-    "watch_s": 4.2
+    "n": 14,
+    "reach": 49.4,
+    "score": 194.7,
+    "watch_s": 4.0
+   },
+   "evening": {
+    "n": 1,
+    "reach": 30,
+    "score": 100.0,
+    "watch_s": 4.9
    }
   },
   "cta": {
-   "keyword": {
-    "n": 4,
-    "reach": 38.5,
-    "score": 404.9,
-    "watch_s": 5.3
-   },
-   "blank": {
-    "n": 1,
-    "reach": 26,
-    "score": 153.8,
-    "watch_s": 3.1
-   },
-   "rate": {
-    "n": 3,
-    "reach": 77.3,
-    "score": 124.9,
-    "watch_s": 4.3
-   },
-   "share": {
-    "n": 1,
-    "reach": 117,
-    "score": 42.7,
-    "watch_s": 4.5
-   },
    "question": {
-    "n": 16,
-    "reach": 54.3,
-    "score": 108.0,
-    "watch_s": 4.4
+    "n": 19,
+    "reach": 51.1,
+    "score": 123.0,
+    "watch_s": 4.2
    },
    "next": {
     "n": 1,
     "reach": 90,
     "score": 88.9,
     "watch_s": 5.3
+   },
+   "rate": {
+    "n": 2,
+    "reach": 59.5,
+    "score": 132.3,
+    "watch_s": 3.3
+   },
+   "keyword": {
+    "n": 3,
+    "reach": 45.3,
+    "score": 338.0,
+    "watch_s": 3.9
+   },
+   "blank": {
+    "n": 1,
+    "reach": 11,
+    "score": 272.7,
+    "watch_s": 3.1
    }
   },
   "lang": {
    "en": {
     "n": 23,
-    "reach": 52.0,
-    "score": 167.8,
-    "watch_s": 4.5
+    "reach": 45.0,
+    "score": 166.5,
+    "watch_s": 4.0
    },
    "hi": {
     "n": 3,
     "reach": 97,
     "score": 49.5,
-    "watch_s": 4.6
+    "watch_s": 4.5
    }
   }
  },
