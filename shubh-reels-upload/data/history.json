@@ -950,5 +950,28 @@
     "source_key": null,
     "posted_at": "2026-12-20T22:01+05:30",
     "media_id": "18138762337753976"
+  },
+  {
+    "date": "2026-12-22",
+    "topic": "Ask AI for the question behind your question",
+    "category": "practical_ai_tutorials",
+    "hook": "Your AI answers are weak because your question is weak.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 82,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "PROMPT FIX",
+    "episode": 12,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-22T06:27+05:30",
+    "media_id": "18024633959736809"
   }
 ]
