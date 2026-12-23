@@ -72,6 +72,21 @@ def checked_numbers(spoken: list[str]) -> set[float]:
     return out
 
 
+def near_match(nq: str, ex: str, cutoff: float = 0.9) -> bool:
+    """A quote copied with one slipped word still counts, if a stretch of the article matches it almost word for word."""
+    import difflib
+    q, w = nq.split(), ex.split()
+    n = len(q)
+    if n < 5 or len(w) < n:
+        return False
+    for i in range(len(w) - n + 1):
+        for size in (n, n - 1, n + 1):
+            win = w[i:i + size]
+            if win and difflib.SequenceMatcher(None, q, win).ratio() >= cutoff:
+                return True
+    return False
+
+
 def verify(script: dict, excerpt: str, min_quotes: int = 2) -> tuple[list[dict], list[str]]:
     """Returns (verified evidence, issues). Evidence refers to body sentences, 1-based."""
     issues: list[str] = []
@@ -85,7 +100,7 @@ def verify(script: dict, excerpt: str, min_quotes: int = 2) -> tuple[list[dict],
             bad += 1
             continue
         nq = norm(quote)
-        if 1 <= idx <= len(body) and len(nq.split()) >= 4 and nq in ex:
+        if 1 <= idx <= len(body) and len(nq.split()) >= 4 and (nq in ex or near_match(nq, ex)):
             ok.append({"sentence": idx, "quote": quote.strip()})
         else:
             bad += 1
