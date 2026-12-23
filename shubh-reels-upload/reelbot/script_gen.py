@@ -243,7 +243,7 @@ SHORT_DEPTH = 10
 _DROPS: list[str] = []      # why scenes were dropped in the last finalize (fed back to the writer)
 TYPE_ALIASES = {"chat_demo": "chat", "demo": "chat", "conversation": "chat", "comparison": "compare", "list": "checklist",
                 "steps": "flow", "process": "flow", "stack": "layers", "term": "definition", "stat": "counter"}
-VISUAL_TYPES = ("definition", "flow", "layers", "compare", "numeral", "counter", "checklist", "chat", "keyword", "repo")
+VISUAL_TYPES = ("definition", "flow", "layers", "compare", "numeral", "counter", "checklist", "chat", "keyword", "repo", "headline")
 
 REPO_RULES = """REPO OF THE DAY (the SOURCE starts with verified REPO FACTS, then the project's README)
 - Use ONLY facts in the SOURCE. No star counts, versions, dates, benchmarks or numbers. Never say "free" or mention price. Say "open source" only because the facts list a license.
@@ -256,7 +256,17 @@ PAPER_RULES = """PAPER IN PLAIN WORDS (the SOURCE is the title and abstract of a
 - Attribute everything: "researchers report", "in a new preprint". Never present a finding as settled. Say it is a preprint in the catch.
 - Cover: the problem, what they tried, what they report, why it could matter to a student or worker, and the limit.
 - "evidence": for at least one body sentence, give the sentence number and a quote of 6 to 25 words copied EXACTLY from the SOURCE. Quotes are machine-checked."""
+NEWS_RULES = """AI UPDATE (the SOURCE is a real news article, blog post or research abstract about AI, with its publisher and date)
+- You are SHUBH reporting what happened in the AI world today: calm, precise, no hype words (never "insane", "game changer", "revolutionary", "mind blowing").
+- Use ONLY facts stated in the SOURCE: what was released or found, by whom, what it can do, what is new. Name the company and product exactly as the SOURCE does. No numbers, benchmarks, dates, prices or version numbers unless the SOURCE states them; never write digits (numbers as words).
+- Attribute claims: "OpenAI says", "the researchers report", "according to the announcement". A claim of a company or a paper is not established fact. Never predict the future as fact. Never say "free", never mention prices, funding or valuations.
+- Cover, in order: what happened, what is actually new or different, what it can do in plain words, what it could mean for students and working people, and the catch (what is unproven, limited, or not yet available).
+- "evidence": for at least one body sentence, give the sentence number (1-based) and a quote of 6 to 25 words copied EXACTLY, character for character, from the SOURCE. Quotes are machine-checked; a wrong quote fails the whole script.
+- Never invent a link, name or detail to fill space. If the SOURCE is thin, say less."""
+PAPER_NOTE = """This SOURCE is a research paper abstract (a preprint, not peer reviewed). Say "researchers report" and call it a preprint in the catch. Explain the idea in plain words: the problem, what they tried, what they report."""
+NEWS_HOOKS = """NEWS HOOKS (use one for the hook options, still obeying THE HOOK): "AI update: {company} just {did the thing}." / "{Company} just released something that changes {what it changes}." / "AI news in thirty seconds: {the story}." / "Researchers just showed {the finding}." / "This AI result is stranger than it sounds." Only claim what the SOURCE supports."""
 SERIES_SHAPE = {
+    "news": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK: the news in one line. 2 what happened, while the headline card shows (who, what). 3 what is actually new. 4 what it can do, in plain words. 5 what it could mean for the viewer, attributed. 6 the catch. 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
     "repo": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK. 2 body sentences 1-2: what the project is and who it helps, while the repo card shows. 3 the speed-up: how it makes one task faster. 4 one concrete example task. 5 the catch. 6 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
     "paper": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK. 2 the problem people have. 3 what researchers tried. 4 what they report. 5 why it could matter to you. 6 the catch (preprint, limits). 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
     "career": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK. 2 the common mistake. 3 the better move in one sentence. 4 one concrete example line the viewer could say or write. 5 why it works. 6 the catch. 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
@@ -273,7 +283,10 @@ def series_visuals(sid: str) -> str:
     tail = SHORT_VISUALS.split("Types:", 1)[1]
     head = ("SCENES: split the body sentences into 3 to 5 scenes of 1-3 consecutive sentences each, ONE on-screen visual each. "
             "Use at least two different types, never the same type twice in a row. ")
-    if sid == "repo":
+    if sid == "news":
+        head += ('The FIRST scene MUST be the headline card, starting at sentence 1: {"type":"headline","what":"at most 14 words: the news in plain words"}. '
+                 'Then use "definition", "flow", "compare" or "checklist" scenes; never "chat" unless the SOURCE itself shows a prompt and answer.\n')
+    elif sid == "repo":
         head += ('The FIRST scene MUST be the repo card, starting at sentence 1: {"type":"repo","name":"owner/repo","what":"at most 14 words, plain words"}. '
                  'A "chat" scene is optional, only if it shows a real prompt and answer.\n')
     else:
@@ -303,10 +316,15 @@ def load_strategy(path: str | None = None) -> dict:
     return st if st.get("level") in ("early", "reliable") else {}
 
 
-def pick_explainer(history: list[dict], today: dt.date) -> dict:
+AI_CATEGORIES = ("practical_ai_tutorials", "underrated_tools", "ai_discoveries")
+
+
+def pick_explainer(history: list[dict], today: dt.date, ai_only: bool = False) -> dict:
     """An unused topic from the syllabus, rotating through the categories."""
     path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "syllabus.json")
     items = json.load(open(path, encoding="utf-8"))
+    if ai_only:                                  # no fresh news today: an AI concept, never a productivity lesson
+        items = [e for e in items if e["category"] in AI_CATEGORIES] or items
     past = [h.get("topic", "") for h in history][-60:]
     recent_cats = [h.get("category") for h in history][-3:]
     fresh = [e for e in items if not safety.too_similar(e["title"], past, 0.5)] or items
@@ -502,6 +520,8 @@ def finalize_scenes(raw, body: list[str], lex) -> list[dict]:
             elif typ == "keyword":
                 w = _word_in(str(v.get("word", "")), spoken)
                 clean_v["word"] = w.lower() if w else None
+            elif typ == "headline":
+                clean_v.update(what=_txt(v.get("what", ""), 14, lex), source="", tag="", date="")
             elif typ == "repo":
                 clean_v.update(name=re.sub(r"[^\w./-]", "", str(v.get("name", "")))[:60], what=_txt(v.get("what", ""), 14, lex), tags=[])
         except (KeyError, TypeError, ValueError, AttributeError):
@@ -527,10 +547,11 @@ def scene_issues(script: dict, short: bool = False, lead: str | None = "chat") -
             issues.append("short reel needs an on-screen chat demo scene")
         elif types[0] != "chat" or int(sc[0].get("from", 1)) != 1:
             issues.append("results first: the chat demo must be the first scene, starting at sentence 1")
-    elif short and lead == "repo" and (not types or types[0] != "repo" or int(sc[0].get("from", 1)) != 1):
-        issues.append("the repo card must be the first scene, starting at sentence 1")
-    if "repo" in types and lead != "repo":
-        issues.append("the repo card is only for Repo of the Day")
+    elif short and lead in ("repo", "headline") and (not types or types[0] != lead or int(sc[0].get("from", 1)) != 1):
+        issues.append(f"the {lead} card must be the first scene, starting at sentence 1")
+    for special in ("repo", "headline"):
+        if special in types and lead != special:
+            issues.append("the repo card is only for Repo of the Day" if special == "repo" else "the headline card is only for AI update reels")
     if any(a == b for a, b in zip(types, types[1:])):
         issues.append("two neighbouring scenes use the same visual type")
     for x in sc:
@@ -544,24 +565,32 @@ def build_plans(cfg: Config, history: list[dict], today: dt.date, log: dict, fmt
     Hinglish reels use evergreen topics only: a translated news story is too easy to get wrong."""
     plans: list[dict] = []
     cands = []
+    news = cfg.content_mode == "ai_news" and fmt == "short" and lang != "hi"
     if lang != "hi":
         try:
-            cands = research.gather()
+            cands = research.gather(sources=research.load_sources("data/sources_ai.json") if news else None)
         except Exception as e:  # noqa: BLE001
             print(f"[research] gather failed: {type(e).__name__}", file=sys.stderr)
     log["candidates_seen"] = len(cands)
-    ranked = topic.choose(cfg, cands, history, today) if cands else []
+    ranked = topic.choose(cfg, cands, history, today, news=news) if cands else []
     log["shortlist"] = [{"title": r["candidate"].title, "publisher": r["candidate"].publisher, "url": r["candidate"].url,
                          "category": r["category"], "total": r["total"], "scores": r["scores"]} for r in ranked[:10]]
-    for r in ranked[:4]:
-        art = research.fetch_article(r["candidate"].url)
+    for r in ranked[:5]:
+        c = r["candidate"]
+        paper = c.publisher == "Hugging Face Papers"
+        art = {"text": f"TITLE: {c.title}\nABSTRACT: {c.snippet}"} if paper and len(c.snippet) >= 500 else research.fetch_article(c.url)
         if not art:
             continue
-        plans.append({"mode": "source", "cand": r["candidate"], "category": r["category"], "angle": r["angle"],
-                      "scores": r["scores"], "total": r["total"], "excerpt": art["text"], "fmt": fmt})
+        plan = {"mode": "source", "cand": c, "category": r["category"], "angle": r["angle"],
+                "scores": r["scores"], "total": r["total"], "excerpt": art["text"], "fmt": fmt}
+        if news:
+            plan.update(series_id="news", source_key=c.url, kind="paper" if paper else "article",
+                        headline={"source": c.publisher, "tag": topic.NEWS_LABEL.get(r["category"], "AI UPDATE"),
+                                  "date": dt.date.fromisoformat(c.published).strftime("%b %d").replace(" 0", " ")})
+        plans.append(plan)
         if len(plans) == 3:
             break
-    entry = pick_explainer(history, today)
+    entry = pick_explainer(history, today, ai_only=news)
     plans.append({"mode": "explainer", "entry": entry, "pillar": entry["category"], "seed": entry["title"],
                   "category": entry["category"], "fmt": fmt})
     return plans
@@ -583,7 +612,8 @@ def writer_prompt(plan: dict, history: list[dict], problems: list[str], today: d
     if short and sid:
         S = SERIES_SHAPE.get(sid) or S
         V = series_visuals(sid) if sid != "prompt" else V
-        fix += f"This reel belongs to the series {seriesbank.NAMES[sid]}. Stay inside that series.\n"
+        fix += (f"This reel belongs to the series {seriesbank.NAMES[sid]}. Stay inside that series.\n" if sid != "news"
+                else "This is today's AI update for SHUBH's daily AI news channel.\n")
     if short and plan.get("lang") == "hi":
         R = R + "\n\n" + HI_BLOCK
     if short:
@@ -593,8 +623,10 @@ def writer_prompt(plan: dict, history: list[dict], problems: list[str], today: d
                     'Do not mention tomorrow.\n')
     if plan["mode"] == "source":
         c = plan["cand"]
-        rules = {"repo": REPO_RULES, "paper": PAPER_RULES}.get(sid, SOURCE_RULES)
-        system = "\n\n".join([PERSONA, S, HOOKS, rules, V, R, SC])
+        rules = {"repo": REPO_RULES, "paper": PAPER_RULES, "news": NEWS_RULES}.get(sid, SOURCE_RULES)
+        if sid == "news" and plan.get("kind") == "paper":
+            rules += "\n" + PAPER_NOTE
+        system = "\n\n".join([PERSONA, S, HOOKS + ("\n" + NEWS_HOOKS if sid == "news" else ""), rules, V, R, SC])
         user = (f"Today: {today.isoformat()}\nCategory to use: {plan['category']}\nAngle: {plan['angle']}\n"
                 f"SOURCE title: {c.title}\nSOURCE publisher: {c.publisher} (published {c.published})\n"
                 f"SOURCE text:\n\"\"\"\n{plan['excerpt']}\n\"\"\"\n{avoid}{fix}")
@@ -785,6 +817,10 @@ def stamp(script: dict, plan: dict) -> None:
     """Series identity, and the repo card's name and tags come from the verified facts, never from the model."""
     script["series_id"] = plan.get("series_id")
     script["source_key"] = plan.get("source_key")
+    if plan.get("headline"):
+        for sc in script.get("scenes") or []:
+            if sc["visual"].get("type") == "headline":
+                sc["visual"].update(plan["headline"])
     if plan.get("repo"):
         script["repo"] = plan["repo"]
         for sc in script.get("scenes") or []:
@@ -876,7 +912,13 @@ def generate(cfg: Config, history: list[dict], today: dt.date | None = None, lan
     strategy = load_strategy()
     eng = engage.plan_for(cfg, history, today, fmt, pick_explainer, strategy, lang)
     log["engagement"] = {k: eng[k] for k in ("cta_style", "teaser", "promised")}
-    sp = seriesbank.plans_for(cfg, history, today, cfg.series_mode) if (fmt == "short" and lang == "en") else []
+    news_mode = cfg.content_mode == "ai_news" and fmt == "short" and lang != "hi"
+    if news_mode:
+        eng["teaser"] = None                     # news has no "tomorrow's topic"
+        if eng.get("cta_style") == "blank":
+            eng["cta_style"] = "question"
+        log["engagement"]["cta_style"] = eng["cta_style"]
+    sp = seriesbank.plans_for(cfg, history, today, cfg.series_mode) if (fmt == "short" and lang == "en" and not news_mode) else []
     if sp:
         eng["teaser"] = None                     # the schedule decides tomorrow, so no topic teaser today
         log["series"] = sp[0]["series_id"]

@@ -867,6 +867,7 @@ class Series(unittest.TestCase):
         cfg = Config()
         cfg.reel_format = "short"
         cfg.reel_lang = "en"
+        cfg.content_mode = "classic"
         order = []
         def fake_attempt(c, plan, h, probs, today):
             order.append((plan.get("series_id"), plan["mode"]))
@@ -1014,3 +1015,81 @@ class LateRuns(unittest.TestCase):
         script, issues = run_attempt(raw, SHORT_REVIEW, dict(short_plan(), cta_style="keyword"))
         self.assertEqual([i for i in issues if "keyword" in i], [])
         self.assertIn("Comment PROMPT", script["cta"])
+
+
+# ------------------------------------------------------------------ AI news mode
+from reelbot import carousel as car, topic as topic_mod         # noqa: E402
+
+NEWS_RAW = dict(REPO_RAW, topic="Notely adds linked notes", category="research",
+                scenes=[dict(REPO_RAW["scenes"][0], visual={"type": "headline", "what": "A plain text notebook that links your notes", "source": "x", "tag": "x", "date": "x"})]
+                + REPO_RAW["scenes"][1:])
+
+
+def news_plan():
+    p = repo_plan_()
+    p.update(series_id="news", repo=None, kind="article", category="research", source_key=p["cand"].url,
+             headline={"source": "TechCrunch", "tag": "RESEARCH", "date": "Dec 22"})
+    return p
+
+
+class AiNews(unittest.TestCase):
+    def test_news_reel_needs_the_headline_card_first_and_gets_verified_facts(self):
+        script, issues = run_attempt(NEWS_RAW, SHORT_REVIEW, news_plan())
+        self.assertEqual(issues, [])
+        v = script["scenes"][0]["visual"]
+        self.assertEqual((v["type"], v["source"], v["tag"], v["date"]), ("headline", "TechCrunch", "RESEARCH", "Dec 22"))
+        self.assertEqual(series_mod.assign(script, [])["series"], "RESEARCH WATCH")
+
+    def test_headline_card_rules(self):
+        late = dict(NEWS_RAW, scenes=[NEWS_RAW["scenes"][1], NEWS_RAW["scenes"][0], NEWS_RAW["scenes"][2]])
+        _s, issues = run_attempt(late, SHORT_REVIEW, news_plan())
+        self.assertTrue(any("headline card" in i for i in issues))
+        _s, issues = run_attempt(NEWS_RAW, SHORT_REVIEW, dict(news_plan(), series_id=None))
+        self.assertTrue(any("only for AI update" in i for i in issues))
+
+    def test_news_scoring_uses_the_news_editor_and_floor(self):
+        cand = research.Candidate(1, "Lab releases new model", "u", "X", "2026-12-22", 0.5)
+        good = {"audience": 8, "curiosity": 8, "practical": 6, "timeliness": 9, "originality": 6, "story": 7}
+        seen = {}
+        def fake(cfg, system, user, temperature=0.3):
+            seen["system"] = system
+            return {"ranked": [{"id": 1, "category": "model_release", "angle": "a", "scores": good}]}
+        with mock.patch("reelbot.llm.chat_json", side_effect=fake):
+            got = topic_mod.choose(Config(), [cand], [], dt.date(2026, 12, 23), news=True)
+        self.assertIn("news editor", seen["system"])
+        self.assertEqual([r["category"] for r in got], ["model_release"])
+        with mock.patch("reelbot.llm.chat_json", return_value={"ranked": [{"id": 1, "category": "career_skills", "angle": "a", "scores": good}]}):
+            self.assertEqual(topic_mod.choose(Config(), [cand], [], dt.date(2026, 12, 23), news=True), [])    # evergreen category rejected
+
+    def test_source_url_dedupe_uses_the_history_source(self):
+        cand = research.Candidate(1, "Lab releases new model", "https://a/b", "X", "2026-12-22", 0.5)
+        with mock.patch("reelbot.llm.chat_json") as m:
+            self.assertEqual(topic_mod.choose(Config(), [cand], [{"topic": "other", "source": {"url": "https://a/b"}}], dt.date(2026, 12, 23), news=True), [])
+            m.assert_not_called()
+
+    def test_hf_papers_parse(self):
+        data = [{"paper": {"id": "2512.00001", "title": "A paper", "summary": "An abstract " * 60, "upvotes": 42, "publishedAt": "2026-12-22T10:00:00.000Z"}}, {"bad": 1}]
+        got = research.parse_hf_papers(data)
+        self.assertEqual((len(got), got[0]["publisher"], got[0]["points"]), (1, "Hugging Face Papers", 42))
+
+    def test_roundup_carousel_from_recent_news_reels(self):
+        today = dt.date(2026, 12, 24)                                       # a Thursday
+        def rep(d, w):
+            return {"series_id": "news", "date": d, "takeaway": "It could save you time.", "sentences": ["x"], "media_id": d + w,
+                    "scenes": [{"visual": {"type": "headline", "what": w, "source": "TechCrunch", "tag": "MODEL RELEASE", "date": "Dec 22"}}]}
+        scripts = [rep("2026-12-23", "Lab releases model"), rep("2026-12-22", "Lab shows new capability"), rep("2026-12-21", "Paper reports result"),
+                   rep("2026-12-10", "Too old story"), {"series_id": None, "date": "2026-12-23"}]
+        items = car.news_items(scripts, today, 4)
+        self.assertEqual([i["what"] for i in items], ["Lab releases model", "Lab shows new capability", "Paper reports result"])
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            paths = car.render_roundup(items, today, d)
+        self.assertEqual(len(paths), 5)
+        cap = car.roundup_caption(items, today)
+        self.assertIn("1. Lab releases model (TechCrunch)", cap)
+        self.assertIn("#fyp", cap)
+
+    def test_reel_with_headline_card_renders(self):
+        from reelbot import props
+        a = props.headline_card("TechCrunch", "A lab released a new model", "MODEL RELEASE", "Dec 22", 3.0)
+        self.assertEqual(a.shape[2], 4)

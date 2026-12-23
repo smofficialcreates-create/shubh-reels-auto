@@ -64,7 +64,7 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 MORNING_HOLD_MAX_MIN = 340     # stay inside the six hour limit of a hosted runner
 
 
-def wait_until(hhmm: str, lead_min: int = 3, max_wait_min: int = 120) -> None:
+def wait_until(hhmm: str, lead_min: int = 3, max_wait_min: int = 270) -> None:
     """Sleep until hh:mm India time (minus a few minutes for upload and processing), but only when
     that moment is less than max_wait_min away. Past it, or far in the future, post at once."""
     try:

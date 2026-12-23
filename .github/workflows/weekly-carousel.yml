@@ -2,9 +2,10 @@ name: weekly-carousel
 
 on:
   schedule:
-    # twice a week (Wednesday and Sunday); early off-the-hour triggers because GitHub can delay scheduled runs
-    - cron: "41 12 * * 0,3"       # 18:11 IST, waits until the post time
-    - cron: "53 13 * * 0,3"       # backup; stops if a carousel already went out today
+    # Sunday and Thursday; early triggers because GitHub can delay scheduled runs
+    - cron: "47 10 * * 0,4"       # 16:17 IST, waits until 20:00
+    - cron: "49 11 * * 0,4"       # 17:19 IST backup
+    - cron: "57 12 * * 0,4"       # 18:27 IST backup
   workflow_dispatch:
     inputs:
       dry_run:
@@ -28,6 +29,8 @@ jobs:
         working-directory: shubh-reels-upload
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -47,8 +50,9 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST }}
-          POST_AT_IST: ${{ vars.POST_AT_IST || '19:30' }}
+          POST_AT_IST: ${{ vars.POST_AT_IST || '20:00' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CONTENT_MODE: ${{ vars.CONTENT_MODE || 'ai_news' }}
           PUBLISH_MODE: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && 'dry' || vars.PUBLISH_MODE || 'auto' }}
         run: python -m reelbot.carousel
 
@@ -68,6 +72,6 @@ jobs:
           git add -A data
           if ! git diff --cached --quiet; then
             git commit -m "chore: record posted carousel [skip ci]"
-            git pull --rebase -q || true
+            git pull --rebase -q || { git rebase --abort 2>/dev/null; git pull --rebase -X theirs -q; }
             git push
           fi

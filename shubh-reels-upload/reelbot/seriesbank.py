@@ -16,8 +16,8 @@ from . import safety
 from .research import Candidate
 
 NAMES = {"repo": "REPO OF THE DAY", "paper": "PAPER IN PLAIN WORDS", "prompt": "PROMPT LAB",
-         "career": "CAREER MOVE", "myth": "MYTH CHECK", "interview": "INTERVIEW DRILL", "email": "EMAIL FIX", "study": "STUDY HACK"}
-LEAD = {"repo": "repo", "prompt": "chat", "paper": None, "career": None, "myth": None, "interview": None, "email": None, "study": None}   # first scene rule
+         "career": "CAREER MOVE", "myth": "MYTH CHECK", "interview": "INTERVIEW DRILL", "email": "EMAIL FIX", "study": "STUDY HACK", "news": "AI UPDATE"}
+LEAD = {"repo": "repo", "prompt": "chat", "paper": None, "career": None, "myth": None, "interview": None, "email": None, "study": None, "news": "headline"}   # first scene rule
 UA = {"User-Agent": "shubh-reels/1.0"}
 
 GH_QUERIES = ["productivity", "automation", "note-taking", "learning", "interview", "resume", "ai-tools", "awesome-list",

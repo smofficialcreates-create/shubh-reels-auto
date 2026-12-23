@@ -4,9 +4,9 @@ on:
   schedule:
     # GitHub can delay scheduled runs by hours (it did: posts landed at 2-4 am). Several early, off-the-hour
     # triggers; the first one to run posts and the rest see "already posted today" and stop.
-    - cron: "37 11 * * *"         # 17:07 IST, waits until the post time
-    - cron: "41 12 * * *"         # 18:11 IST backup
-    - cron: "53 13 * * *"         # 19:23 IST backup
+    - cron: "41 10 * * *"         # 16:11 IST, waits until 20:00
+    - cron: "43 11 * * *"         # 17:13 IST backup
+    - cron: "53 12 * * *"         # 18:23 IST backup
   workflow_dispatch:
     inputs:
       dry_run:
@@ -35,6 +35,8 @@ jobs:
         working-directory: shubh-reels-upload
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -62,7 +64,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST }}
-          POST_AT_IST: ${{ vars.POST_AT_IST || '19:30' }}
+          POST_AT_IST: ${{ vars.POST_AT_IST || '20:00' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           KOKORO_VOICE: ${{ vars.KOKORO_VOICE }}
           KOKORO_VOICE_HI: ${{ vars.KOKORO_VOICE_HI }}
@@ -70,8 +72,9 @@ jobs:
           EDGE_VOICE: ${{ vars.EDGE_VOICE || 'hi-IN-ArjunNeural' }}
           EDGE_RATE: ${{ vars.EDGE_RATE || '+0%' }}
           EDGE_PITCH: ${{ vars.EDGE_PITCH || '+0Hz' }}
+          CONTENT_MODE: ${{ vars.CONTENT_MODE || 'ai_news' }}
           REEL_LANG: ${{ (github.event_name == 'workflow_dispatch' && inputs.lang) || vars.REEL_LANG || 'en' }}
-          SERIES_MODE: ${{ vars.SERIES_MODE || 'series' }}
+          SERIES_MODE: ${{ vars.SERIES_MODE || 'off' }}
           HI_STRICT: ${{ (github.event_name == 'workflow_dispatch' && inputs.lang == 'hi') && '1' || '' }}
           PUBLISH_MODE: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && 'dry' || vars.PUBLISH_MODE || 'auto' }}
         run: python -m reelbot.main
@@ -97,6 +100,6 @@ jobs:
           git add -A data
           if ! git diff --cached --quiet; then
             git commit -m "chore: record posted reel [skip ci]"
-            git pull --rebase -q || true
+            git pull --rebase -q || { git rebase --abort 2>/dev/null; git pull --rebase -X theirs -q; }
             git push
           fi

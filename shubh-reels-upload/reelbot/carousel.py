@@ -169,6 +169,83 @@ def slide_final(script, theme, i, total, label):
     return img
 
 
+def slide_headline(script, theme, i, total, label, v):
+    img, d = frame(theme, i, total, label)
+    d.text((PAD, 250), f"// {v.get('tag') or 'ai update'}".lower(), font=fonts.get("mono", 32), fill=theme.accent)
+    d.text((PAD, 330), (v.get("source") or "").upper()[:36], font=fonts.get("mono", 36), fill=theme.text)
+    text_block(d, v.get("what", ""), PAD, 420, fonts.get("serif", 86), theme.text, W - 2 * PAD, 1.18)
+    d.text((PAD, 1130), v.get("date") or "", font=fonts.get("mono", 34), fill=theme.accent)
+    return img
+
+
+# ------------------------------------------------------------------ roundup carousel (AI news mode)
+def news_items(scripts: list[dict], today: dt.date, days: int, limit: int = 6) -> list[dict]:
+    """The headline cards of the AI update reels from the last `days` days, newest first."""
+    out = []
+    for s in sorted(scripts, key=lambda s: s.get("date", ""), reverse=True):
+        if s.get("series_id") != "news":
+            continue
+        try:
+            age = (today - dt.date.fromisoformat(s["date"])).days
+        except (KeyError, ValueError):
+            continue
+        hl = next((x["visual"] for x in (s.get("scenes") or []) if (x.get("visual") or {}).get("type") == "headline"), None)
+        if age < 0 or age > days or not hl or not hl.get("what"):
+            continue
+        out.append({"what": hl["what"], "source": hl.get("source", ""), "tag": hl.get("tag", ""), "date": hl.get("date", ""),
+                    "why": (s.get("takeaway") or (s.get("sentences") or [""])[-1])[:150], "media_id": s.get("media_id")})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def roundup_title(today: dt.date) -> str:
+    return {6: "AI this week", 3: "AI so far this week"}.get(today.weekday(), "AI recap")
+
+
+def render_roundup(items: list[dict], today: dt.date, out_dir: str) -> list[str]:
+    os.makedirs(out_dir, exist_ok=True)
+    total = len(items) + 2
+    label = "// AI UPDATES"
+    cycle = [PAL.IVORY_T, PAL.FOREST_T, PAL.IVORY_T, PAL.NAVY_T]
+    imgs = []
+    img, d = frame(PAL.NAVY_T, 1, total, label)
+    y = text_block(d, roundup_title(today), PAD, 420, fonts.get("bold", 130), PAL.NAVY_T.text, W - 2 * PAD, 1.12,
+                   accent="week", accent_fill=PAL.NAVY_T.accent, accent_font=fonts.get("serif", 138))
+    d.text((PAD, y + 50), f"{len(items)} updates  //  {today.strftime('%b %d').replace(' 0', ' ')}", font=fonts.get("mono", 40), fill=PAL.NAVY_T.accent)
+    imgs.append(img)
+    for k, it in enumerate(items):
+        th = cycle[k % len(cycle)]
+        img, d = frame(th, k + 2, total, label)
+        d.text((PAD, 250), f"// {k + 1:02d}  {it['tag'] or 'update'}".lower(), font=fonts.get("mono", 32), fill=th.accent)
+        y = text_block(d, it["what"], PAD, 330, fonts.get("serif", 80), th.text, W - 2 * PAD, 1.18)
+        if it.get("why"):
+            d.text((PAD, y + 50), "why it matters", font=fonts.get("mono", 30), fill=th.accent)
+            text_block(d, it["why"], PAD, y + 100, fonts.get("sans", 46), th.text, W - 2 * PAD)
+        d.text((PAD, 1160), f"{it['source']}  {it['date']}".strip(), font=fonts.get("mono", 32), fill=th.accent)
+        imgs.append(img)
+    img, d = frame(PAL.NAVY_T, total, total, label)
+    y = text_block(d, "Daily AI updates, in thirty seconds.", PAD, 380, fonts.get("bold", 96), PAL.NAVY_T.text, W - 2 * PAD, 1.15,
+                   accent="thirty", accent_fill=PAL.NAVY_T.accent, accent_font=fonts.get("serif", 104))
+    y = text_block(d, "Which update should I explain in detail?", PAD, y + 50, fonts.get("sans", 56), PAL.NAVY_T.text, W - 2 * PAD)
+    d.rounded_rectangle((PAD, y + 80, PAD + 620, y + 190), 55, fill=PAL.GOLD)
+    d.text((PAD + 310, y + 135), "Follow Shubh", font=fonts.get("bold", 50), fill=PAL.NAVY, anchor="mm")
+    imgs.append(img)
+    paths = []
+    for n, im in enumerate(imgs, 1):
+        p = os.path.join(out_dir, f"slide-{n:02d}.jpg")
+        im.save(p, quality=92)
+        paths.append(p)
+    return paths
+
+
+def roundup_caption(items: list[dict], today: dt.date) -> str:
+    from .script_gen import FIXED_TAGS
+    lines = [f"{roundup_title(today)}:"] + [f"{k}. {it['what']} ({it['source']})" for k, it in enumerate(items, 1)]
+    lines += ["", "Daily AI updates from Shubh. Which one should I explain in detail?", "AI-generated visuals."]
+    return "\n".join(lines).strip() + "\n\n" + FIXED_TAGS
+
+
 def render_slides(script: dict, out_dir: str) -> list[str]:
     os.makedirs(out_dir, exist_ok=True)
     body = script["sentences"]
@@ -192,6 +269,8 @@ def render_slides(script: dict, out_dir: str) -> list[str]:
             imgs.append(slide_compare(script, th, i, total, label, v))
         elif t in ("flow", "layers", "checklist") and (v.get("nodes") or v.get("labels")):
             imgs.append(slide_list(script, th, i, total, label, v, t))
+        elif t == "headline" and v.get("what"):
+            imgs.append(slide_headline(script, th, i, total, label, v))
         elif t == "repo" and v.get("name"):
             imgs.append(slide_repo(script, th, i, total, label, v))
         elif t == "definition" and v.get("term"):
@@ -331,14 +410,21 @@ def main(argv=None) -> int:
     if os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch" and cfg.can_publish and any(d.get("date") == today_ist for d in done):
         print("a carousel was already posted today; nothing to do")
         return 0
-    script = pick_script(scripts, [d["media_id"] for d in done], insights)
-    if not script:
-        print("no posted reel is waiting to become a carousel yet; nothing to do")
-        return 0
-    paths = render_slides(script, out)
-    caption = carousel_caption(script)
+    today = dt.datetime.now(publish.IST).date()
+    items = news_items(scripts, today, 7 if today.weekday() != 3 else 4) if cfg.content_mode == "ai_news" else []
+    if len(items) >= 3:
+        script = {"media_id": f"roundup-{today_ist}", "topic": roundup_title(today)}
+        paths = render_roundup(items, today, out)
+        caption = roundup_caption(items, today)
+    else:
+        script = pick_script(scripts, [d["media_id"] for d in done], insights)
+        if not script:
+            print("no posted reel is waiting to become a carousel yet; nothing to do")
+            return 0
+        paths = render_slides(script, out)
+        caption = carousel_caption(script)
     open(os.path.join(out, "caption.txt"), "w").write(caption)
-    print(f"carousel from '{script['topic']}': {len(paths)} slides in {out}/")
+    print(f"carousel '{script['topic']}': {len(paths)} slides in {out}/")
     if not cfg.can_publish:
         print("not posting (dry run or missing secrets); slides are saved as a workflow artifact")
         return 0

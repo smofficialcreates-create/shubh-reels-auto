@@ -1,0 +1,86 @@
+{
+ "note": "AI-world sources for the daily AI update reels. Free and keyless. A feed that fails is skipped. Edit freely.",
+ "hn": [
+  "https://hn.algolia.com/api/v1/search_by_date?tags=story&query=AI&numericFilters=points%3E60&hitsPerPage=40",
+  "https://hn.algolia.com/api/v1/search_by_date?tags=story&query=LLM&numericFilters=points%3E60&hitsPerPage=30"
+ ],
+ "hf_papers": [
+  "https://huggingface.co/api/daily_papers"
+ ],
+ "feeds": [
+  [
+   "TechCrunch",
+   "https://techcrunch.com/category/artificial-intelligence/feed/"
+  ],
+  [
+   "The Verge",
+   "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+  ],
+  [
+   "MIT Technology Review",
+   "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+  ],
+  [
+   "Ars Technica",
+   "https://arstechnica.com/ai/feed/"
+  ],
+  [
+   "VentureBeat",
+   "https://venturebeat.com/category/ai/feed/"
+  ],
+  [
+   "Wired",
+   "https://www.wired.com/feed/tag/ai/latest/rss"
+  ],
+  [
+   "The Decoder",
+   "https://the-decoder.com/feed/"
+  ],
+  [
+   "MarkTechPost",
+   "https://www.marktechpost.com/feed/"
+  ],
+  [
+   "OpenAI",
+   "https://openai.com/news/rss.xml"
+  ],
+  [
+   "Google DeepMind",
+   "https://deepmind.google/blog/rss.xml"
+  ],
+  [
+   "Google AI",
+   "https://blog.google/technology/ai/rss/"
+  ],
+  [
+   "Hugging Face",
+   "https://huggingface.co/blog/feed.xml"
+  ],
+  [
+   "NVIDIA",
+   "https://blogs.nvidia.com/feed/"
+  ],
+  [
+   "Microsoft AI",
+   "https://blogs.microsoft.com/ai/feed/"
+  ],
+  [
+   "Import AI",
+   "https://importai.substack.com/feed"
+  ]
+ ],
+ "skip_hosts": [
+  "twitter.com",
+  "x.com",
+  "youtube.com",
+  "youtu.be",
+  "reddit.com",
+  "facebook.com",
+  "instagram.com",
+  "linkedin.com",
+  "tiktok.com",
+  "github.com",
+  "news.ycombinator.com"
+ ],
+ "max_age_days": 4
+}

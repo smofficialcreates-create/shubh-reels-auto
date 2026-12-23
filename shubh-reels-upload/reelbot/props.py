@@ -526,6 +526,33 @@ def repo_card(name: str, what: str, tags: list, t: float, th: Theme = NAVY_T) ->
     return _finish(img)
 
 
+def headline_card(source: str, what: str, tag: str, date: str, t: float, th: Theme = NAVY_T) -> np.ndarray:
+    """A news card: the source and date on top, the headline typed out, a category chip at the bottom."""
+    w, h = 840, 500
+    img = card_base(w, h, "// ai update", (date or "today"), th)
+    d = ImageDraw.Draw(img)
+    pad = 46
+    x = (pad + 40) * S
+    u = ease_out(t / 0.4)
+    sf = fonts.get("mono", 28 * S)
+    d.text((x, (pad + 92 + 12 * (1 - u)) * S), (source or "").upper()[:34], font=sf, fill=(th.c_text if not th.marker else th.c_fill) + (int(255 * u),))
+    lw = ease_out((t - 0.2) / 0.4)
+    d.line([(x, (pad + 140) * S), (x + (w - 80) * lw * S, (pad + 140) * S)], fill=th.line + (255,), width=3 * S)
+    words = what.split()
+    shown = " ".join(words[: max(0, int((t - 0.35) * 7))])
+    hf = fonts.get("serif", 58 * S)
+    for i, ln in enumerate(_wrap(shown, hf, (w - 90) * S)[:4]):
+        d.text((x, (pad + 160 + i * 70) * S), ln, font=hf, fill=th.ink + (255,))
+    a = ease_out((t - 1.0) / 0.35)
+    if a > 0 and tag:
+        cf = fonts.get("mono", 24 * S)
+        cw = int(cf.getlength(tag)) + 44 * S
+        yy = (pad + h - 80) * S
+        d.rounded_rectangle([x, yy, x + cw, yy + 46 * S], radius=23 * S, outline=th.line + (int(255 * a),), width=3 * S)
+        d.text((x + cw / 2, yy + 23 * S), tag, font=cf, fill=th.ink + (int(255 * a),), anchor="mm")
+    return _finish(img)
+
+
 def definition_card(term: str, meaning: str, t: float, th: Theme = NAVY_T) -> np.ndarray:
     """A term in big italic serif, a rule, and a one-line meaning that types in word by word."""
     w, h = 840, 440

@@ -112,6 +112,20 @@ def parse_hn(data: dict) -> list[dict]:
     return out
 
 
+def parse_hf_papers(data) -> list[dict]:
+    """Hugging Face daily papers: community-voted research papers with their abstracts."""
+    out = []
+    for it in data if isinstance(data, list) else []:
+        p = it.get("paper") or {}
+        title, abstract, pid = (p.get("title") or it.get("title") or "").strip(), (p.get("summary") or "").strip(), p.get("id")
+        pub = _parse_date(p.get("publishedAt") or it.get("publishedAt"))
+        if not (title and abstract and pid and pub):
+            continue
+        out.append({"title": title, "url": f"https://huggingface.co/papers/{pid}", "points": int(p.get("upvotes") or 0),
+                    "published": pub, "snippet": re.sub(r"\s+", " ", abstract), "publisher": "Hugging Face Papers", "paper": True})
+    return out
+
+
 def gather(now: dt.datetime | None = None, sources: dict | None = None) -> list[Candidate]:
     """Fresh, de-duplicated candidates from every reachable source."""
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -130,7 +144,16 @@ def gather(now: dt.datetime | None = None, sources: dict | None = None) -> list[
         except ValueError:
             return []
 
+    def one_hf(url):
+        r = _get(url)
+        try:
+            return parse_hf_papers(r.json()) if r is not None else []
+        except ValueError:
+            return []
+
     with ThreadPoolExecutor(6) as ex:
+        for res in ex.map(one_hf, src.get("hf_papers", [])):
+            raw += res
         for res in ex.map(one_feed, src.get("feeds", [])):
             raw += res
         for res in ex.map(one_hn, src.get("hn", [])):
