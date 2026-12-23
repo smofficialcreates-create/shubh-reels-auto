@@ -115,7 +115,7 @@ class Attempt(unittest.TestCase):
         s[1] = "Workers lost 40 minutes, and the app is free."
         script, issues = run_attempt(dict(DEEP, sentences=s), GOOD)
         self.assertIsNone(script)
-        self.assertTrue(any("digits" in i for i in issues) and any("pricing" in i for i in issues))
+        self.assertTrue(any("pricing" in i for i in issues))
 
 
 class Scenes(unittest.TestCase):
@@ -801,7 +801,7 @@ class Series(unittest.TestCase):
         late = dict(REPO_RAW, scenes=[REPO_RAW["scenes"][1], REPO_RAW["scenes"][0], REPO_RAW["scenes"][2]])
         _s, issues = run_attempt(late, SHORT_REVIEW, repo_plan_())
         self.assertTrue(any("repo card" in i for i in issues))
-        nope = dict(REPO_RAW, sentences=[REPO_RAW["sentences"][0].replace("Notely", "Notely for 5 users")] + REPO_RAW["sentences"][1:])
+        nope = dict(REPO_RAW, sentences=[REPO_RAW["sentences"][0].replace("Notely", "Notely for 500 users")] + REPO_RAW["sentences"][1:])
         _s, issues = run_attempt(nope, SHORT_REVIEW, repo_plan_())
         self.assertTrue(issues)
         bad_quote = dict(REPO_RAW, evidence=[{"sentence": 2, "quote": "this quote is not in the readme at all really"}])

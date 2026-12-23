@@ -645,6 +645,32 @@ def rubric_total(r: dict) -> tuple[int, dict]:
     return sum(got.values()), got
 
 
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def _int_words(n: int) -> str:
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ("" if n % 10 == 0 else " " + _ONES[n % 10])
+    if n < 1000:
+        return _ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + _int_words(n % 100))
+    if n < 1_000_000:
+        return _int_words(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + _int_words(n % 1000))
+    return str(n)
+
+
+def spell_digits(text: str) -> str:
+    """Spoken text never carries digits: 'GPT-6.2' becomes 'GPT six point two', '50%' 'fifty percent'."""
+    def dec(m):
+        whole, frac = m.group(1).replace(",", ""), m.group(2)
+        out = _int_words(int(whole))
+        return out + (" point " + " ".join(_ONES[int(d)] for d in frac) if frac else "") + (" percent" if m.group(3) else "")
+    t = re.sub(r"(?<=[A-Za-z])-(?=\d)", " ", text)
+    return re.sub(r"(\d[\d,]*)(?:\.(\d+))?(%)?", dec, t)
+
+
 def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], today: dt.date) -> tuple[dict | None, list[str]]:
     system, user = writer_prompt(plan, history, problems, today)
     _DROPS.clear()
@@ -655,6 +681,10 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
         print(f"generation error: {type(e).__name__}: {str(e)[:160]}", file=sys.stderr)
         return None, [f"generation error: {type(e).__name__}"]
     stamp(script, plan)
+    for k in ("hook", "cta", "takeaway"):
+        if isinstance(script.get(k), str):
+            script[k] = spell_digits(script[k])
+    script["sentences"] = [spell_digits(x) for x in script["sentences"]]
     if plan.get("lang") == "hi" and hinglish_issues(script):
         hinglishify(cfg, script)
         left = hinglish_issues(script)
@@ -672,7 +702,7 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
     script["format"] = "short" if short else "long"
     words = sum(len(x.split()) for x in [script["hook"]] + script["sentences"] + [script["cta"]])
     if short:
-        top = SHORT_WORDS[1] + (6 if plan.get("lang") == "hi" else 0)      # Hinglish runs a little longer
+        top = SHORT_WORDS[1] + (6 if plan.get("lang") == "hi" else 6 if plan.get("series_id") == "news" else 0)      # Hinglish runs a little longer
         if not (SHORT_WORDS[0] <= words <= top):
             issues.append(f"{words} words; a short reel needs {SHORT_WORDS[0]} to {top}")
         if plan.get("cta_style") == "keyword" and (script.get("keyword") or "").upper() in engage.KEYWORDS:
