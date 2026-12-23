@@ -996,5 +996,28 @@
     "source_key": null,
     "posted_at": "2026-12-23T06:27+05:30",
     "media_id": "18140717173707857"
+  },
+  {
+    "date": "2026-12-24",
+    "topic": "OpenAI Voyager animation preview",
+    "category": "tool_launch",
+    "hook": "Nobody mentions how artists can edit AI animation.",
+    "format": "short",
+    "hook_mechanism": "nobody mentions",
+    "lang": "en",
+    "cta_type": "question",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 117,
+    "source_url": "https://openai.com/index/animating-worlds",
+    "mode": "source",
+    "quality": 76,
+    "series": "NEW TOOL",
+    "episode": 1,
+    "series_id": "news",
+    "source_key": "https://openai.com/index/animating-worlds",
+    "posted_at": "2026-12-24T00:09+05:30",
+    "media_id": "18004439316103123"
   }
 ]

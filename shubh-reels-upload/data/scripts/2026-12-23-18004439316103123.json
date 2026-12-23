@@ -1,0 +1,121 @@
+{
+ "topic": "OpenAI Voyager animation preview",
+ "category": "tool_launch",
+ "series": "NEW TOOL",
+ "episode": 1,
+ "format": "short",
+ "hook": "Nobody mentions how artists can edit AI animation.",
+ "hook_focus": "",
+ "hook_mechanism": "nobody mentions",
+ "sentences": [
+  "OpenAI announced Voyager lets artists generate fully editable AI animations.",
+  "The preview shows GPT\u2011Ada writing code for threeD tools to build characters, environments and camera moves.",
+  "What's new is artists can tweak lighting, timing or a smile after the AI creates the scene.",
+  "In plain terms, you ask the model to change one detail and it updates the whole scene.",
+  "That means freelancers or small studios can prototype animated worlds without a full pipeline team.",
+  "The catch is the technology is still in preview and only available to select partners."
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 1,
+   "label": "headline",
+   "visual": {
+    "type": "headline",
+    "what": "OpenAI Voyager enables editable AI animation",
+    "source": "OpenAI",
+    "tag": "NEW TOOL",
+    "date": "Dec 23"
+   }
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "label": "what's new",
+   "visual": {
+    "type": "definition",
+    "term": "editable animation",
+    "meaning": "AI creates scenes you can later edit freely"
+   }
+  },
+  {
+   "from": 4,
+   "to": 4,
+   "label": "flow",
+   "visual": {
+    "type": "flow",
+    "nodes": [
+     "ask model",
+     "change detail",
+     "scene updates"
+    ],
+    "sync": [
+     4
+    ]
+   }
+  },
+  {
+   "from": 5,
+   "to": 5,
+   "label": "benefit",
+   "visual": {
+    "type": "checklist",
+    "labels": [
+     "freelancers benefit",
+     "no full team",
+     "rapid prototyping"
+    ],
+    "sync": [
+     5
+    ]
+   }
+  },
+  {
+   "from": 6,
+   "to": 6,
+   "label": "catch",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Limited access",
+     "rows": [
+      "preview only",
+      "select partners"
+     ]
+    },
+    "right": {
+     "title": "Future promise",
+     "rows": [
+      "broader rollout",
+      "more tools"
+     ]
+    }
+   }
+  }
+ ],
+ "cta": "What part of an animation would you like to tweak first?",
+ "takeaway": "You can now experiment with AI\u2011driven animation edits yourself.",
+ "caption": "Nobody mentions how artists can edit AI animation.\nYou can now experiment with AI\u2011driven animation edits yourself.\nAI animation, editable, OpenAI Voyager\nAI-generated video.",
+ "first_comment": "Share the animation detail you'd love to change with AI.",
+ "cover_text": "AI animation preview",
+ "emphasis": [
+  null,
+  "Voyager",
+  null,
+  null,
+  null,
+  "freelancers",
+  "preview",
+  null
+ ],
+ "cta_style": "question",
+ "keyword": "",
+ "reward_text": "",
+ "teaser": "",
+ "lang": "en",
+ "speech": null,
+ "series_id": "news",
+ "repo": null,
+ "media_id": "18004439316103123",
+ "date": "2026-12-23"
+}
