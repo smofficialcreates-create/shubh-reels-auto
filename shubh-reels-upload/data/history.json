@@ -973,5 +973,28 @@
     "source_key": null,
     "posted_at": "2026-12-22T06:27+05:30",
     "media_id": "18024633959736809"
+  },
+  {
+    "date": "2026-12-23",
+    "topic": "Disable Photoshop AI",
+    "category": "underrated_tools",
+    "hook": "Nobody mentions this Photoshop toggle.",
+    "format": "short",
+    "hook_mechanism": "nobody mentions",
+    "lang": "en",
+    "cta_type": "keyword",
+    "cta_style": "keyword",
+    "keyword": "PROMPT",
+    "promise": null,
+    "words": 83,
+    "source_url": "https://lifehacker.com/tech/you-can-now-mostly-disable-ai-tools-in-photoshop?utm_medium=RSS",
+    "mode": "source",
+    "quality": 83,
+    "series": "AI DECODED",
+    "episode": 2,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-23T06:27+05:30",
+    "media_id": "18140717173707857"
   }
 ]

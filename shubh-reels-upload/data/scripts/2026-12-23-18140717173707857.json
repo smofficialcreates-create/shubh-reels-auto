@@ -1,0 +1,80 @@
+{
+ "topic": "Disable Photoshop AI",
+ "category": "underrated_tools",
+ "series": "AI DECODED",
+ "episode": 2,
+ "format": "short",
+ "hook": "Nobody mentions this Photoshop toggle.",
+ "hook_focus": "toggle",
+ "hook_mechanism": "nobody mentions",
+ "sentences": [
+  "Prompt: turn off generative AI in Photoshop preferences.",
+  "Result: generative tools turn gray and stop creating new pixels.",
+  "The toggle lives in Edit > Preferences on Windows or Photoshop > Settings on macOS.",
+  "Disabling it stops any tool that generates pixels, like Generative Fill or Expand.",
+  "Analysis tools such as Select Subject stay active, so you still get AI assistance."
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 2,
+   "label": "chat demo",
+   "visual": {
+    "type": "chat",
+    "prompt": "turn off generative AI in Photoshop preferences",
+    "result": "Open Photoshop, go to Edit \u2192 Preferences \u2192 Technology Previews, and disable the Generative AI options, then restart the application."
+   }
+  },
+  {
+   "from": 3,
+   "to": 3,
+   "label": "where to find",
+   "visual": {
+    "type": "definition",
+    "term": "toggle location",
+    "meaning": "Edit > Preferences or Photoshop > Settings"
+   }
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "label": "what stays active",
+   "visual": {
+    "type": "checklist",
+    "labels": [
+     "Generative Fill disabled",
+     "AI Denoise disabled",
+     "Select Subject still on"
+    ],
+    "sync": [
+     4,
+     5
+    ]
+   }
+  }
+ ],
+ "cta": "Comment PROMPT to get the exact toggle instructions.",
+ "takeaway": "You can keep every edit manual by turning off the Generative AI checkbox.",
+ "caption": "Nobody mentions this Photoshop toggle. You can keep every edit manual by turning off the Generative AI checkbox. Photoshop toggle manual edit ai. AI-generated video.",
+ "first_comment": "Comment PROMPT below and I will send it to you.",
+ "cover_text": "Turn off Photoshop AI now",
+ "emphasis": [
+  "toggle",
+  "Prompt",
+  "Result",
+  "toggle",
+  "Disabling",
+  "Analysis",
+  null
+ ],
+ "cta_style": "keyword",
+ "keyword": "PROMPT",
+ "reward_text": "Here is what I promised from the reel: Open Photoshop, go to Edit > Preferences (Windows) or Photoshop > Settings (macOS), find the Generative AI section, and uncheck the box. All generative tools will gray out instantly, leaving only analysis\u2011only features active.",
+ "teaser": "",
+ "lang": "en",
+ "speech": null,
+ "series_id": null,
+ "repo": null,
+ "media_id": "18140717173707857",
+ "date": "2026-12-23"
+}
