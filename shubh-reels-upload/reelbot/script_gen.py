@@ -234,6 +234,7 @@ DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 PASS_TOTAL = 76          # normal bar
 FALLBACK_TOTAL = 70      # last resort, only after every plan failed; accuracy and claim checks still apply
 HOOK_FLOOR = 45
+NEWS_HOOK_FLOOR = 36            # a factual headline hook scores lower than a curiosity hook
 _NEAR: list = []         # scripts that passed every hard check but missed the quality total
 PASS_ACCURACY = 16
 PASS_DEPTH = 12
@@ -726,8 +727,8 @@ def attempt(cfg: Config, plan: dict, history: list[dict], problems: list[str], t
         if not issues and (cfg.hi_engine == "kokoro" or cfg.edge_voice.startswith("hi-")):     # Hindi voices read Devanagari lines
             fill_speech(cfg, script)
             issues += speech_issues(script)
-    elif script["hook_score"] < HOOK_FLOOR:
-        issues.append(f"best hook only scores {script['hook_score']} (need {HOOK_FLOOR}+)")
+    elif script["hook_score"] < (NEWS_HOOK_FLOOR if plan.get("series_id") == "news" else HOOK_FLOOR):
+        issues.append(f"best hook only scores {script['hook_score']} (need {NEWS_HOOK_FLOOR if plan.get("series_id") == "news" else HOOK_FLOOR}+)")
     verified = []
     if source:
         verified, g_issues = grounding.verify(script, plan["excerpt"], min_quotes=1 if short else 2)

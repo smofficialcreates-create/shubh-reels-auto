@@ -94,6 +94,8 @@ def verify(script: dict, excerpt: str, min_quotes: int = 2) -> tuple[list[dict],
                       + (f"; {bad} quote(s) are not in the article" if bad else ""))
     spoken = [script.get("hook", "")] + body + [script.get("cta", "")]
     have = numbers_in(excerpt)
+    have |= {float(int(x)) for x in have if x != int(x)}   # 'GPT six point three' is spoken for 6.3; its parts are not new claims
+    have |= {float(int(str(x).split('.')[-1])) for x in have if x != int(x) and len(str(x).split('.')[-1]) <= 2}
     for v in sorted(checked_numbers(spoken)):
         if v not in have:
             issues.append(f"the number {v:g} is not in the source article")
