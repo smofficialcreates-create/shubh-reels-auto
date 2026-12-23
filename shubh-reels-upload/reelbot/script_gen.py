@@ -61,7 +61,7 @@ HARD_RULES = """HARD RULES
 SOURCE_RULES = """GROUNDING (this reel is based on a real article, given below as SOURCE)
 - Use ONLY facts stated in the SOURCE. Do not add anything from memory: no extra numbers, features, names, dates or results. The analogy is a teaching picture, not a fact, and may be your own.
 - Separate fact from opinion. Do not present predictions or claims of a company as established truth: attribute them ("the company says").
-- "evidence": for at least two body sentences that state something from the article, give the sentence number (1-based) and a quote of 6 to 25 words copied EXACTLY, character for character, from the SOURCE. Quotes are machine-checked; a wrong quote fails the whole script.
+- "evidence": for at least two body sentences that state something from the article, give the sentence number (1-based) and a quote of 6 to 15 words copy-pasted EXACTLY, character for character, from the SOURCE text above (same punctuation, no paraphrase, no ellipsis). Quotes are machine-checked; a wrong quote fails the whole script. Pick a plain sentence fragment from the middle of one SOURCE sentence.
 - A number may appear in the script only if it appears in the SOURCE.
 - Turn the idea into stages the viewer can use with any general AI assistant or on their own."""
 
@@ -258,15 +258,15 @@ PAPER_RULES = """PAPER IN PLAIN WORDS (the SOURCE is the title and abstract of a
 - "evidence": for at least one body sentence, give the sentence number and a quote of 6 to 25 words copied EXACTLY from the SOURCE. Quotes are machine-checked."""
 NEWS_RULES = """AI UPDATE (the SOURCE is a real news article, blog post or research abstract about AI, with its publisher and date)
 - You are SHUBH reporting what happened in the AI world today: calm, precise, no hype words (never "insane", "game changer", "revolutionary", "mind blowing").
-- Use ONLY facts stated in the SOURCE: what was released or found, by whom, what it can do, what is new. Name the company and product exactly as the SOURCE does. No numbers, benchmarks, dates, prices or version numbers unless the SOURCE states them; never write digits (numbers as words).
+- Use ONLY facts stated in the SOURCE: what was released or found, by whom, what it can do, what is new. Name the company and product exactly as the SOURCE does. No numbers, benchmarks, dates, prices or version numbers unless the SOURCE states them; never write digits anywhere in spoken text: spell names and numbers out ("GPT five", "version two point five", "half").
 - Attribute claims: "OpenAI says", "the researchers report", "according to the announcement". A claim of a company or a paper is not established fact. Never predict the future as fact. Never say "free", never mention prices, funding or valuations.
 - Cover, in order: what happened, what is actually new or different, what it can do in plain words, what it could mean for students and working people, and the catch (what is unproven, limited, or not yet available).
-- "evidence": for at least one body sentence, give the sentence number (1-based) and a quote of 6 to 25 words copied EXACTLY, character for character, from the SOURCE. Quotes are machine-checked; a wrong quote fails the whole script.
+- "evidence": for at least one body sentence, give the sentence number (1-based) and a quote of 6 to 15 words copy-pasted EXACTLY, character for character, from the SOURCE text above (same punctuation, no paraphrase, no ellipsis). Quotes are machine-checked; a wrong quote fails the whole script. Pick a plain sentence fragment from the middle of one SOURCE sentence.
 - Never invent a link, name or detail to fill space. If the SOURCE is thin, say less."""
 PAPER_NOTE = """This SOURCE is a research paper abstract (a preprint, not peer reviewed). Say "researchers report" and call it a preprint in the catch. Explain the idea in plain words: the problem, what they tried, what they report."""
 NEWS_HOOKS = """NEWS HOOKS (use one for the hook options, still obeying THE HOOK): "AI update: {company} just {did the thing}." / "{Company} just released something that changes {what it changes}." / "AI news in thirty seconds: {the story}." / "Researchers just showed {the finding}." / "This AI result is stranger than it sounds." Only claim what the SOURCE supports."""
 SERIES_SHAPE = {
-    "news": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK: the news in one line. 2 what happened, while the headline card shows (who, what). 3 what is actually new. 4 what it can do, in plain words. 5 what it could mean for the viewer, attributed. 6 the catch. 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
+    "news": "SHAPE (about 30 seconds, 65 to 95 spoken words, hard limit 105). 1 HOOK: the news in one line. 2 what happened, while the headline card shows (who, what). 3 what is actually new. 4 what it can do, in plain words. 5 what it could mean for the viewer, attributed. 6 the catch. 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
     "repo": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK. 2 body sentences 1-2: what the project is and who it helps, while the repo card shows. 3 the speed-up: how it makes one task faster. 4 one concrete example task. 5 the catch. 6 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
     "paper": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK. 2 the problem people have. 3 what researchers tried. 4 what they report. 5 why it could matter to you. 6 the catch (preprint, limits). 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
     "career": "SHAPE (about 35 seconds, 70 to 100 spoken words). 1 HOOK. 2 the common mistake. 3 the better move in one sentence. 4 one concrete example line the viewer could say or write. 5 why it works. 6 the catch. 7 CLOSING LINE per the CLOSING STYLE (never 'save this', never 'follow').",
@@ -915,7 +915,7 @@ def generate(cfg: Config, history: list[dict], today: dt.date | None = None, lan
     news_mode = cfg.content_mode == "ai_news" and fmt == "short" and lang != "hi"
     if news_mode:
         eng["teaser"] = None                     # news has no "tomorrow's topic"
-        if eng.get("cta_style") == "blank":
+        if eng.get("cta_style") in ("blank", "rate"):
             eng["cta_style"] = "question"
         log["engagement"]["cta_style"] = eng["cta_style"]
     sp = seriesbank.plans_for(cfg, history, today, cfg.series_mode) if (fmt == "short" and lang == "en" and not news_mode) else []
