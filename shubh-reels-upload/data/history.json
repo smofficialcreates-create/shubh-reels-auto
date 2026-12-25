@@ -1019,5 +1019,28 @@
     "source_key": "https://openai.com/index/animating-worlds",
     "posted_at": "2026-12-24T00:09+05:30",
     "media_id": "18004439316103123"
+  },
+  {
+    "date": "2026-12-25",
+    "topic": "GPT\u20116.2 Cyber release",
+    "category": "model_release",
+    "hook": "Your AI assistant can't actually see source code.",
+    "format": "short",
+    "hook_mechanism": "hidden truth",
+    "lang": "en",
+    "cta_type": "question",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 113,
+    "source_url": "https://www.marktechpost.com/2026/12/23/openai-gpt-6-2-cyber-release/",
+    "mode": "source",
+    "quality": 77,
+    "series": "MODEL DROP",
+    "episode": 1,
+    "series_id": "news",
+    "source_key": "https://www.marktechpost.com/2026/12/23/openai-gpt-6-2-cyber-release/",
+    "posted_at": "2026-12-25T06:28+05:30",
+    "media_id": "18058383671819536"
   }
 ]

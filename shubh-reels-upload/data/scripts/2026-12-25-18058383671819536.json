@@ -1,0 +1,107 @@
+{
+ "topic": "GPT\u20116.2 Cyber release",
+ "category": "model_release",
+ "series": "MODEL DROP",
+ "episode": 1,
+ "format": "short",
+ "hook": "Your AI assistant can't actually see source code.",
+ "hook_focus": "",
+ "hook_mechanism": "hidden truth",
+ "sentences": [
+  "OpenAI has released GPT six point two Cyber, a security model that finds exploits, writes patches and red teams its fixes.",
+  "The model can patch compiled software without source code.",
+  "That means it can fix binaries directly, something previous models could not do.",
+  "For developers it opens a loop: find a flaw, prove it, patch it, then attack the patch.",
+  "The catch is access is limited to select Daybreak Red customers and requires special approval.",
+  "You could start testing it on your own binaries once you gain that access."
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 1,
+   "label": "headline",
+   "visual": {
+    "type": "headline",
+    "what": "OpenAI releases GPT six point two Cyber security model",
+    "source": "MarkTechPost",
+    "tag": "MODEL RELEASE",
+    "date": "Dec 24"
+   }
+  },
+  {
+   "from": 2,
+   "to": 2,
+   "label": "definition",
+   "visual": {
+    "type": "definition",
+    "term": "binary patching",
+    "meaning": "The model can patch compiled software without source code."
+   }
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "flow",
+   "visual": {
+    "type": "flow",
+    "nodes": [
+     "find flaw",
+     "prove exploit",
+     "patch code",
+     "attack patch"
+    ],
+    "sync": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "from": 5,
+   "to": 5,
+   "label": "compare",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "usual AI",
+     "rows": [
+      "no binary access",
+      "no patch loop"
+     ]
+    },
+    "right": {
+     "title": "GPT\u20116.2 Cyber",
+     "rows": [
+      "binary access",
+      "full exploit\u2011patch loop"
+     ]
+    }
+   }
+  }
+ ],
+ "cta": "What binary would you try fixing first?",
+ "takeaway": "You can explore AI\u2011driven binary patching once you get model access.",
+ "caption": "Nobody mentions this about AI security models.\nYou can explore AI\u2011driven binary patching once you get model access.\nGPT\u20116.2 Cyber, binary patching, AI security\nAI-generated video.",
+ "first_comment": "Share the type of software you'd like an AI to patch.",
+ "cover_text": "GPT\u20116.2 Cyber security breakthrough",
+ "emphasis": [
+  null,
+  "security",
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "cta_style": "question",
+ "keyword": "",
+ "reward_text": "",
+ "teaser": "",
+ "lang": "en",
+ "speech": null,
+ "series_id": "news",
+ "repo": null,
+ "media_id": "18058383671819536",
+ "date": "2026-12-25"
+}
