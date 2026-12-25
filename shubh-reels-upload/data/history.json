@@ -1042,5 +1042,28 @@
     "source_key": "https://www.marktechpost.com/2026/12/23/openai-gpt-6-2-cyber-release/",
     "posted_at": "2026-12-25T06:28+05:30",
     "media_id": "18058383671819536"
+  },
+  {
+    "date": "2026-12-26",
+    "topic": "Nano-code2video turns code into Blender scenes",
+    "category": "new_capability",
+    "hook": "Most threeD pipelines waste code before rendering.",
+    "format": "short",
+    "hook_mechanism": "opinion",
+    "lang": "en",
+    "cta_type": "question",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 93,
+    "source_url": "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/",
+    "mode": "source",
+    "quality": 85,
+    "series": "AI CAPABILITY",
+    "episode": 1,
+    "series_id": "news",
+    "source_key": "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/",
+    "posted_at": "2026-12-26T00:41+05:30",
+    "media_id": "18003290282848460"
   }
 ]

@@ -1,0 +1,101 @@
+{
+ "topic": "Nano-code2video turns code into Blender scenes",
+ "category": "new_capability",
+ "series": "AI CAPABILITY",
+ "episode": 1,
+ "format": "short",
+ "hook": "Most threeD pipelines waste code before rendering.",
+ "hook_focus": "",
+ "hook_mechanism": "opinion",
+ "sentences": [
+  "Nvidia's \"nano-codetwovideo\" generates editable threeD scenes directly from code.",
+  "The agent built a rally car in Blender, complete with chassis and physics.",
+  "It runs on the open GPT six point three Astra model.",
+  "A new always\u2011on nano\u2011skill cuts token use and code length dramatically.",
+  "For creators, you can type a few lines and get a ready\u2011to\u2011edit scene.",
+  "The catch: it still needs many agents and hours, so it isn't instant."
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 1,
+   "label": "headline",
+   "visual": {
+    "type": "headline",
+    "what": "Nvidia opens nano-code2video for instant 3D from code",
+    "source": "The Decoder",
+    "tag": "NEW CAPABILITY",
+    "date": "Dec 25"
+   }
+  },
+  {
+   "from": 2,
+   "to": 2,
+   "label": "definition",
+   "visual": {
+    "type": "definition",
+    "term": "nano-code2video",
+    "meaning": "turns code snippets into editable Blender scenes"
+   }
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "label": "flow",
+   "visual": {
+    "type": "flow",
+    "nodes": [
+     "GPT six point three Astra",
+     "nano\u2011skill",
+     "cut token use"
+    ],
+    "sync": [
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "label": "checklist",
+   "visual": {
+    "type": "checklist",
+    "labels": [
+     "type code",
+     "get scene",
+     "wait for agents"
+    ],
+    "sync": [
+     5,
+     6
+    ]
+   }
+  }
+ ],
+ "cta": "What threeD scene would you code first?",
+ "takeaway": "You can now generate editable threeD scenes from simple code snippets.",
+ "caption": "Nobody mentions how nano-code2video reshapes 3D workflow.\nYou can now generate editable 3D scenes from simple code snippets.\nNano code2video blender ai 3d\nAI-generated video.",
+ "first_comment": "Share the first object you'd like to generate in Blender.",
+ "cover_text": "Code to Blender in seconds",
+ "emphasis": [
+  null,
+  null,
+  "car",
+  "GPT",
+  "skill",
+  "scene",
+  "catch",
+  "you"
+ ],
+ "cta_style": "question",
+ "keyword": "",
+ "reward_text": "",
+ "teaser": "",
+ "lang": "en",
+ "speech": null,
+ "series_id": "news",
+ "repo": null,
+ "media_id": "18003290282848460",
+ "date": "2026-12-25"
+}
