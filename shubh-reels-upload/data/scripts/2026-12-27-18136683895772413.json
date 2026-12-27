@@ -1,0 +1,87 @@
+{
+ "topic": "AI solves stronger Birch conjecture",
+ "category": "headline",
+ "series": "AI HEADLINES",
+ "episode": 1,
+ "format": "short",
+ "hook": "Most people think AI can't create new math theory.",
+ "hook_focus": "",
+ "hook_mechanism": "opinion",
+ "sentences": [
+  "OpenAI says its AI proved the stronger Birch and Swinnerton\u2011Dyer conjecture.",
+  "The proof builds on a weaker version announced just days earlier.",
+  "The model created two new mathematical theories while drafting the proof.",
+  "In plain terms it wrote detailed papers that lay out each logical step.",
+  "For students and researchers this shows AI can explore deep math ideas quickly, but the proofs still need independent review."
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 1,
+   "label": "headline",
+   "visual": {
+    "type": "headline",
+    "what": "OpenAI AI proves stronger Birch conjecture",
+    "source": "The Decoder",
+    "tag": "HEADLINE",
+    "date": "Dec 27"
+   }
+  },
+  {
+   "from": 2,
+   "to": 2,
+   "label": "definition",
+   "visual": {
+    "type": "definition",
+    "term": "weaker version",
+    "meaning": "earlier proof attempt released days before"
+   }
+  },
+  {
+   "from": 4,
+   "to": 4,
+   "label": "compare",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "old approach",
+     "rows": [
+      "human only",
+      "slow iterations"
+     ]
+    },
+    "right": {
+     "title": "new AI way",
+     "rows": [
+      "model writes theory",
+      "rapid drafts"
+     ]
+    }
+   }
+  }
+ ],
+ "cta": "Comment PROMPT and I will send you the exact prompt.",
+ "takeaway": "You can now consider AI as a partner for tackling hard research problems, while remembering validation is essential.",
+ "caption": "Nobody mentions this about AI proofs.\nYou can now consider AI as a partner for tackling hard research problems, while remembering validation is essential.\nAI, math, proof, research\nAI-generated video.",
+ "first_comment": "Comment PROMPT below and I will send it to you.",
+ "cover_text": "AI cracks stronger Birch proof",
+ "emphasis": [
+  null,
+  null,
+  "proof",
+  "theories",
+  "papers",
+  "review",
+  "PROMPT"
+ ],
+ "cta_style": "keyword",
+ "keyword": "PROMPT",
+ "reward_text": "Here is what I promised from the reel: The exact prompt that guided the model to draft the new mathematical theory is: \"Generate a detailed proof outline for the stronger Birch and Swinnerton\u2011Dyer conjecture, incorporating any novel lemmas you discover, and format it as a research paper with sections for definitions, lemmas, and proof steps.\" Feel free to adapt it to your own problem.",
+ "teaser": "",
+ "lang": "en",
+ "speech": null,
+ "series_id": "news",
+ "repo": null,
+ "media_id": "18136683895772413",
+ "date": "2026-12-27"
+}

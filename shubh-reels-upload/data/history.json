@@ -1065,5 +1065,28 @@
     "source_key": "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/",
     "posted_at": "2026-12-26T00:41+05:30",
     "media_id": "18003290282848460"
+  },
+  {
+    "date": "2026-12-27",
+    "topic": "AI solves stronger Birch conjecture",
+    "category": "headline",
+    "hook": "Most people think AI can't create new math theory.",
+    "format": "short",
+    "hook_mechanism": "opinion",
+    "lang": "en",
+    "cta_type": "keyword",
+    "cta_style": "keyword",
+    "keyword": "PROMPT",
+    "promise": null,
+    "words": 93,
+    "source_url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/",
+    "mode": "source",
+    "quality": 80,
+    "series": "AI HEADLINES",
+    "episode": 1,
+    "series_id": "news",
+    "source_key": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/",
+    "posted_at": "2026-12-27T22:42+05:30",
+    "media_id": "18136683895772413"
   }
 ]
