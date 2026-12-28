@@ -1,21 +1,19 @@
 {
- "updated": "2026-12-21",
- "sample_size": 26,
+ "updated": "2026-12-28",
+ "sample_size": 22,
  "level": "reliable",
  "prefer_categories": [
-  "productivity_methods",
   "career_skills",
-  "psychology_learning"
+  "productivity_methods",
+  "step_by_step_workflows"
  ],
  "avoid_categories": [],
  "prefer_hooks": [
-  "nobody mentions",
-  "just figured out"
+  "opinion"
  ],
  "avoid_hooks": [],
  "prefer_cta": [
-  "keyword",
-  "rate"
+  "question"
  ],
  "avoid_cta": [],
  "format_winner": null,
@@ -24,28 +22,28 @@
  "groups": {
   "category": {
    "career_skills": {
-    "n": 7,
-    "reach": 63.7,
-    "score": 108.9,
-    "watch_s": 5.0
-   },
-   "psychology_learning": {
-    "n": 3,
-    "reach": 48.3,
-    "score": 136.1,
-    "watch_s": 3.6
-   },
-   "productivity_methods": {
-    "n": 8,
-    "reach": 62.2,
-    "score": 178.8,
-    "watch_s": 4.0
+    "n": 4,
+    "reach": 62.5,
+    "score": 138.0,
+    "watch_s": 5.3
    },
    "practical_ai_tutorials": {
     "n": 4,
-    "reach": 36.8,
-    "score": 166.9,
-    "watch_s": 3.6
+    "reach": 13.8,
+    "score": 294.7,
+    "watch_s": 3.2
+   },
+   "productivity_methods": {
+    "n": 4,
+    "reach": 37.5,
+    "score": 284.9,
+    "watch_s": 3.4
+   },
+   "psychology_learning": {
+    "n": 1,
+    "reach": 12,
+    "score": 250.0,
+    "watch_s": 1.9
    },
    "myths_vs_reality": {
     "n": 2,
@@ -55,147 +53,195 @@
    },
    "step_by_step_workflows": {
     "n": 2,
-    "reach": 29.5,
-    "score": 101.3,
-    "watch_s": 3.0
+    "reach": 36,
+    "score": 111.9,
+    "watch_s": 3.6
+   },
+   "underrated_tools": {
+    "n": 1,
+    "reach": 20,
+    "score": 200.0,
+    "watch_s": 4.4
+   },
+   "tool_launch": {
+    "n": 1,
+    "reach": 18,
+    "score": 333.3,
+    "watch_s": 8.3
+   },
+   "model_release": {
+    "n": 1,
+    "reach": 12,
+    "score": 333.3,
+    "watch_s": 3.7
+   },
+   "new_capability": {
+    "n": 1,
+    "reach": 61,
+    "score": 65.6,
+    "watch_s": 3.7
+   },
+   "headline": {
+    "n": 1,
+    "reach": 8,
+    "score": 250.0,
+    "watch_s": 2.9
    }
   },
   "hook": {
-   "just figured out": {
-    "n": 2,
-    "reach": 50.5,
-    "score": 180.8,
-    "watch_s": 4.2
+   "nobody mentions": {
+    "n": 4,
+    "reach": 14.8,
+    "score": 379.6,
+    "watch_s": 4.6
    },
    "result first": {
-    "n": 2,
-    "reach": 60.5,
-    "score": 93.7,
-    "watch_s": 3.3
-   },
-   "costly mistake": {
     "n": 1,
-    "reach": 99,
-    "score": 30.3,
-    "watch_s": 4.2
+    "reach": 19,
+    "score": 157.9,
+    "watch_s": 2.4
    },
-   "nobody mentions": {
-    "n": 3,
-    "reach": 44.7,
-    "score": 363.8,
-    "watch_s": 3.9
+   "just figured out": {
+    "n": 1,
+    "reach": 12,
+    "score": 333.3,
+    "watch_s": 2.6
+   },
+   "hidden truth": {
+    "n": 1,
+    "reach": 12,
+    "score": 333.3,
+    "watch_s": 3.7
+   },
+   "opinion": {
+    "n": 2,
+    "reach": 34.5,
+    "score": 157.8,
+    "watch_s": 3.3
    }
   },
   "format": {
    "short": {
-    "n": 26,
-    "reach": 51.0,
-    "score": 153.0,
-    "watch_s": 4.1
+    "n": 22,
+    "reach": 31.4,
+    "score": 228.8,
+    "watch_s": 4.0
    }
   },
   "series": {
    "CAREER MOVE": {
-    "n": 7,
-    "reach": 63.7,
-    "score": 108.9,
-    "watch_s": 5.0
-   },
-   "BRAIN LAB": {
-    "n": 3,
-    "reach": 48.3,
-    "score": 136.1,
-    "watch_s": 3.6
-   },
-   "FOCUS LAB": {
-    "n": 8,
-    "reach": 62.2,
-    "score": 178.8,
-    "watch_s": 4.0
+    "n": 4,
+    "reach": 62.5,
+    "score": 138.0,
+    "watch_s": 5.3
    },
    "PROMPT FIX": {
     "n": 6,
-    "reach": 34.3,
-    "score": 145.0,
+    "reach": 21.2,
+    "score": 233.8,
+    "watch_s": 3.3
+   },
+   "FOCUS LAB": {
+    "n": 4,
+    "reach": 37.5,
+    "score": 284.9,
     "watch_s": 3.4
+   },
+   "BRAIN LAB": {
+    "n": 1,
+    "reach": 12,
+    "score": 250.0,
+    "watch_s": 1.9
    },
    "MYTH CHECK": {
     "n": 2,
     "reach": 16,
     "score": 253.6,
     "watch_s": 4.2
+   },
+   "AI DECODED": {
+    "n": 1,
+    "reach": 20,
+    "score": 200.0,
+    "watch_s": 4.4
+   },
+   "NEW TOOL": {
+    "n": 1,
+    "reach": 18,
+    "score": 333.3,
+    "watch_s": 8.3
+   },
+   "MODEL DROP": {
+    "n": 1,
+    "reach": 12,
+    "score": 333.3,
+    "watch_s": 3.7
+   },
+   "AI CAPABILITY": {
+    "n": 1,
+    "reach": 61,
+    "score": 65.6,
+    "watch_s": 3.7
+   },
+   "AI HEADLINES": {
+    "n": 1,
+    "reach": 8,
+    "score": 250.0,
+    "watch_s": 2.9
    }
   },
   "time": {
-   "night": {
-    "n": 7,
-    "reach": 49.9,
-    "score": 115.9,
-    "watch_s": 4.3
+   "morning": {
+    "n": 15,
+    "reach": 34.6,
+    "score": 241.5,
+    "watch_s": 3.9
    },
    "afternoon": {
-    "n": 4,
-    "reach": 64.2,
-    "score": 85.4,
-    "watch_s": 3.8
-   },
-   "morning": {
-    "n": 14,
-    "reach": 49.4,
-    "score": 194.7,
-    "watch_s": 4.0
-   },
-   "evening": {
     "n": 1,
-    "reach": 30,
-    "score": 100.0,
-    "watch_s": 4.9
+    "reach": 19,
+    "score": 157.9,
+    "watch_s": 2.4
+   },
+   "night": {
+    "n": 6,
+    "reach": 25.3,
+    "score": 208.9,
+    "watch_s": 4.4
    }
   },
   "cta": {
    "question": {
-    "n": 19,
-    "reach": 51.1,
-    "score": 123.0,
-    "watch_s": 4.2
-   },
-   "next": {
-    "n": 1,
-    "reach": 90,
-    "score": 88.9,
-    "watch_s": 5.3
-   },
-   "rate": {
-    "n": 2,
-    "reach": 59.5,
-    "score": 132.3,
-    "watch_s": 3.3
+    "n": 16,
+    "reach": 38.1,
+    "score": 194.2,
+    "watch_s": 4.4
    },
    "keyword": {
-    "n": 3,
-    "reach": 45.3,
-    "score": 338.0,
-    "watch_s": 3.9
+    "n": 4,
+    "reach": 12.8,
+    "score": 339.5,
+    "watch_s": 3.3
+   },
+   "rate": {
+    "n": 1,
+    "reach": 17,
+    "score": 235.3,
+    "watch_s": 2.5
    },
    "blank": {
     "n": 1,
-    "reach": 11,
-    "score": 272.7,
-    "watch_s": 3.1
+    "reach": 12,
+    "score": 333.3,
+    "watch_s": 2.6
    }
   },
   "lang": {
    "en": {
-    "n": 23,
-    "reach": 45.0,
-    "score": 166.5,
+    "n": 22,
+    "reach": 31.4,
+    "score": 228.8,
     "watch_s": 4.0
-   },
-   "hi": {
-    "n": 3,
-    "reach": 97,
-    "score": 49.5,
-    "watch_s": 4.5
    }
   }
  },
