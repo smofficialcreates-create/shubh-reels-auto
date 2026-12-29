@@ -1088,5 +1088,28 @@
     "source_key": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/",
     "posted_at": "2026-12-27T22:42+05:30",
     "media_id": "18136683895772413"
+  },
+  {
+    "date": "2026-12-29",
+    "topic": "Turn messy notes into a clear plan with AI",
+    "category": "step_by_step_workflows",
+    "hook": "Messy notes are costing you the first hour of your day.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 82,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "PROMPT FIX",
+    "episode": 13,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2026-12-29T06:27+05:30",
+    "media_id": "18171691213493516"
   }
 ]
