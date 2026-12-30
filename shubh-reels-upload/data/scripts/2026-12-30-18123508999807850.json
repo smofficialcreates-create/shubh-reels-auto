@@ -1,0 +1,83 @@
+{
+ "topic": "Boss\u2011less AI coding agents",
+ "category": "experiment",
+ "series": "AI EXPERIMENT",
+ "episode": 1,
+ "format": "short",
+ "hook": "You are using AI agents with a boss wrong.",
+ "hook_focus": "",
+ "hook_mechanism": "wrong way",
+ "sentences": [
+  "Microsoft tested AI coding agents on large projects.",
+  "They let agents choose teammates and tasks without a supervising boss model.",
+  "The researchers found performance improved when no agent was in charge.",
+  "In the FFmpeg test, one agent noted missing video code but nobody wrote it.",
+  "The same happened for audio code when the lead agent failed to assign work.",
+  "The catch is that self\u2011organising agents may leave gaps, so human oversight is still needed."
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 1,
+   "label": "headline",
+   "visual": {
+    "type": "headline",
+    "what": "Microsoft finds AI coding agents work better without a boss",
+    "source": "The Decoder",
+    "tag": "EXPERIMENT",
+    "date": "Dec 29"
+   }
+  },
+  {
+   "from": 2,
+   "to": 2,
+   "label": "self\u2011organise",
+   "visual": {
+    "type": "definition",
+    "term": "boss\u2011less",
+    "meaning": "agents pick teammates and tasks themselves"
+   }
+  },
+  {
+   "from": 6,
+   "to": 6,
+   "label": "catch",
+   "visual": {
+    "type": "checklist",
+    "labels": [
+     "human check needed",
+     "monitor for gaps",
+     "adjust agent rules"
+    ],
+    "sync": [
+     6
+    ]
+   }
+  }
+ ],
+ "cta": "What part of a coding project would you let an AI decide?",
+ "takeaway": "You can test AI agents without a supervising model, but keep an eye on missing pieces.",
+ "caption": "Most AI coding advice ignores team dynamics.\nYou can test AI agents without a supervising model, but keep an eye on missing pieces.\nAI coding agents, self\u2011organising, Microsoft experiment\nAI-generated video.",
+ "first_comment": "Share a coding task you'd trust an AI to organise.",
+ "cover_text": "AI agents thrive without a boss",
+ "emphasis": [
+  null,
+  "Microsoft",
+  null,
+  "performance",
+  "missing",
+  null,
+  "oversight",
+  null
+ ],
+ "cta_style": "question",
+ "keyword": "",
+ "reward_text": "",
+ "teaser": "",
+ "lang": "en",
+ "speech": null,
+ "series_id": "news",
+ "repo": null,
+ "media_id": "18123508999807850",
+ "date": "2026-12-30"
+}

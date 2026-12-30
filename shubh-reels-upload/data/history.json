@@ -1111,5 +1111,28 @@
     "source_key": null,
     "posted_at": "2026-12-29T06:27+05:30",
     "media_id": "18171691213493516"
+  },
+  {
+    "date": "2026-12-30",
+    "topic": "Boss\u2011less AI coding agents",
+    "category": "experiment",
+    "hook": "You are using AI agents with a boss wrong.",
+    "format": "short",
+    "hook_mechanism": "wrong way",
+    "lang": "en",
+    "cta_type": "question",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 103,
+    "source_url": "https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/",
+    "mode": "source",
+    "quality": 78,
+    "series": "AI EXPERIMENT",
+    "episode": 1,
+    "series_id": "news",
+    "source_key": "https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/",
+    "posted_at": "2026-12-30T06:27+05:30",
+    "media_id": "18123508999807850"
   }
 ]
