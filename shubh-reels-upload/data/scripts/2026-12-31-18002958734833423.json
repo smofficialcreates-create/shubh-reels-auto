@@ -1,0 +1,109 @@
+{
+ "topic": "Prompting, RAG and fine\u2011tuning: which one when",
+ "category": "practical_ai_tutorials",
+ "series": "PROMPT FIX",
+ "episode": 14,
+ "format": "short",
+ "hook": "Nobody mentions why RAG beats fine\u2011tuning early",
+ "hook_focus": "",
+ "hook_mechanism": "nobody mentions",
+ "sentences": [
+  "Here is a simple prompt that gets an answer now.",
+  "Now the same query with RAG, feeding the right doc, yields precise facts.",
+  "Finally, a fine\u2011tuned model gives style but needs weeks of data.",
+  "Start with the cheapest: a clear prompt, then add RAG if needed.",
+  "Move to fine\u2011tuning only when the other two cannot meet the goal.",
+  "Most problems stop at RAG, so you avoid long training cycles."
+ ],
+ "scenes": [
+  {
+   "from": 1,
+   "to": 1,
+   "label": "chat demo",
+   "visual": {
+    "type": "chat",
+    "prompt": "Give me a quick summary of climate change",
+    "result": "Climate change is global warming caused by greenhouse gases, leading to rising temperatures, sea levels, extreme weather, and ecosystem disruptions."
+   }
+  },
+  {
+   "from": 2,
+   "to": 2,
+   "label": "compare methods",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Prompt only",
+     "rows": [
+      "Generic answer",
+      "Missing specifics"
+     ]
+    },
+    "right": {
+     "title": "Prompt + RAG",
+     "rows": [
+      "Fact\u2011checked answer",
+      "Cites document"
+     ]
+    }
+   }
+  },
+  {
+   "from": 3,
+   "to": 3,
+   "label": "define fine\u2011tuning",
+   "visual": {
+    "type": "definition",
+    "term": "Fine\u2011tuning",
+    "meaning": "Teaching the model a specific style with many examples."
+   }
+  },
+  {
+   "from": 6,
+   "to": 6,
+   "label": "when fine\u2011tune is",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "RAG solves most",
+     "rows": [
+      "Accurate",
+      "Fast"
+     ]
+    },
+    "right": {
+     "title": "Fine\u2011tune overkill",
+     "rows": [
+      "Time consuming",
+      "Complex"
+     ]
+    }
+   }
+  }
+ ],
+ "cta": "Comment CHECKLIST and I will send you the full version.",
+ "takeaway": "You can decide which AI method to use by starting cheap and only fine\u2011tune when needed.",
+ "caption": "Most people choose the hardest AI method first. You can decide which AI method to use by starting cheap and only fine\u2011tune when needed. Prompting RAG fine\u2011tuning AI methods. AI-generated video.",
+ "first_comment": "Comment CHECKLIST below and I will send it to you.",
+ "cover_text": "Pick the right AI method",
+ "emphasis": [
+  null,
+  "prompt",
+  "RAG",
+  null,
+  "cheapest",
+  "goal",
+  "most",
+  null
+ ],
+ "cta_style": "keyword",
+ "keyword": "CHECKLIST",
+ "reward_text": "Here is what I promised from the reel: A ready\u2011to\u2011use checklist for choosing an AI method. \u2022 Write a clear prompt \u2022 Gather the exact documents you need \u2022 Test with RAG first \u2022 If results miss style, consider fine\u2011tuning \u2022 Document the decision. Copy each line into your notes and apply tomorrow.",
+ "teaser": "",
+ "lang": "en",
+ "speech": null,
+ "series_id": null,
+ "repo": null,
+ "media_id": "18002958734833423",
+ "date": "2026-12-31"
+}

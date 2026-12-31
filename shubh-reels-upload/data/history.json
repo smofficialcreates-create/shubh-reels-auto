@@ -1157,5 +1157,28 @@
     "source_key": null,
     "posted_at": "2026-12-31T00:24+05:30",
     "media_id": "18112568756196653"
+  },
+  {
+    "date": "2027-01-01",
+    "topic": "Prompting, RAG and fine\u2011tuning: which one when",
+    "category": "practical_ai_tutorials",
+    "hook": "Nobody mentions why RAG beats fine\u2011tuning early",
+    "format": "short",
+    "hook_mechanism": "nobody mentions",
+    "lang": "en",
+    "cta_type": "keyword",
+    "cta_style": "keyword",
+    "keyword": "CHECKLIST",
+    "promise": null,
+    "words": 94,
+    "source_url": null,
+    "mode": "explainer",
+    "quality": 75,
+    "series": "PROMPT FIX",
+    "episode": 14,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2027-01-01T00:42+05:30",
+    "media_id": "18002958734833423"
   }
 ]
