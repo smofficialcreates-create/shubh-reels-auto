@@ -1180,5 +1180,28 @@
     "source_key": null,
     "posted_at": "2027-01-01T00:42+05:30",
     "media_id": "18002958734833423"
+  },
+  {
+    "date": "2027-01-02",
+    "topic": "Use AI to rehearse a hard conversation",
+    "category": "career_skills",
+    "hook": "Dreading a talk with your manager? Rehearse it first.",
+    "format": "short",
+    "hook_mechanism": null,
+    "lang": "en",
+    "cta_type": "save",
+    "cta_style": "question",
+    "keyword": null,
+    "promise": null,
+    "words": 74,
+    "source_url": null,
+    "mode": "backup",
+    "quality": null,
+    "series": "CAREER MOVE",
+    "episode": 10,
+    "series_id": null,
+    "source_key": null,
+    "posted_at": "2027-01-02T00:10+05:30",
+    "media_id": "18110860172550501"
   }
 ]
